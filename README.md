@@ -2,7 +2,7 @@
 
 > 预测下一步，测出广义智能 —— Material 3 Expressive 风格的单文件网页测评。
 
-**在线体验：** <https://chengxixian.github.io/next-step-assessment/>
+**在线体验：** <https://next-step-lab.github.io/next-step-assessment/>
 
 ## 功能
 
