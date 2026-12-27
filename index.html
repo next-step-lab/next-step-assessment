@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next-Step 预测型多维智力测评 · Material 3 Expressive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --md-surface: #F7F8FC;
+      --md-surface-container-lowest: #FFFFFF;
+      --md-surface-container-low: #F1F4FB;
+      --md-surface-container: #E9EEF8;
+      --md-surface-container-high: #E0E6F3;
+      --md-surface-container-highest: #D7DFEE;
+
+      --md-on-surface: #181C25;
+      --md-on-surface-variant: #444B5C;
+      --md-outline: #747B8E;
+      --md-outline-variant: #C5CBD9;
+
+      --md-primary: #3755A6;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #DAE2FF;
+      --md-on-primary-container: #001849;
+
+      --md-secondary-container: #E1E5F9;
+      --md-on-secondary-container: #181F36;
+
+      --md-tertiary: #8E4378;
+      --md-tertiary-container: #FFD8EE;
+      --md-on-tertiary-container: #3B002D;
+
+      --md-success: #146C2E;
+      --md-success-container: #C4EED0;
+      --md-on-success-container: #072711;
+
+      --md-error: #B3261E;
+      --md-error-container: #F9DEDC;
+      --md-on-error-container: #410E0B;
+
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.2, 0, 0, 1);
+      --shape-xl: 32px;
+      --shape-lg: 24px;
+      --shape-pill: 9999px;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --md-surface: #11131A;
+      --md-surface-container-lowest: #171A23;
+      --md-surface-container-low: #1B1F2A;
+      --md-surface-container: #222735;
+      --md-surface-container-high: #2A3040;
+      --md-surface-container-highest: #343B4E;
+
+      --md-on-surface: #E4E7F2;
+      --md-on-surface-variant: #B8C0D4;
+      --md-outline: #8D95A8;
+      --md-outline-variant: #3D4456;
+
+      --md-primary: #B2C5FF;
+      --md-on-primary: #062875;
+      --md-primary-container: #1F3D8D;
+      --md-on-primary-container: #DAE2FF;
+
+      --md-secondary-container: #2D344A;
+      --md-on-secondary-container: #DDE2F9;
+
+      --md-tertiary: #FFB0E2;
+      --md-tertiary-container: #6E285B;
+      --md-on-tertiary-container: #FFD8EE;
+
+      --md-success: #6DD58C;
+      --md-success-container: #0F5223;
+      --md-on-success-container: #C4EED0;
+
+      --md-error: #F2B8B5;
+      --md-error-container: #8C1D18;
+      --md-on-error-container: #F9DEDC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    }
+    button, a, input, [role="button"], .dir-card, .mode-tile, .opt-btn, .visual-opt-btn, .white-key, .black-key, .sheet-dot, .mini-chip, .cat-chip {
+      outline: none !important;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+    button, [role="button"], .dir-card, .mode-tile, .opt-btn, .visual-opt-btn, .white-key, .black-key, .sheet-dot, .mini-chip, .cat-chip {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    *:focus, *:active, *:focus-visible {
+      outline: none !important;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--md-surface);
+      color: var(--md-on-surface);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.3s var(--smooth), color 0.3s var(--smooth);
+      -webkit-font-smoothing: antialiased;
+    }
+    .hidden { display: none !important; }
+
+    .top-bar-wrap { position: sticky; top: 12px; z-index: 60; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: color-mix(in srgb, var(--md-surface-container-lowest) 88%, transparent);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
+      border-radius: var(--shape-pill); padding: 8px 12px 8px 18px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.98rem; cursor: pointer; border: none; background: transparent; color: var(--md-on-surface); font-family: inherit; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 12px; background: var(--md-primary); color: var(--md-on-primary); display: grid; place-items: center; font-weight: 900; font-size: 0.86rem; transform: rotate(-6deg); transition: transform 0.35s var(--spring); }
+    .brand:hover .brand-mark { transform: rotate(0deg) scale(1.06); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: none; border-radius: var(--shape-pill); padding: 9px 18px;
+      font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.25s var(--spring), background-color 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .pill-btn:hover { transform: translateY(-1px); }
+    .pill-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .pill-btn.primary { background: var(--md-primary); color: var(--md-on-primary); box-shadow: 0 4px 16px color-mix(in srgb, var(--md-primary) 28%, transparent); }
+    .pill-btn.tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .pill-btn.tertiary { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+    .pill-btn.outlined { background: transparent; color: var(--md-on-surface); border: 1px solid var(--md-outline-variant); }
+    .pill-btn.lg { padding: 14px 28px; font-size: 1rem; }
+
+    .icon-btn { width: 38px; height: 38px; border-radius: var(--shape-pill); border: none; background: var(--md-surface-container); color: var(--md-on-surface); display: grid; place-items: center; cursor: pointer; transition: transform 0.25s var(--spring); }
+    .icon-btn:hover { background: var(--md-surface-container-high); transform: scale(1.06); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 16px 88px; }
+
+    /* LANDING */
+    .hero-bento { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 20px; margin-bottom: 24px; }
+    .hero-card {
+      background: var(--md-surface-container-lowest); border-radius: var(--shape-xl); padding: 30px;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 42%, transparent);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .hero-visual-strip { width: 100%; border-radius: 22px; background: var(--md-surface-container-low); padding: 14px; border: 1px solid color-mix(in srgb, var(--md-outline-variant) 35%, transparent); }
+    .hero-visual-strip svg { width: 100%; height: auto; display: block; }
+
+    .badges-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .m3-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: var(--shape-pill); font-size: 0.78rem; font-weight: 700; background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .m3-badge.tertiary { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+    .hero-title { font-size: clamp(1.7rem, 3vw, 2.45rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.03em; }
+    .hero-sub { color: var(--md-on-surface-variant); font-size: 0.92rem; margin-top: 6px; }
+
+    .hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .metric-tile { background: var(--md-surface-container-low); border-radius: 18px; padding: 12px 14px; text-align: center; }
+    .metric-val { font-size: 1.55rem; font-weight: 900; line-height: 1.1; color: var(--md-primary); font-variant-numeric: tabular-nums; }
+    .metric-label { font-size: 0.76rem; color: var(--md-on-surface-variant); margin-top: 3px; font-weight: 700; }
+
+    .setup-card { background: var(--md-surface-container-low); border-radius: var(--shape-xl); padding: 26px; border: 1px solid color-mix(in srgb, var(--md-outline-variant) 42%, transparent); display: flex; flex-direction: column; gap: 14px; }
+    .setup-card h2 { font-size: 1.1rem; font-weight: 800; }
+    .mode-options { display: grid; gap: 9px; }
+    .mode-tile {
+      text-align: left; width: 100%; padding: 13px 15px; border-radius: 20px; border: 2px solid transparent;
+      background: var(--md-surface-container-lowest); color: var(--md-on-surface); font-family: inherit;
+      cursor: pointer; transition: all 0.28s var(--spring); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .mode-tile:hover { transform: translateY(-1px); }
+    .mode-tile.selected { border-color: var(--md-primary); background: var(--md-primary-container); color: var(--md-on-primary-container); border-radius: 14px; }
+    .mode-tile-title { font-weight: 800; font-size: 0.92rem; }
+    .mode-tile-sub { font-size: 0.78rem; opacity: 0.82; margin-top: 2px; }
+    .mode-pill-count { flex-shrink: 0; padding: 4px 11px; border-radius: var(--shape-pill); font-size: 0.76rem; font-weight: 800; background: color-mix(in srgb, currentColor 12%, transparent); }
+
+    .domain-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-chip { padding: 6px 12px; border-radius: var(--shape-pill); border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent); background: var(--md-surface-container-lowest); color: var(--md-on-surface); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.25s var(--spring); }
+    .mini-chip.active { border-radius: 10px; background: var(--md-primary); color: var(--md-on-primary); border-color: transparent; }
+
+    .start-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+    .start-actions .pill-btn.primary { flex: 1; min-width: 170px; }
+
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 26px 0 14px; flex-wrap: wrap; }
+    .section-head h2 { font-size: 1.15rem; font-weight: 800; }
+    .section-head span { font-size: 0.82rem; color: var(--md-on-surface-variant); }
+
+    .dir-overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr)); gap: 12px; }
+    .dir-card {
+      background: var(--md-surface-container-lowest); border-radius: var(--shape-lg); padding: 18px;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 42%, transparent);
+      display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: transform 0.28s var(--spring), box-shadow 0.25s;
+    }
+    .dir-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06); }
+    .dir-icon-box { width: 46px; height: 46px; border-radius: 16px; display: grid; place-items: center; }
+    .dir-card h3 { font-size: 0.96rem; font-weight: 800; line-height: 1.25; }
+    .dir-card-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; color: var(--md-on-surface-variant); font-weight: 700; }
+
+    /* QUIZ RUNNER */
+    .quiz-shell { max-width: 820px; margin: 0 auto; }
+    .quiz-progress-card { background: var(--md-surface-container-lowest); border-radius: var(--shape-lg); padding: 16px 20px; border: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent); margin-bottom: 16px; }
+    .quiz-prog-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .quiz-prog-title { font-weight: 800; font-size: 0.92rem; display: flex; align-items: center; gap: 8px; }
+    .prog-track { height: 9px; border-radius: var(--shape-pill); background: var(--md-surface-container-high); overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: var(--shape-pill); background: var(--md-primary); transition: width 0.35s var(--spring); }
+
+    .q-stage-card {
+      background: var(--md-surface-container-lowest); border-radius: var(--shape-xl); padding: 28px;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; gap: 18px;
+    }
+    .q-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .q-prompt-lg { font-size: 1.06rem; font-weight: 700; line-height: 1.6; }
+
+    .q-visual-stage {
+      background: var(--md-surface-container-low); border-radius: 22px; padding: 18px;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 40%, transparent);
+      display: flex; align-items: center; justify-content: center; overflow-x: auto;
+    }
+    .q-visual-stage svg { max-width: 100%; height: auto; display: block; }
+
+    /* RAVEN 3x3 VISUAL OPTIONS GRID */
+    .visual-options-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .visual-opt-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 10px;
+      border-radius: 20px;
+      border: 2px solid color-mix(in srgb, var(--md-outline-variant) 50%, transparent);
+      background: var(--md-surface-container-low);
+      color: var(--md-on-surface);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.25s var(--spring);
+    }
+    .visual-opt-btn:hover { transform: translateY(-2px); background: var(--md-surface-container); }
+    .visual-opt-btn.selected { border-color: var(--md-primary); background: var(--md-primary-container); color: var(--md-on-primary-container); border-radius: 14px; }
+    .visual-opt-btn.is-correct { border-color: var(--md-success); background: var(--md-success-container); color: var(--md-on-success-container); }
+    .visual-opt-btn.is-wrong { border-color: var(--md-error); background: var(--md-error-container); color: var(--md-on-error-container); }
+    .visual-opt-btn svg { width: 76px; height: 76px; display: block; }
+
+    .options-stack { display: grid; gap: 9px; }
+    .opt-btn {
+      width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 12px;
+      padding: 13px 16px; border-radius: 18px; border: 2px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+      background: var(--md-surface-container-low); color: var(--md-on-surface); font-family: inherit;
+      font-size: 0.94rem; font-weight: 600; line-height: 1.48; cursor: pointer; transition: all 0.25s var(--spring);
+    }
+    .opt-btn:hover { background: var(--md-surface-container); transform: translateX(3px); }
+    .opt-btn.selected { background: var(--md-primary-container); color: var(--md-on-primary-container); border-color: var(--md-primary); border-radius: 14px; }
+    .opt-btn.selected .opt-letter { background: var(--md-primary); color: var(--md-on-primary); }
+    .opt-btn.is-correct { background: var(--md-success-container); color: var(--md-on-success-container); border-color: var(--md-success); border-radius: 14px; }
+    .opt-btn.is-correct .opt-letter { background: var(--md-success); color: #FFFFFF; }
+    .opt-btn.is-wrong { background: var(--md-error-container); color: var(--md-on-error-container); border-color: var(--md-error); border-radius: 14px; }
+    .opt-btn.is-wrong .opt-letter { background: var(--md-error); color: #FFFFFF; }
+    .opt-letter { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--md-surface-container-highest); color: var(--md-on-surface); display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; margin-top: 1px; }
+
+    /* MIDI WIDGET */
+    .midi-widget { background: var(--md-surface-container-low); border-radius: 24px; padding: 18px; border: 1px solid color-mix(in srgb, var(--md-outline-variant) 50%, transparent); display: flex; flex-direction: column; gap: 14px; }
+    .midi-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .midi-roll { display: flex; align-items: flex-end; gap: 6px; height: 108px; padding: 12px 14px; border-radius: 18px; background: var(--md-surface-container-lowest); border: 1px solid color-mix(in srgb, var(--md-outline-variant) 40%, transparent); overflow-x: auto; }
+    .roll-col { flex: 1; min-width: 34px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+    .roll-bar { width: 100%; max-width: 44px; border-radius: 10px; background: var(--md-primary-container); color: var(--md-on-primary-container); font-size: 0.72rem; font-weight: 800; display: flex; align-items: center; justify-content: center; transition: transform 0.18s var(--spring), background-color 0.18s; min-height: 24px; }
+    .roll-bar.playing { background: var(--md-primary); color: var(--md-on-primary); transform: scaleY(1.08); }
+    .roll-bar.target-slot { background: transparent; border: 2px dashed var(--md-tertiary); color: var(--md-tertiary); }
+    .roll-bar.target-slot.filled { background: var(--md-tertiary-container); border-style: solid; color: var(--md-on-tertiary-container); }
+    .piano-hint { font-size: 0.8rem; color: var(--md-on-surface-variant); font-weight: 600; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .piano-board { position: relative; display: flex; height: 134px; user-select: none; gap: 4px; padding: 4px; border-radius: 18px; background: var(--md-surface-container-high); }
+    .white-key { flex: 1; height: 100%; border-radius: 10px 10px 14px 14px; border: 1px solid color-mix(in srgb, var(--md-outline-variant) 70%, transparent); background: #FFFFFF; color: #181C25; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 10px; font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer; position: relative; z-index: 1; }
+    [data-theme="dark"] .white-key { background: #E8ECF6; color: #181C25; }
+    .white-key:hover { background: var(--md-primary-container); }
+    .white-key.selected { background: var(--md-primary); color: var(--md-on-primary); border-color: var(--md-primary); }
+    .white-key.is-valid { background: var(--md-success-container); color: var(--md-on-success-container); border-color: var(--md-success); }
+    .white-key.is-wrong { background: var(--md-error-container); color: var(--md-on-error-container); border-color: var(--md-error); }
+    .key-solfege { font-size: 0.68rem; opacity: 0.72; font-weight: 600; }
+    .black-keys-layer { position: absolute; top: 4px; left: 4px; right: 4px; height: 58%; pointer-events: none; z-index: 2; }
+    .black-key { position: absolute; top: 0; width: 7.5%; height: 100%; transform: translateX(-50%); border-radius: 0 0 10px 10px; border: none; background: #222735; color: #E4E7F2; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 7px; font-family: inherit; font-size: 0.66rem; font-weight: 700; cursor: pointer; pointer-events: auto; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); }
+    .black-key:hover { background: #3E4864; }
+    .black-key.selected { background: var(--md-tertiary); color: #FFFFFF; }
+    .black-key.is-valid { background: var(--md-success); color: #FFFFFF; }
+    .black-key.is-wrong { background: var(--md-error); color: #FFFFFF; }
+
+    .quiz-nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .answer-sheet { margin-top: 16px; background: var(--md-surface-container-low); border-radius: 22px; padding: 14px 18px; }
+    .sheet-title { font-size: 0.78rem; font-weight: 700; color: var(--md-on-surface-variant); margin-bottom: 9px; }
+    .sheet-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sheet-dot { width: 32px; height: 32px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent); background: var(--md-surface-container-lowest); color: var(--md-on-surface-variant); font-family: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: all 0.2s var(--spring); }
+    .sheet-dot.answered { background: var(--md-primary-container); color: var(--md-on-primary-container); border-color: transparent; }
+    .sheet-dot.current { background: var(--md-primary); color: var(--md-on-primary); border-radius: 50%; transform: scale(1.08); }
+
+    /* RESULTS & BANK */
+    .result-bento { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 20px; margin-bottom: 24px; }
+    .score-hero-card { background: var(--md-primary-container); color: var(--md-on-primary-container); border-radius: var(--shape-xl); padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    [data-theme="dark"] .score-hero-card { background: var(--md-surface-container-high); color: var(--md-on-surface); border: 1px solid color-mix(in srgb, var(--md-primary) 45%, transparent); }
+    .big-score-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .big-score { font-size: clamp(3rem, 6vw, 4.3rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .rank-badge { display: inline-block; padding: 6px 14px; border-radius: var(--shape-pill); font-size: 0.86rem; font-weight: 800; background: color-mix(in srgb, currentColor 14%, transparent); }
+    .dim-bars { display: grid; gap: 8px; }
+    .dim-bar-row { display: grid; grid-template-columns: 112px 1fr 48px; align-items: center; gap: 10px; font-size: 0.82rem; font-weight: 700; }
+    .dim-bar-track { height: 8px; border-radius: var(--shape-pill); background: color-mix(in srgb, currentColor 15%, transparent); overflow: hidden; }
+    .dim-bar-fill { height: 100%; border-radius: var(--shape-pill); background: var(--md-primary); }
+    .radar-card { background: var(--md-surface-container-lowest); border-radius: var(--shape-xl); padding: 22px; border: 1px solid color-mix(in srgb, var(--md-outline-variant) 42%, transparent); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .radar-wrap { width: 100%; max-width: 310px; }
+    .radar-wrap svg { width: 100%; height: auto; display: block; }
+
+    .review-list { display: grid; gap: 14px; }
+    .review-card { background: var(--md-surface-container-lowest); border-radius: var(--shape-lg); padding: 20px 22px; border: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent); display: flex; flex-direction: column; gap: 12px; }
+    .review-card.correct { border-left: 5px solid var(--md-success); }
+    .review-card.wrong { border-left: 5px solid var(--md-error); }
+    .explanation-box { background: var(--md-surface-container-low); border-radius: 14px; padding: 12px 15px; font-size: 0.87rem; color: var(--md-on-surface-variant); line-height: 1.58; }
+    .explanation-box strong { color: var(--md-on-surface); }
+
+    .diff-tag { font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: var(--shape-pill); }
+    .diff-基础 { background: var(--md-success-container); color: var(--md-on-success-container); }
+    .diff-进阶 { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .diff-高阶 { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+
+    .bank-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .search-input { padding: 9px 15px; border-radius: var(--shape-pill); border: 1px solid var(--md-outline-variant); background: var(--md-surface-container-lowest); color: var(--md-on-surface); font-family: inherit; font-size: 0.86rem; min-width: 220px; outline: none; }
+    .cat-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .cat-chip { padding: 8px 14px; border-radius: var(--shape-pill); border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent); background: var(--md-surface-container-lowest); color: var(--md-on-surface); font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.25s var(--spring); }
+    .cat-chip.active { border-radius: 13px; background: var(--md-primary-container); color: var(--md-on-primary-container); border-color: transparent; }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--md-on-surface); color: var(--md-surface); padding: 10px 20px; border-radius: var(--shape-pill); font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.3s var(--spring); z-index: 100; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-bento, .result-bento { grid-template-columns: 1fr; }
+      .top-bar { border-radius: 24px; }
+      .hero-card, .q-stage-card { padding: 20px 16px; }
+      .visual-options-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar-wrap">
+    <header class="top-bar">
+      <button class="brand" id="brandHomeBtn" type="button">
+        <span class="brand-mark">N+1</span>
+        <span>预测型多维智力测评</span>
+      </button>
+      <div class="nav-actions">
+        <button class="pill-btn tonal" id="navHomeBtn" type="button">首页</button>
+        <button class="pill-btn outlined" id="navBankBtn" type="button">220 题库</button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题" title="切换主题">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main class="container">
+    <!-- VIEW 1: LANDING -->
+    <section id="viewHome">
+      <div class="hero-bento">
+        <div class="hero-card">
+          <div class="badges-row">
+            <span class="m3-badge">参考瑞文 · 班尼特 · MSCEIT</span>
+            <span class="m3-badge tertiary">零文字图形矩阵 + MIDI 音符</span>
+          </div>
+          <div>
+            <h1 class="hero-title">预测下一步，测出广义智能</h1>
+            <p class="hero-sub">瑞文 3×3 图形矩阵 · 班尼特机械图 · 符号语言解码 · MIDI 钢琴续写</p>
+          </div>
+          <div class="hero-visual-strip">
+            <svg viewBox="0 0 540 106" role="img" aria-label="四大经典测试范式示意图">
+              <rect x="6" y="12" width="116" height="82" rx="18" fill="var(--md-primary-container)"/>
+              <rect x="24" y="24" width="16" height="16" rx="4" fill="var(--md-primary)"/>
+              <rect x="46" y="24" width="16" height="16" rx="4" fill="var(--md-primary)" opacity="0.5"/>
+              <rect x="68" y="24" width="16" height="16" rx="4" fill="none" stroke="var(--md-primary)" stroke-width="2" stroke-dasharray="3 2"/>
+              <rect x="24" y="45" width="16" height="16" rx="4" fill="var(--md-primary)" opacity="0.5"/>
+              <rect x="46" y="45" width="16" height="16" rx="4" fill="var(--md-primary)"/>
+              <text x="76" y="58" text-anchor="middle" font-size="13" font-weight="900" fill="var(--md-primary)">?</text>
+              <text x="64" y="81" text-anchor="middle" font-size="11" font-weight="800" fill="var(--md-on-primary-container)">瑞文 3×3 矩阵</text>
+
+              <path d="M128 53 L142 53" stroke="var(--md-outline)" stroke-width="2" stroke-linecap="round"/>
+
+              <rect x="148" y="12" width="116" height="82" rx="18" fill="#A2F2E6"/>
+              <circle cx="186" cy="44" r="14" fill="none" stroke="#006A60" stroke-width="3" stroke-dasharray="6 3"/>
+              <circle cx="218" cy="44" r="14" fill="none" stroke="#006A60" stroke-width="3" stroke-dasharray="6 3"/>
+              <text x="206" y="81" text-anchor="middle" font-size="11" font-weight="800" fill="#00201C">班尼特机械直觉</text>
+
+              <path d="M270 53 L284 53" stroke="var(--md-outline)" stroke-width="2" stroke-linecap="round"/>
+
+              <rect x="290" y="12" width="116" height="82" rx="18" fill="var(--md-tertiary-container)"/>
+              <rect x="310" y="42" width="10" height="18" rx="3" fill="var(--md-tertiary)"/>
+              <rect x="325" y="34" width="10" height="26" rx="3" fill="var(--md-tertiary)"/>
+              <rect x="340" y="26" width="10" height="34" rx="3" fill="var(--md-tertiary)"/>
+              <rect x="355" y="20" width="10" height="40" rx="3" fill="none" stroke="var(--md-tertiary)" stroke-width="2" stroke-dasharray="3 2"/>
+              <text x="378" y="46" font-size="15" font-weight="900" fill="var(--md-on-tertiary-container)">?</text>
+              <text x="348" y="81" text-anchor="middle" font-size="11" font-weight="800" fill="var(--md-on-tertiary-container)">MIDI 音符续写</text>
+
+              <path d="M412 53 L426 53" stroke="var(--md-outline)" stroke-width="2" stroke-linecap="round"/>
+
+              <rect x="432" y="12" width="102" height="82" rx="18" fill="var(--md-success-container)"/>
+              <polygon points="483,24 503,35 498,58 468,58 463,35" fill="var(--md-success)" fill-opacity="0.28" stroke="var(--md-success)" stroke-width="2"/>
+              <text x="483" y="81" text-anchor="middle" font-size="11" font-weight="800" fill="var(--md-on-success-container)">交卷统一评分</text>
+            </svg>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-tile"><div class="metric-val">11</div><div class="metric-label">预测大方向</div></div>
+            <div class="metric-tile"><div class="metric-val">44</div><div class="metric-label">细分题组</div></div>
+            <div class="metric-tile"><div class="metric-val">220</div><div class="metric-label">精选预测题</div></div>
+          </div>
+        </div>
+
+        <div class="setup-card">
+          <h2>选择测评模式</h2>
+          <div class="mode-options" id="setupModeOptions">
+            <button type="button" class="mode-tile selected" data-scope="nonverbal_midi">
+              <div>
+                <div class="mode-tile-title">经典图形矩阵 + 机械 + MIDI 测评（推荐）</div>
+                <div class="mode-tile-sub">5 瑞文矩阵 + 5 班尼特机械图 + 5 MIDI 钢琴</div>
+              </div>
+              <span class="mode-pill-count">15 题</span>
+            </button>
+            <button type="button" class="mode-tile" data-scope="comprehensive">
+              <div>
+                <div class="mode-tile-title">11 维全谱系综合测评</div>
+                <div class="mode-tile-sub">全部 11 个大方向各抽 2 题，生成 11 维雷达图</div>
+              </div>
+              <span class="mode-pill-count">22 题</span>
+            </button>
+            <button type="button" class="mode-tile" data-scope="single_domain">
+              <div>
+                <div class="mode-tile-title">单维度专项测评</div>
+                <div class="mode-tile-sub">任选 1 个大方向完整 4 组</div>
+              </div>
+              <span class="mode-pill-count">20 题</span>
+            </button>
+            <button type="button" class="mode-tile" data-scope="all_220">
+              <div>
+                <div class="mode-tile-title">全库极限挑战</div>
+                <div class="mode-tile-sub">11 大方向全部题目</div>
+              </div>
+              <span class="mode-pill-count">220 题</span>
+            </button>
+          </div>
+
+          <div id="domainPickerWrap" class="hidden">
+            <div class="domain-picker" id="domainPicker"></div>
+          </div>
+
+          <div class="start-actions">
+            <button type="button" class="pill-btn primary lg" id="startTestBtn">
+              <span>开始测试</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="pill-btn tonal lg" id="openBankBtn">浏览题库</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>11 个预测维度</h2>
+        <span>点击卡片直接开启 20 题专项测评</span>
+      </div>
+      <div class="dir-overview-grid" id="dirOverviewGrid"></div>
+    </section>
+
+    <!-- VIEW 2: QUIZ -->
+    <section id="viewQuiz" class="hidden">
+      <div class="quiz-shell">
+        <div class="quiz-progress-card">
+          <div class="quiz-prog-top">
+            <div class="quiz-prog-title">
+              <span id="quizScopeLabel">测评</span>
+              <span class="m3-badge" id="quizCounterBadge">1 / 15</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:0.82rem;color:var(--md-on-surface-variant);font-weight:700;" id="quizAnsweredLabel">已答 0 题</span>
+              <button type="button" class="pill-btn tertiary" id="submitEarlyBtn">交卷评分</button>
+            </div>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="quizProgFill" style="width:0%"></div></div>
+        </div>
+
+        <article class="q-stage-card" id="quizStageCard"></article>
+
+        <div class="quiz-nav-bar">
+          <button type="button" class="pill-btn outlined" id="prevQBtn">上一题</button>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="pill-btn primary" id="nextQBtn">下一题</button>
+            <button type="button" class="pill-btn primary hidden" id="finishQuizBtn">提交并生成评分</button>
+          </div>
+        </div>
+
+        <div class="answer-sheet">
+          <div class="sheet-title">答题卡（做完交卷后统一评分）</div>
+          <div class="sheet-dots" id="answerSheetDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="viewResult" class="hidden">
+      <div class="result-bento">
+        <div class="score-hero-card">
+          <div>
+            <div style="font-size:0.84rem;font-weight:800;opacity:0.85;margin-bottom:6px;" id="resultScopeTitle">评分报告</div>
+            <div class="big-score-row">
+              <span class="big-score" id="resultScoreNum">0</span>
+              <span style="font-size:1.1rem;font-weight:800;">/ 100</span>
+              <span class="rank-badge" id="resultRankBadge">评估等级</span>
+            </div>
+            <p style="font-size:0.9rem;margin-top:8px;opacity:0.9;" id="resultSummaryText"></p>
+          </div>
+          <div class="dim-bars" id="resultDimBars"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+            <button type="button" class="pill-btn primary" id="retryTestBtn">再测一次</button>
+            <button type="button" class="pill-btn tonal" id="resultBackHomeBtn">返回首页</button>
+          </div>
+        </div>
+
+        <div class="radar-card">
+          <h2 style="font-size:1rem;font-weight:800;margin-bottom:8px;">多维预测能力雷达图</h2>
+          <div class="radar-wrap" id="resultRadarWrap"></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>逐题复盘</h2>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="pill-btn primary" id="revFilterAll">全部</button>
+          <button type="button" class="pill-btn outlined" id="revFilterWrong">仅看错题</button>
+        </div>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+
+    <!-- VIEW 4: BANK -->
+    <section id="viewBank" class="hidden">
+      <div class="bank-toolbar">
+        <h2 style="font-size:1.25rem;font-weight:900;">220 题全库</h2>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input type="text" class="search-input" id="bankSearch" placeholder="搜索关键词..." aria-label="搜索全库题目" />
+          <button type="button" class="pill-btn primary" id="bankStartThisCatBtn">测评当前大方向 (20题)</button>
+        </div>
+      </div>
+      <div class="cat-grid" id="bankCatGrid"></div>
+      <div id="bankListRoot" class="review-list"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DIRECTIONS = [{"id": "math", "title": "数学与数字规律", "subtitle": "直观规律提取、机会直觉与符号映射（去公式门槛）", "tag": "抽象推理", "color": "#3B5BA9", "containerColor": "#DAE2FF", "onContainer": "#001848", "subtopics": [{"id": "math-1", "title": "数字序列与递推规律", "questions": [{"prompt": "观察数列：2, 6, 12, 20, 30, 42, ？按照其增长规律，下一个数字是多少？", "options": ["52", "54", "56", "60"], "answer": 2, "difficulty": "基础", "explanation": "相邻两数的差依次是 4, 6, 8, 10, 12，下一个差应当是 14，因此 42 + 14 = 56。", "qid": "math-1-q1", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "数字序列与递推规律", "type": "mcq"}, {"prompt": "观察数列：1, 1, 2, 3, 5, 8, 13, 21, ？请预测下一个数字，并顺便判断它是奇数还是偶数。", "options": ["33（奇数）", "34（偶数）", "35（奇数）", "36（偶数）"], "answer": 1, "difficulty": "基础", "explanation": "每个数都是前两个数相加：13 + 21 = 34（偶数）。而且你会发现奇偶性按“奇、奇、偶”每三个一循环。", "qid": "math-1-q2", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "数字序列与递推规律", "type": "mcq"}, {"prompt": "观察数列：3, 5, 11, 29, 83, ？请预测下一项。", "options": ["243", "245", "249", "251"], "answer": 1, "difficulty": "进阶", "explanation": "相邻两项的差分别是 2, 6, 18, 54（每次扩大 3 倍），下一个差是 162，所以 83 + 162 = 245。", "qid": "math-1-q3", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "数字序列与递推规律", "type": "mcq"}, {"prompt": "观察下面这串有趣的数字：1, 11, 21, 1211, 111221, ？下一个数是什么？（提示：试着大声念出前一个数有几个几）", "options": ["312211", "1112221", "211211", "311221"], "answer": 0, "difficulty": "进阶", "explanation": "每个数都在描述前一个数的样子：111221 是“3个1、2个2、1个1”，连起来就是 312211。", "qid": "math-1-q4", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "数字序列与递推规律", "type": "mcq"}, {"prompt": "按规律往下写：第一个数是 2，之后每个数都等于“前面所有数相乘再加 1”（依次是 2, 3, 7, 43, ...）。请预测第 5 个数的个位数字一定是几？", "options": ["1", "3", "7", "9"], "answer": 2, "difficulty": "进阶", "explanation": "不需要算出完整大数，只看个位就行：2×3=6，6×7 个位是 2，2×43 个位是 6，再加 1，个位必然是 7。", "qid": "math-1-q5", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "数字序列与递推规律", "type": "mcq"}]}, {"id": "math-2", "title": "机会直觉与证据更新", "questions": [{"prompt": "桌上有一枚外观普通的硬币，但你怀疑它可能是魔术师的“两面都是正面”道具。你随手抛了 8 次，结果竟然连续 8 次全是正面！此时如果你必须押注第 9 次的结果，更理性的判断是？", "options": ["前面正面太多了，第 9 次该轮到反面补回来了", "连续 8 次正面太反常，这枚硬币极可能是道具，第 9 次继续押正面胜算大得多", "正反面还是严格各占一半", "硬币肯定坏掉了会立在桌上"], "answer": 1, "difficulty": "进阶", "explanation": "普通硬币连出 8 次正面的概率只有 1/256；新证据强烈指向“硬币本身不均匀”，理性的大脑应该更新判断，而不是迷信“该轮到反面了”。", "qid": "math-2-q1", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "机会直觉与证据更新", "type": "mcq"}, {"prompt": "三扇关着的门后有一辆大奖汽车和两只山羊。你先选了 1 号门，知道真相的主持人打开了 3 号门（露出山羊），并问你要不要改选 2 号门。为了提高中奖机会，你应该？", "options": ["坚持 1 号门，不要动摇", "果断改选 2 号门，中奖机会会翻倍", "换不换机会完全一样", "让主持人把 2 号门也打开"], "answer": 1, "difficulty": "基础", "explanation": "你一开始猜错的机会是 2/3，主持人帮你排除了另一扇错门后，原本错门那 2/3 的机会全部集中到了剩下的 2 号门上。", "qid": "math-2-q2", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "机会直觉与证据更新", "type": "mcq"}, {"prompt": "某项体检筛查一种极罕见的病（1000 人里只有 1 人得病）。但试纸偶尔会误报：每 100 个健康人里会有 5 个人被误测成阳性。如果一个平时很健康的路人测出阳性，他真的得这种罕见病的可能性？", "options": ["高达 95%，基本确诊", "其实很低（大概只有 2% 左右），大概率只是误报，需要复查", "刚好 50%", "绝对是 100%"], "answer": 1, "difficulty": "进阶", "explanation": "用具体人数一算就懂：1000 人里真病只有 1 个，而 999 个健康人里有大约 50 个会被误报阳性。51 个阳性里只有 1 个真病，所以真实患病机会很低。", "qid": "math-2-q3", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "机会直觉与证据更新", "type": "mcq"}, {"prompt": "大医院每天接生 45 个宝宝，小诊所每天只接生 5 个宝宝。如果某天统计发现“这一天生下来的宝宝全是男孩”，这更有可能发生在哪里？", "options": ["大医院，因为人多", "小诊所，因为人数少时更容易碰巧出现极端比例", "两家可能性一模一样", "取决于天气"], "answer": 1, "difficulty": "基础", "explanation": "人数越少，运气波动越剧烈：连生 5 个男孩并不算太稀奇，但大医院一天连生 45 个男孩几乎不可能。", "qid": "math-2-q4", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "机会直觉与证据更新", "type": "mcq"}, {"prompt": "一个不透明布袋里装了 100 个球，只知道有红球和白球，但不知道比例。你伸手摸出一个看完放回摇匀，一连摸了 10 次竟然全都是红球。现在要你猜第 11 次摸出什么颜色，你的判断是？", "options": ["红球已经摸够多了，下一次肯定该出白球了", "袋子里绝大部分（甚至全部）大概率都是红球，下一次出红球的可能性极高", "红白球肯定刚好各 50 个", "无法做任何猜测"], "answer": 1, "difficulty": "基础", "explanation": "每次摸完都放回，袋子没有记忆；连续 10 次全是红球说明袋内红球占比极高，第 11 次依然应该押红球。", "qid": "math-2-q5", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "机会直觉与证据更新", "type": "mcq"}]}, {"id": "math-3", "title": "数量直觉与边界规律", "questions": [{"prompt": "一个班里有 30 个学生，如果随机问大家生日（几月几号），“班里至少有两个人同一天过生日”这件事的可能性有多大？", "options": ["非常小，不到一成", "大概只有三成", "非常大，超过七成都会撞车", "必须凑够 366 人才可能撞车"], "answer": 2, "difficulty": "进阶", "explanation": "不需要每个人都和你撞，只要任意两个人两两配对撞上就行。30 个人有 435 对两两组合，因此撞生日的概率超过 70%。", "qid": "math-3-q1", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "数量直觉与边界规律", "type": "mcq"}, {"prompt": "一张普通白纸厚约 0.1 毫米。假设它大到可以无限对折，每对折一次厚度翻一倍。如果你已经对折了 20 次，再对折 1 次（第 21 次），厚度大概接近下面哪个高度？", "options": ["一张餐桌高（约 1 米）", "一栋 60 层摩天大楼（约 210 米）", "珠穆朗玛峰高（约 8848 米）", "只有一本书那么厚（约 2 厘米）"], "answer": 1, "difficulty": "进阶", "explanation": "翻倍增长的威力远超直觉：对折 10 次约 10 厘米，对折 20 次约 105 米，第 21 次直接达到约 210 米。", "qid": "math-3-q2", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "数量直觉与边界规律", "type": "mcq"}, {"prompt": "64 支球队参加淘汰赛（输一场就回家），一直打到决出唯一的总冠军。不用一轮一轮慢慢加，直接预测总共要打多少场比赛？", "options": ["32 场", "63 场", "64 场", "127 场"], "answer": 1, "difficulty": "基础", "explanation": "换个角度瞬间秒杀：64 支队最后只留 1 个冠军，必须淘汰 63 支队；每场比赛恰好淘汰 1 支，所以必定打 63 场。", "qid": "math-3-q3", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "数量直觉与边界规律", "type": "mcq"}, {"prompt": "一张 8×8 的黑白格棋盘，被剪掉了对角线上的两个角格（共剩 62 格）。如果用 31 块“刚好盖住两格”的小长条去拼，能不能严丝合缝铺满它？", "options": ["只要有耐心，一定能找到拼法", "永远不可能铺满，最后必然剩下两个同色孤格", "斜着放就能铺满", "取决于从哪一边开始拼"], "answer": 1, "difficulty": "进阶", "explanation": "每块小长条必定盖住 1 黑 1 白。对角线上的两个角格颜色相同，剪掉后剩下的黑白格数量不等（30 对 32），所以永远拼不满。", "qid": "math-3-q4", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "数量直觉与边界规律", "type": "mcq"}, {"prompt": "走廊里有一排 10 盏关着的灯，编号 1 到 10。第 1 个人把所有 1 的倍数开关全按一遍；第 2 个人按 2 的倍数（2,4,6,8,10）；第 3 个人按 3 的倍数……一直到第 10 个人按 10 号灯。全部走完后，亮着的是哪几盏灯？", "options": ["全部都亮着", "只有 1、4、9 号灯亮着", "只有偶数号灯亮着", "全部都灭着"], "answer": 1, "difficulty": "进阶", "explanation": "只有被按了“奇数次”的灯最后才会亮。大多数数的因数都是成对出现的，只有 1×1=1、2×2=4、3×3=9 这种平方数有奇数个因数。", "qid": "math-3-q5", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "数量直觉与边界规律", "type": "mcq"}]}, {"id": "math-4", "title": "直观符号与视觉映射", "questions": [{"prompt": "观察这组图形数字对应：1 → 0，6 → 1，8 → 2，9 → 1，88 → 4，609 → 3。按照这个规律，1809 应该对应哪个数字？", "options": ["2", "3", "4", "5"], "answer": 2, "difficulty": "基础", "explanation": "完全不靠算术，只数数字里的“小圆圈”个数：1(0个) + 8(2个) + 0(1个) + 9(1个) = 4。", "qid": "math-4-q1", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "直观符号与视觉映射", "type": "mcq"}, {"prompt": "有一种趣味算式：2 ★ 3 = 13，3 ★ 4 = 25，4 ★ 5 = 41。按照同样的组合方式，5 ★ 6 等于多少？", "options": ["55", "61", "66", "71"], "answer": 1, "difficulty": "基础", "explanation": "规律是两边各自乘自己再相加：5×5 + 6×6 = 25 + 36 = 61。", "qid": "math-4-q2", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "直观符号与视觉映射", "type": "mcq"}, {"prompt": "一排 4 盏彩灯按“亮、灭、亮、灭”排列。规则是：每按一次总开关，所有灯先整体向左挪一格（最左边的绕到最右边），然后亮的变灭、灭的变亮。按了 2 次总开关后，彩灯会变成什么样？", "options": ["亮、灭、亮、灭（居然和原来一模一样）", "灭、亮、灭、亮", "全部变亮", "全部变灭"], "answer": 0, "difficulty": "进阶", "explanation": "第 1 次：亮灭亮灭 → 左移变 灭亮灭亮 → 反转又变回 亮灭亮灭！每一步都回到原状，所以按多少次都一样。", "qid": "math-4-q3", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "直观符号与视觉映射", "type": "mcq"}, {"prompt": "观察钟表盘上的规律：现在是 9 点，往后过 5 小时是 2 点；现在是 10 点，往后过 6 小时是 4 点。如果有一个只有 7 个刻度（1 到 7）的奇怪钟表，现在指着 5，往后过 10 格会指着几？", "options": ["1", "2", "3", "4"], "answer": 0, "difficulty": "基础", "explanation": "每转 7 格回到原地。过 10 格等于转一圈（7格）再走 3 格：5 → 6 → 7 → 1。", "qid": "math-4-q4", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "直观符号与视觉映射", "type": "mcq"}, {"prompt": "观察四格符号阵列的变化规律：第 1 步 [▲● / ○△]，第 2 步顺时针整体转 90° 变成 [○▲ / △●]，第 3 步变成 [△○ / ●▲]。那么第 4 步左下角的符号应该是？", "options": ["▲", "●", "○", "△"], "answer": 0, "difficulty": "基础", "explanation": "第 3 步右下角是 ▲，顺时针再转 90° 时，右下角会移动到左下角，因此左下角是 ▲。", "qid": "math-4-q5", "dirId": "math", "dirTitle": "数学与数字规律", "subTitle": "直观符号与视觉映射", "type": "mcq"}]}]}, {"id": "physics", "title": "物理与机械直觉", "subtitle": "参考班尼特机械理解（BMCT）与日常物理推演", "tag": "机械物理", "color": "#006A60", "containerColor": "#A2F2E6", "onContainer": "#00201C", "subtopics": [{"id": "phys-1", "title": "班尼特机械理解（BMCT 图示推演）", "questions": [{"prompt": "如图：摆 A（短绳 + 轻球）与摆 B（长绳 + 重球）同时从同一角度松手。预测哪一个来回摆动得更快？", "options": ["摆 A（短绳轻球）更快", "摆 B（长绳重球）更快", "两者摆动快慢完全一样", "重球会停在最低点"], "answer": 0, "difficulty": "基础", "explanation": "班尼特机械测验经典题：单摆周期只取决于绳长，与球重无关；绳越短摆动越快。", "qid": "phys-1-q1", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "班尼特机械理解（BMCT 图示推演）", "type": "mcq"}, {"prompt": "如图：红色左齿轮逆时针转动，通过下方咬合的水平齿条带动右侧灰齿轮（齿条接触灰齿轮顶部）。预测灰齿轮转向：", "options": ["顺时针转动", "逆时针转动", "左右震动不转", "卡死不动"], "answer": 0, "difficulty": "进阶", "explanation": "班尼特齿条传动经典题：左轮逆时针转推动下方齿条向右移动；向右移动的齿条推着灰齿轮顶部向右，因此灰齿轮顺时针转。", "qid": "phys-1-q2", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "班尼特机械理解（BMCT 图示推演）", "type": "mcq"}, {"prompt": "如图：一只装有半箱水的透明水箱平放在斜坡上静止不动。预测箱内水面会呈现哪种倾斜状态？", "options": ["和斜坡平行斜着", "始终保持绝对水平", "向高处倾斜", "变成弧形"], "answer": 1, "difficulty": "基础", "explanation": "皮亚杰水平面直觉测试：静止液体只受竖直重力影响，无论容器如何倾斜，自由液面始终保持水平。", "qid": "phys-1-q3", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "班尼特机械理解（BMCT 图示推演）", "type": "mcq"}, {"prompt": "如图：密闭高铁向右急加速，车厢地板拴着一个飘在空中的氦气球。预测气球瞬间向哪边倾斜？", "options": ["向左（车尾）", "向右（车头）", "保持竖直不动", "直接掉到地板"], "answer": 1, "difficulty": "进阶", "explanation": "重空气因惯性涌向车尾使车尾气压升高，把更轻的氦气球推向车头（右方）。", "qid": "phys-1-q4", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "班尼特机械理解（BMCT 图示推演）", "type": "mcq"}, {"prompt": "如图：跷跷板左边 80 斤离支点距离 1/2，右边 40 斤离支点完整距离 1。松手后跷跷板会？", "options": ["向左砸下去", "稳稳保持水平平衡", "向右砸下去", "不停上下晃动"], "answer": 1, "difficulty": "基础", "explanation": "班尼特力矩平衡题：80 × 0.5 = 40 × 1，两侧力矩完全相等，保持水平平衡。", "qid": "phys-1-q5", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "班尼特机械理解（BMCT 图示推演）", "type": "mcq"}]}, {"id": "phys-2", "title": "水流、浮力与气压生活直觉", "questions": [{"prompt": "一杯满满的清水里飘着冰块，水面恰好与杯口齐平。冰块完全融化后，水面会？", "options": ["溢出杯口", "明显下降", "依然与杯口齐平，不溢出也不下降", "取决于室温"], "answer": 2, "difficulty": "基础", "explanation": "浮冰排开水的体积恰好等于它融化后变成的水的体积，因此水面不变。", "qid": "phys-2-q1", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "水流、浮力与气压生活直觉", "type": "mcq"}, {"prompt": "划小木船飘在池塘里，把船上一块大石头直接推下水沉到池底。池塘水面高度会？", "options": ["略微升高", "略微下降", "完全不变", "先升后降回原位"], "answer": 1, "difficulty": "进阶", "explanation": "石头在船上排开等重的水，沉底后只排开等体积的水；石头密度大于水，排开水变少，水面微降。", "qid": "phys-2-q2", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "水流、浮力与气压生活直觉", "type": "mcq"}, {"prompt": "如图：平行垂挂两张白纸，往两张纸中间缝隙猛吹一口气，两张纸会？", "options": ["向两边分开", "往中间吸在一起", "直直往上飞", "纹丝不动"], "answer": 1, "difficulty": "基础", "explanation": "中间高速气流气压降低，外侧大气压把两张纸压拢在一起。", "qid": "phys-2-q3", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "水流、浮力与气压生活直觉", "type": "mcq"}, {"prompt": "密封大透明箱放在体重秤上，箱内鸽子原本站着，突然振翅稳稳悬停在箱子半空中。此时电子秤读数会？", "options": ["变轻（少了鸽子重量）", "悬停稳住后和原来一模一样", "一直比原来重很多", "直接归零"], "answer": 1, "difficulty": "进阶", "explanation": "鸽子靠向下扇风获得升力，密闭箱内向下的气流最终压在箱底，总重量不变。", "qid": "phys-2-q4", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "水流、浮力与气压生活直觉", "type": "mcq"}, {"prompt": "装满水的塑料瓶侧面下方扎一个小洞，立刻把瓶盖紧紧拧上。小洞里的水接下来会？", "options": ["越喷越远", "流几滴后几乎停住不往外流", "把瓶子吸扁炸开", "倒着吸水"], "answer": 1, "difficulty": "基础", "explanation": "瓶盖密封后外面空气进不去，水流出一丁点瓶内气压就低于外界，大气压稳稳堵住小洞。", "qid": "phys-2-q5", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "水流、浮力与气压生活直觉", "type": "mcq"}]}, {"id": "phys-3", "title": "冷热传递与厨房物理", "questions": [{"prompt": "大热天紧闭门窗，把通电冰箱门彻底敞开指望给屋子降温。几小时后，房间平均温度会？", "options": ["明显变凉", "不降反升，变得更热", "完全不变", "先变凉后结霜"], "answer": 1, "difficulty": "基础", "explanation": "冰箱散热网排出的废热加上压缩机耗电产热，在密闭空间里只会让室温升高。", "qid": "phys-3-q1", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "冷热传递与厨房物理", "type": "mcq"}, {"prompt": "大锅里装着沸腾的水，里面浮着一只装满水的小碗（不碰锅底）。继续大火猛烧，小碗里的水会？", "options": ["和大锅一起剧烈沸腾", "升到 100 度但始终不沸腾冒泡", "一直温热", "很快结冰"], "answer": 1, "difficulty": "进阶", "explanation": "小碗水温追平外锅 100°C 后不再有温差，无法继续吸热，因此不会沸腾。", "qid": "phys-3-q2", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "冷热传递与厨房物理", "type": "mcq"}, {"prompt": "一块木板和一块铁板一起放进 60°C 桑拿房很久，同时用手去摸，你会觉得？", "options": ["木板更烫", "铁板烫得多", "一样烫", "铁板反而更凉"], "answer": 1, "difficulty": "基础", "explanation": "铁导热速度远超木头，高温下它会飞快把热量灌进手心，因此摸起来烫得多。", "qid": "phys-3-q3", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "冷热传递与厨房物理", "type": "mcq"}, {"prompt": "刚煮熟的滚烫白煮蛋立刻过冷水，比起自然晾凉，剥壳时会？", "options": ["蛋壳粘得更死", "蛋白和蛋壳更容易完整分离", "蛋黄重新变生", "鸡蛋缩小一半"], "answer": 1, "difficulty": "基础", "explanation": "遇冷骤缩时蛋白收缩幅度大于硬蛋壳，拉开微小间隙更好剥。", "qid": "phys-3-q4", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "冷热传递与厨房物理", "type": "mcq"}, {"prompt": "海拔 4000 米高原用普通敞口锅煮生鸡蛋，水剧烈沸腾 10 分钟后捞出剥开，鸡蛋最可能是？", "options": ["已经煮得发黑发老", "依然半生不熟", "蛋壳全部融化", "变成泡沫"], "answer": 1, "difficulty": "基础", "explanation": "高原气压低，水不到 90°C 就沸腾，水温不够高导致鸡蛋难以熟透。", "qid": "phys-3-q5", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "冷热传递与厨房物理", "type": "mcq"}]}, {"id": "phys-4", "title": "光影、声音与骑行直觉", "questions": [{"prompt": "站在镜子前 1 米处刚好照出头到腰。往后退到 3 米处，镜子里能照出的身体范围会？", "options": ["能照出全身", "范围变得更小", "依然刚好是头到腰，比例不变", "上下颠倒"], "answer": 2, "difficulty": "进阶", "explanation": "平面镜成像中，能看到的身体高度只取决于镜面高度，与站立距离无关。", "qid": "phys-4-q1", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "光影、声音与骑行直觉", "type": "mcq"}, {"prompt": "晚上从路灯正下方慢慢往前走远，地面上你自己的影子长度会？", "options": ["越来越短", "越来越长", "始终等于身高", "突然消失"], "answer": 1, "difficulty": "基础", "explanation": "走得越远，灯光斜射角度越平，影子被拉得越长。", "qid": "phys-4-q2", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "光影、声音与骑行直觉", "type": "mcq"}, {"prompt": "漆黑屋子里只用纯绿光手电筒照一个纯红苹果，眼中的苹果看起来最像什么颜色？", "options": ["亮黄色", "鲜绿色", "接近黑色", "纯白色"], "answer": 2, "difficulty": "基础", "explanation": "红苹果吸收绿光、只反射红光，在纯绿光下几乎无光反射入眼，呈接近黑色。", "qid": "phys-4-q3", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "光影、声音与骑行直觉", "type": "mcq"}, {"prompt": "拉紧一根橡皮筋拨响；按住正中间只留一半长度再拨响，声音会？", "options": ["音调明显变高更清脆", "变得更低沉", "音调不变只变轻", "发不出声音"], "answer": 0, "difficulty": "基础", "explanation": "有效振动长度减半，振动频率翻倍，音调升高。", "qid": "phys-4-q4", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "光影、声音与骑行直觉", "type": "mcq"}, {"prompt": "骑自行车高速下坡紧急刹停，如果只猛捏死“前轮刹车”，最容易发生什么？", "options": ["稳稳直线停下", "后轮翘起、人顺惯性向前翻滚甩飞", "车子向后倒退", "车铃响起"], "answer": 1, "difficulty": "基础", "explanation": "前轮锁死时上方重心惯性前冲，极易以前轮为支点发生前翻。", "qid": "phys-4-q5", "dirId": "physics", "dirTitle": "物理与机械直觉", "subTitle": "光影、声音与骑行直觉", "type": "mcq"}]}]}, {"id": "geometry", "title": "几何与图形矩阵", "subtitle": "参考瑞文 3×3 矩阵、齿轮联动与三维空间心象", "tag": "瑞文矩阵", "color": "#5B53A8", "containerColor": "#E4DFFF", "onContainer": "#170A63", "subtopics": [{"id": "geo-1", "title": "瑞文 3×3 图形矩阵（零文字推理）", "questions": [{"type": "raven_matrix", "ravenId": "rot_color", "prompt": "观察 3×3 矩阵中每一行箭头方向与每一列颜色的规律，预测右下角缺失图形：", "options": ["图形 A", "图形 B", "图形 C", "图形 D"], "answer": 1, "difficulty": "基础", "explanation": "经典瑞文双维度规律：每行从左到右箭头顺时针旋转 90°（↑→↓），每列从上到下颜色依次变为深蓝→浅灰→白底描边，故右下角为“白色向下的箭头”。", "qid": "geo-1-q1", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "瑞文 3×3 图形矩阵（零文字推理）"}, {"type": "raven_matrix", "ravenId": "latin_three", "prompt": "观察 3×3 矩阵中图形种类与内部小圆点的分布规律，预测右下角缺失图形：", "options": ["图形 A", "图形 B", "图形 C", "图形 D"], "answer": 2, "difficulty": "基础", "explanation": "经典瑞文“三元素分布（拉丁方）”规律：每行、每列都恰好出现圆、方、三角各一次，且中心点数量（1、2、3）同样每行各不重复，因此缺失的是“带 3 个点的三角形”。", "qid": "geo-1-q2", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "瑞文 3×3 图形矩阵（零文字推理）"}, {"type": "raven_matrix", "ravenId": "xor_lines", "prompt": "观察每行前两格叠加得到第三格的规律（重合部分抵消，不重合部分保留），预测右下角缺失图形：", "options": ["图形 A", "图形 B", "图形 C", "图形 D"], "answer": 0, "difficulty": "高阶", "explanation": "瑞文高级矩阵核心“异或（XOR）”规则：把同行第 1 格与第 2 格叠在一起，两格都有的线段互相抵消消失，只出现一次的线段保留，得到第 3 格。", "qid": "geo-1-q3", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "瑞文 3×3 图形矩阵（零文字推理）"}, {"type": "raven_matrix", "ravenId": "count_prog", "prompt": "观察每行与每列圆点数量和线条方向的递进规律，预测右下角缺失图形：", "options": ["图形 A", "图形 B", "图形 C", "图形 D"], "answer": 3, "difficulty": "进阶", "explanation": "数量递进规则：每行向右圆点依次 +1（第 3 行：3 → 4 → 5 个点），且每行外框边数递增（第 3 行为正方形），故右下角为“含 5 个点的正方形”。", "qid": "geo-1-q4", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "瑞文 3×3 图形矩阵（零文字推理）"}, {"type": "raven_matrix", "ravenId": "corner_move", "prompt": "观察黑点在方格四角移动与内部斜线翻转的规律，预测右下角缺失图形：", "options": ["图形 A", "图形 B", "图形 C", "图形 D"], "answer": 1, "difficulty": "进阶", "explanation": "位移规则：同行向右黑点每次顺时针移动 1 个角，同时斜线在“/”与“\\”间交替翻转；据此推演第 3 行第 3 格为“左下角黑点 + 反斜线”。", "qid": "geo-1-q5", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "瑞文 3×3 图形矩阵（零文字推理）"}]}, {"id": "geo-2", "title": "齿轮、滑轮与机械联动推演", "questions": [{"prompt": "5 个齿轮依次咬合排成一排，1 号顺时针旋转。预测 5 号齿轮的转向：", "options": ["顺时针", "逆时针", "卡死无法转动", "转速变为 0"], "answer": 0, "difficulty": "基础", "explanation": "相邻咬合齿轮转向相反：1 顺 → 2 逆 → 3 顺 → 4 逆 → 5 顺。", "qid": "geo-2-q1", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "齿轮、滑轮与机械联动推演", "type": "mcq"}, {"prompt": "3 个齿轮首尾相连咬合成三角形闭环，顺时针拧动 1 号齿轮，接下来会发生什么？", "options": ["三个一起顺时针转", "另外两个逆时针转", "整个结构彻底卡死动弹不得", "齿轮自动弹开"], "answer": 2, "difficulty": "进阶", "explanation": "1 顺逼着 2 逆，2 逆逼着 3 顺，但 3 顺与 1 顺在咬合处顶牛，导致三角形锁死。", "qid": "geo-2-q2", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "齿轮、滑轮与机械联动推演", "type": "mcq"}, {"prompt": "大齿轮 40 齿、小齿轮 10 齿直接咬合。大齿轮顺时针转 1/4 圈时，小齿轮会怎么转？", "options": ["顺时针 1 圈", "逆时针 1 圈", "逆时针 1/4 圈", "逆时针 4 圈"], "answer": 1, "difficulty": "基础", "explanation": "大齿轮转 1/4 圈推过 10 个齿，带动 10 齿小齿轮反向（逆时针）刚好转满 1 整圈。", "qid": "geo-2-q3", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "齿轮、滑轮与机械联动推演", "type": "mcq"}, {"prompt": "不交叉皮带套住大轮（2R）和小轮（R）。大轮顺时针转 1 圈，小轮会怎么转？", "options": ["顺时针转 2 圈", "逆时针转 2 圈", "顺时针转半圈", "逆时针转半圈"], "answer": 0, "difficulty": "基础", "explanation": "开口皮带保持两轮同向；大轮一圈拖出的皮带长度等于小轮两圈，故小轮顺时针转 2 圈。", "qid": "geo-2-q4", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "齿轮、滑轮与机械联动推演", "type": "mcq"}, {"prompt": "用 1 个动滑轮吊起重物（绳子一端固定在天花板）。想把重物提升 2 米，手必须向上拉动多长绳子？", "options": ["1 米", "2 米", "4 米", "6 米"], "answer": 2, "difficulty": "基础", "explanation": "重物上升 2 米，左右两段绳子各缩短 2 米，手必须向上拉动 4 米（省一半力、费一倍距离）。", "qid": "geo-2-q5", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "齿轮、滑轮与机械联动推演", "type": "mcq"}]}, {"id": "geo-3", "title": "三维翻转、涂色与截面心象", "questions": [{"prompt": "一刀笔直切开一个实心正方体，以下哪种切面形状绝对切不出来？", "options": ["三角形", "正方形", "正六边形", "正五边形"], "answer": 3, "difficulty": "高阶", "explanation": "正方体相对两面平行，切到相对面时截线必平行；正五边形没有任何平行边，因此无法切出。", "qid": "geo-3-q1", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "三维翻转、涂色与截面心象", "type": "mcq"}, {"prompt": "标准骰子（相对两面和为 7）平放：1 点朝上，2 点朝前，3 点朝右。朝前翻滚 90° 后，朝上的是几点？", "options": ["2 点", "5 点", "4 点", "6 点"], "answer": 1, "difficulty": "进阶", "explanation": "2 点朝前，对面 5 点朝后。向前翻滚 90° 后，原本朝后的 5 点翻到正上方。", "qid": "geo-3-q2", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "三维翻转、涂色与截面心象", "type": "mcq"}, {"prompt": "27 块白积木拼成 3×3×3 大立方体，外表面全刷红漆。拆开后，一面红漆都没沾到的积木有几块？", "options": ["0 块", "1 块", "6 块", "8 块"], "answer": 1, "difficulty": "基础", "explanation": "只有藏在正中央最里面的 1 块完全不接触外表面。", "qid": "geo-3-q3", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "三维翻转、涂色与截面心象", "type": "mcq"}, {"prompt": "接着上一题，拆开这 27 块刷漆积木，恰好有“两面是红漆”的小积木有几块？", "options": ["8 块", "12 块", "6 块", "16 块"], "answer": 1, "difficulty": "基础", "explanation": "两面刷漆的位于 12 条棱的正中间，每条棱 1 块，共 12 块。", "qid": "geo-3-q4", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "三维翻转、涂色与截面心象", "type": "mcq"}, {"prompt": "一枚硬币紧贴另一枚固定不动的相同硬币边缘，无滑动绕它滚完 1 整圈回到原位。移动硬币自己转了几圈？", "options": ["1 圈", "1.5 圈", "2 圈", "4 圈"], "answer": 2, "difficulty": "高阶", "explanation": "移动硬币圆心轨迹周长是自身周长的 2 倍，因此自转了 2 整圈（硬币悖论）。", "qid": "geo-3-q5", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "三维翻转、涂色与截面心象", "type": "mcq"}]}, {"id": "geo-4", "title": "相对视角与方向路径心象", "questions": [{"prompt": "自行车匀速往前骑过。轮胎最底端贴地那一刹那，接触点相对于地面的瞬时速度是？", "options": ["和车速一样往前", "两倍车速往前", "瞬时静止（速度为 0）", "和车速一样往后"], "answer": 2, "difficulty": "进阶", "explanation": "无滑滚动时，轮胎底端向后的转动速度刚好抵消整车向前的速度，瞬时相对地面静止。", "qid": "geo-4-q1", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "相对视角与方向路径心象", "type": "mcq"}, {"prompt": "面朝正北站立，依次右转 90° → 后转 180° → 左转 45°。最终面向哪个方向？", "options": ["西北", "西南", "东北", "东南"], "answer": 1, "difficulty": "基础", "explanation": "北 → 右90°(东) → 后180°(西) → 左45°(西南)。", "qid": "geo-4-q2", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "相对视角与方向路径心象", "type": "mcq"}, {"prompt": "透明玻璃门外看到正常的字母“R”，推门进去转身从背面看它，会变成？", "options": ["上下颠倒的 R", "左右镜像翻转的 R", "正常的 R", "旋转 90° 的 R"], "answer": 1, "difficulty": "基础", "explanation": "从透明平面背面回看，上下不变，左右镜像互换。", "qid": "geo-4-q3", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "相对视角与方向路径心象", "type": "mcq"}, {"prompt": "你面朝北，朋友面朝南与你面对面。口令“所有人向自己右手边迈一步”，接下来两人会？", "options": ["依然面对面", "错开（你在东、他在西）", "撞在一起", "背靠背"], "answer": 1, "difficulty": "基础", "explanation": "面朝北右手是东，面朝南右手是西，两人会朝相反方向错开。", "qid": "geo-4-q4", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "相对视角与方向路径心象", "type": "mcq"}, {"prompt": "两艘等速快艇同时从码头出发：甲一直向正北，乙一直向正东。从甲艇上看，乙艇正往哪个方向远离？", "options": ["正东南方向", "正东北方向", "正东方", "绕着甲转圈"], "answer": 0, "difficulty": "进阶", "explanation": "甲向北走，在甲眼里乙相对自己向东且向南退去，合成正东南方向。", "qid": "geo-4-q5", "dirId": "geometry", "dirTitle": "几何与图形矩阵", "subTitle": "相对视角与方向路径心象", "type": "mcq"}]}]}, {"id": "language", "title": "语言与符号解码", "subtitle": "零基础人造符号语言、构词规则与语境词义预测", "tag": "符号语言", "color": "#006970", "containerColor": "#9EF0F6", "onContainer": "#002022", "subtopics": [{"id": "lang-1", "title": "零基础符号组合与词义预测", "questions": [{"prompt": "在一门零基础符号语言中：☀ 表示“太阳”，💧 表示“水”，🌱 表示“植物”。已知组合规则中，☀+💧 表示“蒸汽”，💧+🌱 表示“灌溉”。按这套直观造词规律，☀+🌱 最可能表示什么？", "options": ["生长/光合", "枯萎", "冰雹", "夜晚"], "answer": 0, "difficulty": "基础", "explanation": "组合逻辑是“前一个事物作用于后一个事物产生的自然现象”：太阳作用于水产生蒸汽，水作用于植物是灌溉，太阳作用于植物最直观地对应“生长”。", "qid": "lang-1-q1", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "零基础符号组合与词义预测", "type": "mcq"}, {"prompt": "某符号语言中：● 表示“大”，○ 表示“小”，▲ 表示“山”，≈ 表示“水”。已知 ●≈ 表示“大海”，○▲ 表示“土丘”。那么 ○≈ 和 ●▲ 分别最可能表示？", "options": ["小溪 和 高山", "暴雨 和 火山", "冰块 和 沙漠", "深渊 和 平原"], "answer": 0, "difficulty": "基础", "explanation": "修饰符前置规律：●（大）/○（小）放在事物符号前表规模，因此 ○≈ = 小水（小溪），●▲ = 大山（高山）。", "qid": "lang-1-q2", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "零基础符号组合与词义预测", "type": "mcq"}, {"prompt": "在某图形文字里：□ 表示“房子”，👤 表示“人”，🔥 表示“火”，🍲 表示“食物”。已知 [□+🔥] 表示“温暖的家”，[□+👤] 表示“家人”。如果看到 [□+🍲]，它最可能表示哪个地方？", "options": ["厨房/餐厅", "菜市场", "农田", "医院"], "answer": 0, "difficulty": "基础", "explanation": "以“房子 □”为核心容器，内部装入“食物 🍲”，直观指向专门处理或享用食物的室内空间——厨房/餐厅。", "qid": "lang-1-q3", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "零基础符号组合与词义预测", "type": "mcq"}, {"prompt": "某符号语言用箭头表示动作方向：→ 表示“给/向外”，← 表示“拿/向内”，👁 表示“看”，👄 表示“说”。已知 [👄→] 表示“告诉别人”，[👁←] 表示“注意到”。那么 [👄←] 最可能表示什么动作？", "options": ["大声喊叫", "打听/倾听别人说", "闭嘴不言", "自言自语"], "answer": 1, "difficulty": "进阶", "explanation": "→ 代表信息从自己向外发出，← 代表信息从外部向自己收回；与“说话 👄”结合，向内收回言语即“倾听/打听”。", "qid": "lang-1-q4", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "零基础符号组合与词义预测", "type": "mcq"}, {"prompt": "一门抽象符号语言规定：符号重复一次表示“很多”，符号中间加斜线“/”表示“相反或缺少”。已知 ◇ 表示“光”，◇◇ 表示“耀眼/光明”，/◇ 表示“黑暗”。如果 ☆ 表示“声音”，那么 /☆☆ 最可能表示什么？", "options": ["极其吵闹", "极其安静/死寂", "悦耳的音乐", "回声"], "answer": 1, "difficulty": "进阶", "explanation": "☆☆ 表示“很多/很强”，叠加 /（相反）即“完全相反的极致状态”——从极吵翻转为极度安静（死寂）。", "qid": "lang-1-q5", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "零基础符号组合与词义预测", "type": "mcq"}]}, {"id": "lang-2", "title": "人造词根与词形变化推演", "questions": [{"prompt": "在一门虚构的口语中：taka = 走，takalu = 走过，mira = 吃，miralu = 吃过，sopa = 看。请预测“看过”在这门语言里应该怎么说？", "options": ["lusopa", "sopalu", "sopaka", "talu"], "answer": 1, "difficulty": "基础", "explanation": "通过对比 taka/takalu 和 mira/miralu，可提取出后缀 -lu 表示“已经完成/过去”，因此 sopa + lu = sopalu。", "qid": "lang-2-q1", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "人造词根与词形变化推演", "type": "mcq"}, {"prompt": "继续上面的虚构语言：已知前缀 na- 表示“不/没有”（例如 nataka = 不走，namiralu = 没吃过）。那么 nasopalu 的准确意思是？", "options": ["不想看", "没看过", "正在看", "看错了"], "answer": 1, "difficulty": "基础", "explanation": "词素拆解：na-（没） + sopa（看） + -lu（过） = 没看过。", "qid": "lang-2-q2", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "人造词根与词形变化推演", "type": "mcq"}, {"prompt": "某虚构语言中：bela = 唱歌，belani = 歌手；kora = 捕鱼，korani = 渔夫；duma = 造船。如果要表达“造船的人（船匠）”，应该怎么说？", "options": ["niduma", "dumani", "dumala", "koraduma"], "answer": 1, "difficulty": "基础", "explanation": "后缀 -ni 加在动作词后表示“从事该动作的人”，因此 duma + ni = dumani。", "qid": "lang-2-q3", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "人造词根与词形变化推演", "type": "mcq"}, {"prompt": "在某部落的虚构语言里：lumi = 一棵树，lumimi = 森林；pako = 一滴水，pakoko = 湖泊；sena = 一颗星。按此构词规律，“星空/星群”最可能怎么表达？", "options": ["sesena", "senana", "senami", "nasena"], "answer": 1, "difficulty": "进阶", "explanation": "规律是“重复词尾的最后一个音节”来表示大量聚集：lu-mi → lu-mi-mi，pa-ko → pa-ko-ko，因此 se-na → se-na-na。", "qid": "lang-2-q4", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "人造词根与词形变化推演", "type": "mcq"}, {"prompt": "某虚构语言用中间插入音节来改变词义：kan = 跑，k-or-an (koran) = 快跑；tip = 跳，t-or-ip (torip) = 高跳；mel = 喊。请预测“大声喊”会变成什么词？", "options": ["ormel", "melor", "morel", "merol"], "answer": 2, "difficulty": "高阶", "explanation": "这是“中缀”构词法：把加强音节 -or- 插在首辅音之后（k+or+an，t+or+ip），因此 m+or+el = morel。", "qid": "lang-2-q5", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "人造词根与词形变化推演", "type": "mcq"}]}, {"id": "lang-3", "title": "陌生语序与句法结构预测", "questions": [{"prompt": "某陌生语言的句子对照如下：① “猫 鱼 追” = 猫追鱼；② “狗 球 咬” = 狗咬球。如果在这门语言里听到 “鸟 虫 吃”，它的意思是？", "options": ["虫吃鸟", "鸟吃虫", "鸟和虫一起吃", "吃掉鸟和虫"], "answer": 1, "difficulty": "基础", "explanation": "该语言采用“主语 + 宾语 + 动词”语序（动作放在最后），因此“鸟 虫 吃”意为“鸟吃虫”。", "qid": "lang-3-q1", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "陌生语序与句法结构预测", "type": "mcq"}, {"prompt": "在另一门虚构符号语言中：① [追 猫 鱼] = 鱼追猫；② [吃 苹果 小孩] = 小孩吃苹果。请预测 [看 星星 老人] 表示什么意思？", "options": ["星星看老人", "老人看星星", "老人和星星互相看", "老人在星星上"], "answer": 1, "difficulty": "进阶", "explanation": "观察语序：动词在最前，紧接着是被动作的对象（宾语），最后才是发出动作的人（主语），即“动-宾-主”。所以是“老人看星星”。", "qid": "lang-3-q2", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "陌生语序与句法结构预测", "type": "mcq"}, {"prompt": "已知虚构语言对照：① kela(红) pon(花) = 红花；② toro(大) mika(屋) = 大屋；③ mika(屋) -po = 在屋里。那么“在红屋里”应当怎么排列？", "options": ["kela mika -po", "-po kela mika", "mika kela -po", "kela -po mika"], "answer": 0, "difficulty": "基础", "explanation": "形容词放在名词前（kela mika = 红屋），表示地点的 -po 放在名词短语末尾，合起来是 kela mika -po。", "qid": "lang-3-q3", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "陌生语序与句法结构预测", "type": "mcq"}, {"prompt": "某语言用助词“ga”标出谁做动作，用“bo”标出动作对象，语序可以自由调换。已知“猫ga 老鼠bo 抓”和“老鼠bo 猫ga 抓”都表示“猫抓老鼠”。那么“汤bo 弟弟ga 喝”的意思是？", "options": ["汤喝弟弟", "弟弟喝汤", "弟弟被汤烫到了", "句子语法错误无法理解"], "answer": 1, "difficulty": "进阶", "explanation": "靠标记词而非位置区分主宾：带 ga 的是动作发出者（弟弟），带 bo 的是对象（汤），因此意思是“弟弟喝汤”。", "qid": "lang-3-q4", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "陌生语序与句法结构预测", "type": "mcq"}, {"prompt": "某符号语言里，把一句话的第一个词和最后一个词互换位置，就会从“陈述句”变成“疑问句”。已知“风 吹 树叶”表示“风吹动了树叶”。那么“树叶 吹 风”在这门语言里表示什么？", "options": ["树叶吹动了风", "风吹动树叶了吗？", "没有风也没有树叶", "树叶正在落下"], "answer": 1, "difficulty": "进阶", "explanation": "题目明确给出了“首尾互换 = 变疑问句”的句法规则，因此不能按字面直译成树叶吹风，而应预测为疑问句“风吹动树叶了吗？”。", "qid": "lang-3-q5", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "陌生语序与句法结构预测", "type": "mcq"}]}, {"id": "lang-4", "title": "语境线索与隐喻引申推演", "questions": [{"prompt": "假设你完全不认识“◇”这个新词，但在日常对话里听到三句话：①“下雨了，快把◇撑开”；②“太阳太毒了，带把◇遮一下”；③“进屋前把湿漉漉的◇放在门口”。请预测“◇”指什么？", "options": ["雨衣", "伞", "帐篷", "帽子"], "answer": 1, "difficulty": "基础", "explanation": "同时满足“撑开”“防雨+遮阳”“进屋前可放在门口”且用“把”做量词的日常物品，唯一指向“伞”。", "qid": "lang-4-q1", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "语境线索与隐喻引申推演", "type": "mcq"}, {"prompt": "某外星语言里，同一个词“zuma”在描述身体时指“手腕或脚踝”，在描述路途时指“两条路的交叉口”，在描述故事时指“决定胜负的关键一步”。如果他们用“zuma”形容一个人，最可能是指？", "options": ["个子很高的人", "团队里起承上启下作用的核心枢纽人物", "跑得最快的人", "非常固执的人"], "answer": 1, "difficulty": "进阶", "explanation": "提取三个语境的共同抽象核心：“连接两段、决定转向的关键节点”，引申到人际角色即核心枢纽人物。", "qid": "lang-4-q2", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "语境线索与隐喻引申推演", "type": "mcq"}, {"prompt": "某地方言里没有专门的“明天”和“昨天”两个词，而是把“面向太阳升起的一边”称为“前日”，把“背对的方向”称为“后日”。如果当地人说“我打算等两个‘前日’后再动身”，他最可能指什么时候？", "options": ["两天前", "两天后（后天）", "今天中午", "两个月前"], "answer": 1, "difficulty": "进阶", "explanation": "抓住该文化的时间隐喻方向：面向未来（日出方向）为“前”，因此“两个前日后”指未来的两天后。", "qid": "lang-4-q3", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "语境线索与隐喻引申推演", "type": "mcq"}, {"prompt": "在某游牧部落的语言里，形容一个人“心像结冰的湖面”表示冷漠，形容一个人“心像宽阔的草原”表示大度。如果长老称赞一个年轻人“说话像锋利的箭”，这最可能是在夸他？", "options": ["说话声音特别大", "说话直击要害、一针见血、毫不拖泥带水", "喜欢到处惹是生非", "擅长射箭打猎"], "answer": 1, "difficulty": "基础", "explanation": "结合“称赞”的语境极性与“锋利的箭”的核心特征（精准、快速、直达靶心），可推断为夸奖言辞精准切中要害。", "qid": "lang-4-q4", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "语境线索与隐喻引申推演", "type": "mcq"}, {"prompt": "在某符号语言里，词根“kura”原意是“火苗”。人们后来用“kura”去形容“刚萌生的念头”，又用“大 kura”形容“熊熊怒火”。按这种隐喻逻辑，如果一个人说“我的 kura 熄灭了”，他最可能想表达什么？", "options": ["家里的炉子没柴了", "彻底失去了热情、动力或希望", "终于消气冷静下来了（仅指怒火）", "准备去睡觉"], "answer": 1, "difficulty": "进阶", "explanation": "火苗在跨文化隐喻中普遍代表内在生命力、灵感与热情，“火苗熄灭”最自然地引申为热情与动力的枯竭。", "qid": "lang-4-q5", "dirId": "language", "dirTitle": "语言与符号解码", "subTitle": "语境线索与隐喻引申推演", "type": "mcq"}]}]}, {"id": "emotion", "title": "情感与共情推演", "subtitle": "参考 MSCEIT 情绪演变链、混合情绪与共情拐点", "tag": "MSCEIT情商", "color": "#9B3F6B", "containerColor": "#FFD8E8", "onContainer": "#3D0022", "subtopics": [{"id": "emo-1", "title": "MSCEIT 情绪演变链与混合情绪", "questions": [{"prompt": "【MSCEIT 情绪演变】小王本就因堆积如山的工作感到焦虑和紧绷，此时主管又面无表情地塞给他一个明天必须交的紧急项目。他的情绪最可能立刻演变为？", "options": ["平静与释然", "不堪重负、委屈并转向压抑的愤怒", "兴奋与好奇", "自豪与得意"], "answer": 1, "difficulty": "基础", "explanation": "MSCEIT 情绪变化分支经典范式：当焦虑（高唤醒负情绪）叠加失控感与不公感时，情绪链条会迅速滑向崩溃感与怨愤。", "qid": "emo-1-q1", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "MSCEIT 情绪演变链与混合情绪", "type": "mcq"}, {"prompt": "【MSCEIT 混合情绪】一个人在期待已久的抽奖中以为自己稳赢，开奖瞬间却发现与大奖擦肩而过。以下哪组基础情绪的混合最精准地构成了他此刻的“失望”？", "options": ["惊讶 + 悲伤", "愤怒 + 厌恶", "恐惧 + 害羞", "快乐 + 疑惑"], "answer": 0, "difficulty": "基础", "explanation": "MSCEIT 情绪混合规律：预期突然落空（惊讶）叠加失去感（悲伤），共同合成“失望”。", "qid": "emo-1-q2", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "MSCEIT 情绪演变链与混合情绪", "type": "mcq"}, {"prompt": "【MSCEIT 情绪升级】小李在会上被公开批评后笑着说“没事”，但随后的半小时一言不发，散会后把所有文件整理得极度工整。接下来一周，他最可能处于哪种情绪状态？", "options": ["早已彻底忘怀", "表面克制、内心持续存有防御戒备与自尊刺痛", "对批评者充满感激", "彻底放弃这份工作"], "answer": 1, "difficulty": "基础", "explanation": "表面自嘲是体面缓冲，随后异常沉默与过度工整暴露出自尊受挫后的防御补偿。", "qid": "emo-1-q3", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "MSCEIT 情绪演变链与混合情绪", "type": "mcq"}, {"prompt": "【MSCEIT 情绪拐点】阿珍刚休完轻松愉快的长假回到家，心情平静满足。如果她一进门就立刻列出一张写满 30 项繁琐家务和账单的清单，她的好心情接下来最可能？", "options": ["变得更加平静满足", "迅速被压迫感和烦躁感冲散", "转化为强烈的骄傲", "毫无变化"], "answer": 1, "difficulty": "基础", "explanation": "MSCEIT 情绪管理分支真实原型：在宁静恢复期立刻引入高负荷待办清单，会迅速打断愉悦维持，诱发焦虑。", "qid": "emo-1-q4", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "MSCEIT 情绪演变链与混合情绪", "type": "mcq"}, {"prompt": "【MSCEIT 混合情绪】当一个人既非常渴望站上舞台展示自己，又极度害怕当众出丑时，这两种相反情绪叠加产生的典型复合状态是？", "options": ["彻底的麻木", "夹杂着兴奋与紧张的“忐忑/舞台焦虑”", "纯粹的愤怒", "深度的厌倦"], "answer": 1, "difficulty": "基础", "explanation": "高期待（趋近动机）与高恐惧（回避动机）同时激活，会合成典型的忐忑与高度唤醒的紧张感。", "qid": "emo-1-q5", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "MSCEIT 情绪演变链与混合情绪", "type": "mcq"}]}, {"id": "emo-2", "title": "亲密关系与情绪升级/缓和", "questions": [{"prompt": "伴侣因你忘记纪念日很生气，你解释说：“我最近加班这么累，忘了又不是故意的，你能不能体谅一下？”这句话出口后，争吵最可能？", "options": ["伴侣立刻愧疚安慰你", "矛盾升级，焦点变成“你不仅错还怪我不懂事”", "双方冷静复盘日程表", "伴侣觉得很有道理"], "answer": 1, "difficulty": "基础", "explanation": "在对方情绪未被承接时反向指责，会叠加委屈感，直接引爆二次冲突。", "qid": "emo-2-q1", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "亲密关系与情绪升级/缓和", "type": "mcq"}, {"prompt": "激烈争吵中，一方说：“我现在太冲动怕说伤人的话，给我 20 分钟冷静，20 分钟后我一定回来继续聊。”这最可能带来？", "options": ["被当成冷暴力立刻分手", "大幅降低说出不可挽回狠话的概率，利于后续理性沟通", "20 分钟后假装没事发生", "激起更剧烈冲突"], "answer": 1, "difficulty": "基础", "explanation": "带明确回归承诺的暂停能阻断情绪淹没，同时避免对方的被遗弃焦虑。", "qid": "emo-2-q2", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "亲密关系与情绪升级/缓和", "type": "mcq"}, {"prompt": "父母打电话反复叮嘱“多穿衣少吃外卖”，你烦躁地回了一句“知道了，我又不是三岁小孩”并挂断。接下来几天最可能出现？", "options": ["父母从此彻底不再关心你", "父母受伤不敢打扰，你冷静后内疚，双方因尴尬陷入沉默", "父母觉得你长大了很欣慰", "立刻爆发家庭大战"], "answer": 1, "difficulty": "基础", "explanation": "唠叨常是爱意的笨拙表达，生硬顶撞会造成双向愧疚与疏离。", "qid": "emo-2-q3", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "亲密关系与情绪升级/缓和", "type": "mcq"}, {"prompt": "伴侣向你吐槽奇葩同事，你听完立刻给出 3 条极具逻辑的应对方案，对方却兴致全无地说“算了跟你说不通”。接下来如果你继续争辩方案有多合理，气氛会？", "options": ["对方茅塞顿开感谢你", "对方更加烦躁并彻底关闭倾诉窗口（此刻他要的是情绪同盟而非说教）", "对方立刻照做", "气氛变得轻松幽默"], "answer": 1, "difficulty": "基础", "explanation": "倾诉初期跳过共情直接进入问题解决模式，会让对方觉得被评判而非被理解。", "qid": "emo-2-q4", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "亲密关系与情绪升级/缓和", "type": "mcq"}, {"prompt": "原本经常因小事争吵的伴侣，最近突然不再争辩、凡事都说“都行、你决定就好”。这在关系中通常预示着？", "options": ["彻底磨合完毕进入完美和谐", "情感倦怠或心死的退缩信号，若不干预可能走向疏离", "对方最近工作太闲了", "对方学会了绝对顺从"], "answer": 1, "difficulty": "进阶", "explanation": "突然的全面放弃沟通与情感抽离，往往比争吵更危险，是关系滑向冷漠的前兆。", "qid": "emo-2-q5", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "亲密关系与情绪升级/缓和", "type": "mcq"}]}, {"id": "emo-3", "title": "挫折、嫉妒与心理防御机制", "questions": [{"prompt": "起点相同的同学 A 拿到高薪工作、B 屡屡碰壁。A 约 B 吃饭庆祝并反复说“其实面试很简单，运气好而已”。接下来 B 的心理最可能？", "options": ["深受鼓舞信心倍增", "产生微妙刺痛与嫉妒，甚至开始暗中挑剔或逐渐疏远 A", "觉得 A 极度谦虚", "立刻请 A 吃饭"], "answer": 1, "difficulty": "进阶", "explanation": "向上社会比较叠加“其实很简单”，会无意放大失意者的无能感，触发自我保护性疏离。", "qid": "emo-3-q1", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "挫折、嫉妒与心理防御机制", "type": "mcq"}, {"prompt": "一个人花大价钱买了一款并不好用的产品，朋友当面指出明显缺陷时，他的第一反应最可能是？", "options": ["立刻承认自己买亏了", "极力为产品辩护，找出各种理由证明它其实很值", "马上扔进垃圾桶", "感谢朋友帮避坑"], "answer": 1, "difficulty": "基础", "explanation": "认知失调：承认买错会威胁自我聪明感，大脑本能通过合理化来缓解不适。", "qid": "emo-3-q2", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "挫折、嫉妒与心理防御机制", "type": "mcq"}, {"prompt": "某员工一直想晋升，竞聘前一周却突然敷衍请假，落选后对大家说“我本来就没认真准备，认真肯定上”。长此以往他最可能？", "options": ["下次突然全力以赴拿第一", "形成“提前找借口保护自尊”的逃避习惯，锁定失败循环", "靠以退为进直接升职", "立刻创业成功"], "answer": 1, "difficulty": "进阶", "explanation": "自我妨碍短期保全了面子，但长期会让人永远不敢全力以赴。", "qid": "emo-3-q3", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "挫折、嫉妒与心理防御机制", "type": "mcq"}, {"prompt": "平时很抠门的人，却总在背后激烈批评别人“太爱占小便宜”。如果有人当众指出他自己也很抠，他最可能的反应是？", "options": ["虚心接受立刻改掉", "格外暴怒并极力否认（心理投射被戳破引发强烈防御）", "哈哈大笑表示认同", "立刻请全场喝奶茶"], "answer": 1, "difficulty": "进阶", "explanation": "人越是羞于承认自身某项特质，就越容易向外投射攻击，被直接点破时防御反射最强。", "qid": "emo-3-q4", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "挫折、嫉妒与心理防御机制", "type": "mcq"}, {"prompt": "孩子考了 60 分怕被骂，回家先大哭说“老师出题太偏了”。家长若立刻严厉拆穿“别找借口，你就是没复习”，孩子接下来最可能？", "options": ["立刻虚心认错去刷题", "情绪崩溃、更加执拗辩解，以后学会隐瞒成绩", "开始认真整理错题", "对老师充满感激"], "answer": 1, "difficulty": "基础", "explanation": "恐惧驱动下的防御归因若遭迎头痛击，会激活羞耻感与对抗反射。", "qid": "emo-3-q5", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "挫折、嫉妒与心理防御机制", "type": "mcq"}]}, {"id": "emo-4", "title": "共情干预与情绪拐点预测", "questions": [{"prompt": "愤怒的客户在柜台咆哮。客服放低音量、先复述委屈并说“换作我等三天没消息，我同样非常生气”。接下来局面最可能？", "options": ["客户声音更大", "客户对抗能量失去着力点，情绪显著回落，开始愿听方案", "客户立刻要求十倍赔偿", "围观群众起哄"], "answer": 1, "difficulty": "基础", "explanation": "情绪标定与镜像共情发出“被看见”的信号，能迅速降低防御和攻击性。", "qid": "emo-4-q1", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "共情干预与情绪拐点预测", "type": "mcq"}, {"prompt": "团队连加两周班项目仍被否决，士气跌到谷底。负责人开场说“方向责任在我，大家辛苦我都看在眼里，今晚先全员休息，明天再一起调”。团队情绪最可能？", "options": ["立刻彻底散伙", "卸下羞耻与委屈，迅速止跌回暖并更愿意并肩返工", "大家指责负责人无能", "毫无任何触动"], "answer": 1, "difficulty": "进阶", "explanation": "主动兜底责任 + 认可付出 + 给予喘息空间，比追责或空洞鸡汤有效得多。", "qid": "emo-4-q2", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "共情干预与情绪拐点预测", "type": "mcq"}, {"prompt": "好友刚失恋痛哭问“我是不是很差劲”。若你温柔具体地指出他的闪光点，并说“关系结束不代表你的价值打折”，接下来几天他最可能？", "options": ["更加自我否定", "逐步稳住自我价值感，更快走出自我攻击泥潭", "立刻跑去报复前任", "觉得你在敷衍他"], "answer": 1, "difficulty": "基础", "explanation": "失恋初期伴随自我价值崩塌，具体真诚的价值锚定最有助于情绪复原。", "qid": "emo-4-q3", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "共情干预与情绪拐点预测", "type": "mcq"}, {"prompt": "内向新同事聚餐时一直低头看手机，老同事突然大声向全桌喊：“大家快多照顾新来的，别让他冷场！”接下来新同事最可能？", "options": ["立刻放松侃侃而谈", "瞬间成为焦点反而更加局促尴尬，更想找借口早退", "主动站起来唱歌", "兴奋地挨个敬酒"], "answer": 1, "difficulty": "基础", "explanation": "对社交敏感者而言，被当众聚焦只会放大焦虑；低压力一对一交流才有效。", "qid": "emo-4-q4", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "共情干预与情绪拐点预测", "type": "mcq"}, {"prompt": "冤枉下属后第二天私下道歉，但在最后加了一句“不过你当时汇报得确实也不够清楚”。听完这句，下属心里的感受最可能是？", "options": ["觉得非常客观公正", "前面的道歉诚意几乎被“不过”一笔勾销，依然留下心结", "立刻反思自己", "完全不在意"], "answer": 1, "difficulty": "基础", "explanation": "道歉后紧跟“但是/不过”会被大脑解读为推卸责任与反向归咎。", "qid": "emo-4-q5", "dirId": "emotion", "dirTitle": "情感与共情推演", "subTitle": "共情干预与情绪拐点预测", "type": "mcq"}]}]}, {"id": "social", "title": "社交与事件发展", "subtitle": "职场协作、人情世故与现实事件链条预判", "tag": "社会洞察", "color": "#B05000", "containerColor": "#FFDBC8", "onContainer": "#381500", "subtopics": [{"id": "soc-1", "title": "职场沟通与团队协作走向", "questions": [{"prompt": "跨部门项目启动会上，大家气氛融洽地定下了宏大目标，但散会时既没有明确每个任务的唯一负责人，也没有约定下次检查节点。两周后这个项目最可能呈现什么状态？", "options": ["大家凭自觉默契推进，提前完工", "陷入责任弥散，每个人都以为别人在跟进，进度几乎停滞", "自然涌现出一位完美领导者接管一切", "项目自动缩减规模后顺利上线"], "answer": 1, "difficulty": "基础", "explanation": "旁观者效应与责任弥散：多人共同负责往往等于无人负责，缺乏明确 DRI（直接责任人）和里程碑的项目极易在两周内空转。", "qid": "soc-1-q1", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "职场沟通与团队协作走向", "type": "mcq"}, {"prompt": "你在公司大群里直接 @ 了另一部门的同事，指出他交付的数据有三个低级错误。接下来你和他的合作关系最可能走向？", "options": ["他非常感激你的严谨，以后优先配合你", "他在大群里被迫极力辩解找补，之后你的需求大概率会被他“按流程慢悠悠处理”", "他的老板会立刻给你发奖金", "以后大家都会喜欢在群里互相挑错"], "answer": 1, "difficulty": "基础", "explanation": "公开纠错会触发极强的颜面威胁，对方为了在领导和同事面前挽回尊严，往往会从“解决问题”转向“防御反击”与隐性不合作。", "qid": "soc-1-q2", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "职场沟通与团队协作走向", "type": "mcq"}, {"prompt": "老板在周五下午 5 点半发来一条消息：“下周汇报的方案我看了，感觉还差一点意思，你周末有空的话再琢磨琢磨。”如果你只回复“好的老板”，不追问任何细节，周一早会最可能发生什么？", "options": ["你按自己理解改完，老板非常满意", "你加班改了一整版，周一老板看后却说“不是这个方向”，双方都觉得沮丧", "老板周一忘了这件事", "团队自动帮你改好了"], "answer": 1, "difficulty": "基础", "explanation": "“差一点意思”属于高模糊度指令，未对齐核心痛点（是数据不够、视角太窄还是风格不对）就盲目返工，命中率极低。", "qid": "soc-1-q3", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "职场沟通与团队协作走向", "type": "mcq"}, {"prompt": "团队里最核心的资深工程师最近突然不再在会上争论技术方案，而是顺从所有决定，同时开始默默把所有交接文档写得异常详尽。这一系列细节预示着什么？", "options": ["他修身养性，性格变得更温和了", "他大概率已经萌生去意，正在为离职做安静的收尾准备", "他准备竞聘管理岗位", "项目已经完全没有技术难点了"], "answer": 1, "difficulty": "进阶", "explanation": "不再争论意味着心理撤出（不再对未来结果负责），而主动完善交接文档则是职业素养高的员工准备离职的典型前兆。", "qid": "soc-1-q4", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "职场沟通与团队协作走向", "type": "mcq"}, {"prompt": "一个需要三个部门配合的紧急需求，你先分别私下找三位对接人聊清利弊并达成共识，最后再拉大群发正式邮件确认。对比直接拉群宣布，接下来推进会？", "options": ["多此一举，白白浪费时间", "大群里几乎零阻力快速通过，因为核心顾虑已在私下被消化且没人感到被突袭", "三位对接人会联合抵制你", "邮件会被所有人忽略"], "answer": 1, "difficulty": "基础", "explanation": "“会前对齐、会上确认”（日企称根回し）能避免公开场合的立场僵化，极大降低群体摩擦成本。", "qid": "soc-1-q5", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "职场沟通与团队协作走向", "type": "mcq"}]}, {"id": "soc-2", "title": "谈判博弈与微妙人情世故", "questions": [{"prompt": "你和二手车卖家议价，你一上来就把自己真实的心理最高底价 8 万元直接亮了出来，并诚恳表示“一分不能再多”。接下来谈判最可能怎么发展？", "options": ["卖家感动于你的真诚，主动降到 7.5 万", "8 万元会立刻变成卖家的心理锚点下限，他会从 8.5 万往下磨，最终你很难低于 8 万成交", "交易立刻告吹", "卖家直接送你一年保险"], "answer": 1, "difficulty": "基础", "explanation": "谈判锚定效应：过早暴露保留价格会直接丧失博弈缓冲空间，对方只会把你的底线当成新的谈判起点。", "qid": "soc-2-q1", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "谈判博弈与微妙人情世故", "type": "mcq"}, {"prompt": "老同学突然发来一条“在吗？”但后面没有任何下文。结合常见社交规律，如果你立刻回“在的，怎么了？”，接下来最有可能收到什么内容？", "options": ["一笔意外的转账惊喜", "一个需要你帮忙（借钱、砍一刀、拉票或找关系）但对方觉得有点不好意思直接开口的请求", "一段纯学术讨论", "对方发错人了"], "answer": 1, "difficulty": "基础", "explanation": "先试探在线状态而不说明来意，通常是求助方在利用“已经答应在场”的微承诺效应，降低你拒绝的概率。", "qid": "soc-2-q2", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "谈判博弈与微妙人情世故", "type": "mcq"}, {"prompt": "你在饭局上帮一位不太熟的朋友解了围，对方热情地说“改天一定请你吃饭！”。如果散场前你们没有约定具体的时间或地点，接下来大概率会？", "options": ["三天内收到他的正式请柬", "这顿饭永远停留在礼貌客套层面，不会真正发生", "他会直接给你转饭钱", "你们立刻变成挚友"], "answer": 1, "difficulty": "基础", "explanation": "没有具体时间锚点的“改天请吃饭”属于高语境社交礼仪中的情绪闭环，功能是当下致谢而非履约计划。", "qid": "soc-2-q3", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "谈判博弈与微妙人情世故", "type": "mcq"}, {"prompt": "朋友找你借一笔数目不小的钱，并反复保证“下个月发奖金一定还”，但你知道他平时消费毫无节制且已有多笔欠款。如果你碍于面子借了出去，下个月最可能的发展是？", "options": ["他痛改前非准时还清", "到了期限他不仅没还，还会因为躲避催债开始疏远你，最终钱没回来、朋友也没做成", "他会加倍还你利息", "他的家人会主动替他还清"], "answer": 1, "difficulty": "基础", "explanation": "信用行为具有高度惯性；超出承受能力的熟人借贷往往引发“欠债者反感债主”的心理回避，导致钱情两失。", "qid": "soc-2-q4", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "谈判博弈与微妙人情世故", "type": "mcq"}, {"prompt": "在一场商务合作谈判僵持不下时，对方代表突然说“这个问题我一个人做不了主，得回去请示一下总部委员会”。这通常意味着什么？", "options": ["他完全没有实权，白谈了", "他正在使用“红白脸/上级缓冲”策略，借此拖延时间、试探你的急迫度或逼你让步", "合作已经彻底失败", "总部委员会明天就会批准全部条件"], "answer": 1, "difficulty": "进阶", "explanation": "诉诸“不在场的更高权威”是经典谈判技巧，既能避免当场翻脸，又能为己方争取重新评估和施加时间压力的空间。", "qid": "soc-2-q5", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "谈判博弈与微妙人情世故", "type": "mcq"}]}, {"id": "soc-3", "title": "公共事件与舆论发酵链条", "questions": [{"prompt": "某知名餐饮品牌被曝光后厨卫生问题。品牌公关在 2 小时后发了一篇措辞强硬的律师函，宣称“造谣必究”并删除评论区质疑，却未对曝光视频做任何实质核查。接下来 48 小时舆论最可能如何演变？", "options": ["网友被律师函震慑，事件迅速平息", "引发剧烈的“史翠珊效应”，激怒公众导致媒体深挖更多黑料，危机成倍扩大", "销量反而因为知名度提升而暴涨", "竞争对手会站出来替它说话"], "answer": 1, "difficulty": "基础", "explanation": "史翠珊效应（Streisand Effect）：在事实尚未澄清时强硬压制声音，会把“卫生问题”升级为“傲慢欺压消费者”的道德风暴。", "qid": "soc-3-q1", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "公共事件与舆论发酵链条", "type": "mcq"}, {"prompt": "社交媒体上突然爆出一段只有 15 秒、掐头去尾的“路人当街大骂老人”视频，瞬间登上热搜第一，评论区一片声讨。基于过往无数次公共事件规律，接下来 24~72 小时内最值得警惕的走向是？", "options": ["视频里呈现的必然是全部真相", "极可能出现更完整的监控或前情反转，导致舆论 180° 调头，而最早网暴的人悄然隐身", "热搜会持续霸榜一个月", "当事人会立刻成为网红带货"], "answer": 1, "difficulty": "基础", "explanation": "碎片化情绪视频天然剪掉了引发冲突的前因，社交媒体算法又优先放大愤怒情绪，使得“先审后查、随后反转”成为高频剧本。", "qid": "soc-3-q2", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "公共事件与舆论发酵链条", "type": "mcq"}, {"prompt": "某网红景点在长假第一天被曝出“排队 4 小时、物价翻三倍”，大量游客在短视频平台吐槽。假设没有官方强力限流与整顿，长假第 3~5 天该景点的客流和口碑会？", "options": ["立刻变得空无一人", "已订票的游客仍会涌入导致差评滚雪球，但长假结束后的淡季客流与复游率将遭遇断崖式反噬", "游客觉得越挤越说明好玩", "物价会自动跌到比平时更低"], "answer": 1, "difficulty": "进阶", "explanation": "旅游行程具有沉没成本与时间滞后性，短期人流不会瞬间归零，但口碑崩塌会在后续转化周期中造成持久伤害。", "qid": "soc-3-q3", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "公共事件与舆论发酵链条", "type": "mcq"}, {"prompt": "一家口碑不错的初创公司突然宣布“全员降薪 20% 共克时艰”，但与此同时，创始人被员工发现刚换了一辆百万豪车。接下来公司内部最可能发生什么？", "options": ["员工理解创始人压力大，更加拼命工作", "信任彻底崩塌，有能力的核心骨干率先离职，留下的员工陷入大面积消极怠工", "公司股价大涨", "员工自发再降薪 10%"], "answer": 1, "difficulty": "基础", "explanation": "组织公平感是凝聚力的底线，领导层“要求他人牺牲却自我享乐”会触发强烈的背叛感，引发逆向淘汰（能走的人先走）。", "qid": "soc-3-q4", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "公共事件与舆论发酵链条", "type": "mcq"}, {"prompt": "某小众社区一直以高质量深度讨论著称，后来平台为了拉新，将首页流量大幅倾斜给短视频和情绪化八卦帖。半年后，这个社区最可能变成什么样？", "options": ["深度内容和八卦内容共同繁荣", "原本的核心创作者因互动下降和氛围变味而流失，社区整体向泛娱乐化不可逆滑落", "新用户很快全部变成深度创作者", "社区服务器会崩溃"], "answer": 1, "difficulty": "进阶", "explanation": "社区文化遵循“劣币驱逐良币”的稀释规律：低门槛高刺激内容吞噬注意力后，高门槛创作者失去正向反馈便会撤离。", "qid": "soc-3-q5", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "公共事件与舆论发酵链条", "type": "mcq"}]}, {"id": "soc-4", "title": "生活细节与危机苗头预判", "questions": [{"prompt": "一家平时生意很火的连锁健身房，最近突然推出“超低价 5 年卡买一送一”，且要求必须把钱直接转入店长个人微信，同时前台和老教练陆续换成了生面孔。接下来最可能发生什么？", "options": ["健身房融资成功在回馈老客户", "高度疑似资金链断裂前的“跑路收割”信号，不久后可能突然闭店失联", "即将升级为高端五星级会所", "教练们只是集体去培训了"], "answer": 1, "difficulty": "基础", "explanation": "超长周期低价预售 + 资金绕开对公账户 + 核心员工集中流失，是预付式消费商家卷款跑路前的三大经典预警信号。", "qid": "soc-4-q1", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "生活细节与危机苗头预判", "type": "mcq"}, {"prompt": "你刚搬进一栋老旧居民楼，发现楼道消防通道堆满纸箱杂物，物业催缴物业费很积极，但电梯异响报修了两周没人管。未来一年里，居住体验最可能面临什么？", "options": ["只是偶然疏忽，以后会越来越好", "安全隐患与设备故障会频繁出现，且真遇到纠纷时物业大概率推诿扯皮", "房价会因此逆势大涨", "邻居们会自动把杂物清理干净"], "answer": 1, "difficulty": "基础", "explanation": "破窗效应与海因里希法则：对基础安全与维护的长期漠视反映出管理系统的系统性失灵，绝非孤立偶发事件。", "qid": "soc-4-q2", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "生活细节与危机苗头预判", "type": "mcq"}, {"prompt": "一个陌生号码加你好友，对方朋友圈精致且充满正能量，每天对你嘘寒问暖半个月从不提钱，直到第 16 天“无意间”晒出自己在某个小众外汇平台稳赚不赔的截图。接下来最可能发生的剧情是？", "options": ["你遇到了人生贵人带你暴富", "典型的“杀猪盘”诈骗进入收网阶段，对方很快会诱导你先小额试水提现，再引诱大额投入并封号消失", "对方只是想卖给你普通理财书籍", "平台确实存在系统漏洞可以套利"], "answer": 1, "difficulty": "基础", "explanation": "情感铺垫建立信任 → 侧面展示高回报 → 小额甜头破防 → 大额收割，这是杀猪盘极其标准化的剧本链条。", "qid": "soc-4-q3", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "生活细节与危机苗头预判", "type": "mcq"}, {"prompt": "准备自驾去偏远山区露营，出发前看天气预报说当地夜间有中到大雨，但同行朋友拍胸脯说“山里天气预报不准，现在大太阳没事”，且大家没带备用电源和防水篷布。如果坚持按原计划在河谷低洼处扎营，夜间最危险的后果是？", "options": ["最多只是鞋子有点湿", "山区降雨易在短时间内汇集引发山洪或泥石流，低洼河谷扎营可能面临致命险情", "大太阳过后晚上必然晴空万里", "手机信号会因为下雨变强"], "answer": 1, "difficulty": "基础", "explanation": "乐观偏见叠加地理常识盲区：山区局地强降雨极易在河谷快速形成暴涨山洪，是户外露营最高危的场景之一。", "qid": "soc-4-q4", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "生活细节与危机苗头预判", "type": "mcq"}, {"prompt": "你发现家里某个大功率电器的插线板塑料外壳微微发黄变形，摸起来发烫，偶尔还有轻微焦糊味。如果觉得“还能通电用”而继续插着不换，接下来最可能发生什么？", "options": ["塑料定型后反而更耐高温", "接触电阻持续发热导致绝缘层熔化短路，极易在无人看管时引发电气火灾", "只会让电费稍微贵一点", "插线板会自动断电永不损坏"], "answer": 1, "difficulty": "基础", "explanation": "发黄变形与焦味说明内部铜片已氧化松动或过载，电阻增大形成“发热→更氧化→更发热”的正反馈恶性循环，距离起火仅一步之遥。", "qid": "soc-4-q5", "dirId": "social", "dirTitle": "社交与事件发展", "subTitle": "生活细节与危机苗头预判", "type": "mcq"}]}]}, {"id": "gametheory", "title": "多方博弈与策略推演", "subtitle": "换位思考、互相预判与多方利益平衡", "tag": "策略思维", "color": "#00639B", "containerColor": "#CEE5FF", "onContainer": "#001D32", "subtopics": [{"id": "game-1", "title": "多步换位与“预判你的预判”", "questions": [{"prompt": "你和对手玩剪刀石头布，对手是个非常爱耍小聪明的人，他刚刚连续出了两把“石头”赢了你。如果他觉得“你肯定以为我不会再出石头了”，于是打算反套路继续出石头，但你又看穿了他的这一层想法，你下一把最应该出什么？", "options": ["出布", "出剪刀", "出石头", "闭眼随便出"], "answer": 0, "difficulty": "基础", "explanation": "既然你预判他会反套路继续出石头，克制石头的就是布。这是典型的多层换位推演。", "qid": "game-1-q1", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "多步换位与“预判你的预判”", "type": "mcq"}, {"prompt": "十个人坐在一起玩游戏：每人秘密写一个 0 到 100 之间的数字，谁写的数字最接近“所有人所写数字平均数的一半”，谁就赢。如果大家都很聪明且会互相猜测，最终大家写出的数字会越来越接近哪个数？", "options": ["50", "25", "10", "0"], "answer": 3, "difficulty": "高阶", "explanation": "如果平均数最高是 100，一半最多 50，所以没人会写超过 50；大家知道别人不超 50，平均数一半就不超 25……层层递推下去，数字会一路向 0 塌缩。", "qid": "game-1-q2", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "多步换位与“预判你的预判”", "type": "mcq"}, {"prompt": "两条相邻的步行街上只有两家卖同款烤肠的小摊。如果客流均匀分布在整条 100 米的街道上，大家都只去离自己最近的那一家买。为了抢到最多客人，两家摊主不断挪动位置，最后最可能停在哪里？", "options": ["一家在最东头，一家在最西头", "两家紧挨着摆在整条街正中间（50 米处）", "一家在 25 米，一家在 75 米", "每天随机换地方"], "answer": 1, "difficulty": "进阶", "explanation": "只要有一家在中间，另一家往中间靠拢就能抢走中间地带的客流，最后双方都会被逼到正中心紧挨着（这也是现实中同类店铺总爱扎堆开在一起的原因）。", "qid": "game-1-q3", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "多步换位与“预判你的预判”", "type": "mcq"}, {"prompt": "分一块蛋糕给两个非常精明且互不信任的孩子，要求做到绝对公平、谁也不吃亏。如果规则定为“哥哥来切，弟弟先选”，接下来哥哥会怎么切？", "options": ["切出一大一小，自己拿大的", "尽量切得一模一样大，精确到毫米", "把蛋糕切成三块", "故意切得很丑让弟弟不要"], "answer": 1, "difficulty": "基础", "explanation": "因为弟弟后选且必然挑大的，哥哥为了让自己剩下的那块尽可能大，唯一的最优策略就是切得绝对均等。", "qid": "game-1-q4", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "多步换位与“预判你的预判”", "type": "mcq"}, {"prompt": "五个人按顺序分 100 枚金币：1 号提出分配方案，所有人（含自己）投票，只要至少一半人同意就通过，否则 1 号被淘汰，轮到 2 号提方案。假设每个人都极度精明且只想自己拿更多，轮到 1 号时，他为了保命且拿最多，最可能把金币分给谁？", "options": ["平均每人 20 枚", "只拉拢其中两个最容易满足的人给少量金币，其余全归自己", "全部送给 2 号和 3 号", "自己一分不拿"], "answer": 1, "difficulty": "高阶", "explanation": "从最后只剩两人时倒推：轮到后面的人提方案时，有的人一分都拿不到；所以 1 号只需给那些“下一轮会吃亏的人”一点甜头（比如 1 枚金币），就能凑齐半数票保命并拿走绝大部分。", "qid": "game-1-q5", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "多步换位与“预判你的预判”", "type": "mcq"}]}, {"id": "game-2", "title": "合作、背叛与集体僵局", "questions": [{"prompt": "小区楼道里的感应灯坏了，换一个只要 30 元，整栋楼 10 户人家都受影响。但大家平时不熟，也没人组织收钱。如果谁都不想当“冤大头”，接下来最可能出现什么局面？", "options": ["第一天晚上就有三户抢着去换", "大家摸黑走很久，直到某户实在忍无可忍自己掏钱换掉", "每户自动往门口放 3 块钱", "灯泡过几天自己就好了"], "answer": 1, "difficulty": "基础", "explanation": "公共物品的搭便车困境：人人都希望别人先出钱出力，结果往往拖延很久，最后由最不能忍受黑暗的那个人独自买单。", "qid": "game-2-q1", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "合作、背叛与集体僵局", "type": "mcq"}, {"prompt": "两个相邻的菜摊都卖 3 元一斤的土豆。如果两人商量好都不降价，各自每天赚 200 元；但如果其中一人偷偷降到 2.5 元，就能抢光客人赚 300 元，另一人只赚 50 元。要是两人互不信任，几天后价格最可能变成？", "options": ["稳稳保持在 3 元", "双双降价打价格战，最后两人都赚得比原来少", "一起涨价到 5 元", "其中一人立刻改卖水果"], "answer": 1, "difficulty": "基础", "explanation": "在缺乏信任和约束时，双方都害怕对方先降价抢客，于是抢先降价，最终陷入“两败俱伤”的局面。", "qid": "game-2-q2", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "合作、背叛与集体僵局", "type": "mcq"}, {"prompt": "两个经常做长期生意的老伙计，如果其中一方决定采取“你对我好我就对你好；你坑我一次我就还手一次，你改好了我再恢复合作”的策略，长期下来两人的合作会？", "options": ["很快彻底决裂", "大概率稳定保持长期合作，因为坑对方讨不到便宜", "一方会一直欺负另一方", "完全无法预测"], "answer": 1, "difficulty": "进阶", "explanation": "“以牙还牙、有错必罚、改过即原谅”在长期重复往来中非常有效：它既不软弱可欺，又给对方留了重回合作的台阶。", "qid": "game-2-q3", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "合作、背叛与集体僵局", "type": "mcq"}, {"prompt": "在一场热闹的露天演唱会上，前排有几个人为了看得更清楚突然站了起来。接下来全场观众最可能发生什么？", "options": ["大家劝他们坐下，全场保持坐姿", "后排被迫跟着站起来，很快全场所有人都站着看，既更累也没比原来更清楚", "只有前两排站着，后面不受影响", "大家纷纷退场"], "answer": 1, "difficulty": "基础", "explanation": "个体理性导致集体非理性：对每个被挡住的人来说，站起来是唯一选择，最终所有人付出站立的代价，却只换回和原本坐着一样的视野。", "qid": "game-2-q4", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "合作、背叛与集体僵局", "type": "mcq"}, {"prompt": "一条公共渔村的湖里鱼量有限，如果不限制捕捞，每户渔民只要多撒一张网今年就能多赚钱，但鱼群明年就会枯竭。在没有村规管束的情况下，渔民们接下来最可能怎么做？", "options": ["大家自觉少捕一半留给明年", "每家都担心自己少捕会被邻居捕走，于是拼命多撒网，最终湖里无鱼可捕", "鱼群会自动游到别的湖里", "渔民会一起转行种地"], "answer": 1, "difficulty": "基础", "explanation": "共有资源困境：个人多捕的好处全归自己，鱼群减少的损失却由全村分摊，在没有规则限制时极易引发过度索取。", "qid": "game-2-q5", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "合作、背叛与集体僵局", "type": "mcq"}]}, {"id": "game-3", "title": "竞价、让步与商业反制", "questions": [{"prompt": "一场拍卖会上，主持人拿出一张 100 元真钞拍卖，规则很特殊：出价最高的人拿走 100 元，但出价第二高的人虽然什么也拿不到，也必须把自己的出价交给主持人。竞拍开始后，价格最可能冲到哪里？", "options": ["停在 50 元左右大家见好就收", "停在 99 元", "甚至可能超过 100 元，两人为了少亏钱越喊越高", "根本没人出价"], "answer": 2, "difficulty": "高阶", "explanation": "当价格喊到 99 元、次高价 98 元时，98 元的人一算：放弃就净亏 98 元，喊到 100 元拿回 100 元反而打平！双方为了止损反而会越陷越深。", "qid": "game-3-q1", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "竞价、让步与商业反制", "type": "mcq"}, {"prompt": "两家外卖店竞争，A 店贴出告示：“只要发现别家同款餐品比我便宜，我立刻按对方价格再减 2 元卖给你！”表面看这是让利消费者，但实际上这条承诺最可能让 B 店接下来怎么做？", "options": ["B 店疯狂降价和 A 店拼命", "B 店发现降价根本抢不到客，反而放弃降价，两家一起维持高价", "B 店直接关门倒闭", "消费者以后能免费吃饭"], "answer": 1, "difficulty": "高阶", "explanation": "“最低价保证”看似讨好顾客，实则是向对手发出威胁：你降价我也立刻跟着降，你抢不走客流只会少赚钱。结果反而抑制了降价竞争。", "qid": "game-3-q2", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "竞价、让步与商业反制", "type": "mcq"}, {"prompt": "一个古董花瓶有 20 个人同时暗标竞拍，大家靠自己眼力估价，有人估高了有人估低了。最后出价最高、成功拍下花瓶的那个人，事后复盘时最容易发现什么？", "options": ["自己捡了天大的漏", "自己往往是全场把价格估得最偏高、买贵了的那个人", "花瓶一定涨价一倍", "其他 19 人都估得比他高"], "answer": 1, "difficulty": "进阶", "explanation": "赢家诅咒：在大家对真实价值都拿不准的竞拍中，能胜出的人往往不是眼光最准的，而是高估误差最大的那一位。", "qid": "game-3-q3", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "竞价、让步与商业反制", "type": "mcq"}, {"prompt": "两辆车在一条只能容一车通过的狭窄独木桥两端狭路相逢，谁都不愿倒车。如果左边司机突然当着对面司机的面，把自己的方向盘拆下来扔出了窗外，右边司机接下来最可能怎么做？", "options": ["觉得对方疯了，也拆掉方向盘撞过去", "知道对方已经彻底无法退让，为了保命只能自己乖乖倒车", "下车和对方聊聊天", "原地熄火等天黑"], "answer": 1, "difficulty": "进阶", "explanation": "破釜沉舟（自我剥夺退路）：当你让对手确信你“客观上已经无法让步”时，理性且惜命的对手只能由他来承担让步的责任。", "qid": "game-3-q4", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "竞价、让步与商业反制", "type": "mcq"}, {"prompt": "一家新开的小餐馆为了吸引顾客，把招牌菜价格定得极低，结果大排长龙。如果老板看到排队人多，立刻在第二天把菜价翻倍、同时份量减半，接下来最可能发生什么？", "options": ["排队的人依然一样多，利润翻四倍", "首批冲着性价比来的老客瞬间流失，且差评迅速传开，很快门可罗雀", "高端富豪立刻蜂拥而至", "隔壁餐馆也跟着涨价"], "answer": 1, "difficulty": "基础", "explanation": "客户群体是由最初的价格锚点筛选出来的，断崖式涨价减量直接背叛了核心客群的预期，口碑反噬极快。", "qid": "game-3-q5", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "竞价、让步与商业反制", "type": "mcq"}]}, {"id": "game-4", "title": "信息不对称与真假信号", "questions": [{"prompt": "二手手机市场里，买家分不清手机是完好的还是暗藏故障的，只愿意按“好坏折中价”出钱。如果市场里没有靠谱的验机保障，久而久之，市场上在卖的二手手机会变成什么样？", "options": ["好手机和坏手机各占一半", "好手机的卖家觉得卖亏了纷纷退出，市场上剩下的几乎全是问题机", "所有手机价格越卖越高", "买家会主动加价购买"], "answer": 1, "difficulty": "进阶", "explanation": "劣币驱逐良币：买家只肯出平均价，导致真正好货的卖家不愿贱卖离场，货品整体质量下降后买家出价更低，形成恶性循环。", "qid": "game-4-q1", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "信息不对称与真假信号", "type": "mcq"}, {"prompt": "两家新开的小家电店卖外表一模一样的电饭煲：A 店只口头夸“绝对耐用”，B 店白纸黑字写明“三年内坏了免费换全新机”。两年后回访两家店的买家，哪家店的电饭煲更可能真的返修率低？", "options": ["A 店，因为 A 店老板很自信", "B 店，因为若质量差，三年免费换新会让商家亏本，敢兜底本身就是硬信号", "两家返修率一定完全一样", "B 店一定已经把价格翻了十倍"], "answer": 1, "difficulty": "基础", "explanation": "可信信号原理：口头吹嘘几乎零成本，好坏商家都能说；只有真正过硬的产品，才敢承担“坏了就赔”的高昂代价。", "qid": "game-4-q2", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "信息不对称与真假信号", "type": "mcq"}, {"prompt": "你想买一只据说非常名贵的纯种小狗，卖家报价极低，但提出一个条件：“必须今天当场付全款抱走，不能带去宠物医院体检，也不接受先看疫苗本。”这种反常举动通常意味着？", "options": ["卖家急着出国旅游，纯粹让你捡便宜", "小狗极可能存在健康隐患或并非纯种，卖家故意压缩时间阻止你核实真相", "卖家非常讲究交易效率", "宠物医院和卖家有矛盾"], "answer": 1, "difficulty": "基础", "explanation": "在信息不对称的交易中，故意制造紧迫感、阻断第三方检验，几乎是掩盖核心缺陷的标准手法。", "qid": "game-4-q3", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "信息不对称与真假信号", "type": "mcq"}, {"prompt": "某相亲角里，每位家长都把自家孩子夸成“完美无缺”。如果有位家长如实说“我儿子工作稳定、脾气好，但平时不太爱做家务，周末喜欢打两小时游戏”，听完后对方家长的信任度反而会？", "options": ["立刻觉得这个男生太差劲", "显著提高，因为主动暴露无伤大雅的小缺点让前面的优点听起来更真实可信", "觉得这位家长不会说话", "以为他在隐瞒更大的秘密"], "answer": 1, "difficulty": "进阶", "explanation": "双面论证效应：在人人过度美化的环境里，适度坦承次要缺点能极大增强整体陈述的可信度。", "qid": "game-4-q4", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "信息不对称与真假信号", "type": "mcq"}, {"prompt": "你在陌生城市找一家本地人爱吃的小馆子，看到两家挨着的店：甲店门口站着三个极力拉客的服务员、灯箱金碧辉煌；乙店招牌朴素、没人拉客，但里面坐满了穿着拖鞋和工装聊天的本地大叔。推门进去吃饭，哪家踩雷的概率更低？", "options": ["甲店，因为门面气派服务热情", "乙店，因为回头客用脚投票是最难造假的信号", "两家踩雷概率一样", "甲店一定更便宜"], "answer": 1, "difficulty": "基础", "explanation": "拉客和装修可以花钱买，但穿着随意、反复光顾的本地熟客很难伪造，是区分“做一锤子买卖”与“靠味道留客”的高价值信号。", "qid": "game-4-q5", "dirId": "gametheory", "dirTitle": "多方博弈与策略推演", "subTitle": "信息不对称与真假信号", "type": "mcq"}]}]}, {"id": "systems", "title": "复杂系统与二阶效应", "subtitle": "连锁反应、反馈回路与反直觉长期后果", "tag": "系统思维", "color": "#2E6C00", "containerColor": "#B7F397", "onContainer": "#0A2100", "subtopics": [{"id": "sys-1", "title": "生态链与反馈回路失衡", "questions": [{"prompt": "一片原本生态平衡的大草原上，牧民为了保护羊群，把草原上所有的狼全部捕杀干净。三五年之后，这片草原上的羊群和草场最可能变成什么样？", "options": ["羊群越来越多，草原越来越繁茂", "羊群先爆发式增长把草吃光，导致草场沙化，随后大批羊群饿死", "草场没有任何变化", "老鹰会变成狼继续吃羊"], "answer": 1, "difficulty": "基础", "explanation": "失去天敌调节后，食草动物迅速超出环境承载力，过度啃食毁掉草根，最终引发整个系统的剧烈崩溃。", "qid": "sys-1-q1", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "生态链与反馈回路失衡", "type": "mcq"}, {"prompt": "一片森林因为多年严格防火，连一点自然小火苗都被彻底扑灭，结果林下堆积了厚厚一层干枯树枝和落叶。二十年后，一旦某个酷暑天发生雷击起火，这场火灾的破坏力会比过去？", "options": ["小得多，因为大家灭火经验更丰富", "大得多，厚重枯枝会引燃树冠，变成极难扑灭的毁灭性大火", "和以前完全一样", "因为没有小火，森林再也不会着火"], "answer": 1, "difficulty": "进阶", "explanation": "压制小波动往往会积累大风险：原本定期清理地表燃料的小火被消除后，燃料持续堆积，一旦引燃便成灾难。", "qid": "sys-1-q2", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "生态链与反馈回路失衡", "type": "mcq"}, {"prompt": "农田里出现了害虫，农户为了彻底根治，连续多年大剂量喷洒同一种强力杀虫剂。几年后，地里的害虫情况最可能出现什么反常变化？", "options": ["害虫彻底灭绝，再也不用打药", "害虫不仅没绝迹，反而变得对这种药完全免疫，且因天敌也被误杀而更加泛滥", "害虫开始帮忙给庄稼授粉", "庄稼长得比以前高两倍"], "answer": 1, "difficulty": "基础", "explanation": "高强度单一种药剂相当于替害虫做“抗药性筛选”，同时误伤蜘蛛、青蛙等益虫，导致反弹更猛烈。", "qid": "sys-1-q3", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "生态链与反馈回路失衡", "type": "mcq"}, {"prompt": "如果一个大水库上游的居民为了多开垦农田，把山坡上的树全砍光了。接下来每逢大雨季和旱季，下游河道最可能发生什么？", "options": ["全年水量变得更加均匀", "雨季泥沙俱下暴发洪水，旱季河道反而更容易干涸断流", "河水变得更清澈", "水库容量自动变大"], "answer": 1, "difficulty": "基础", "explanation": "森林像海绵一样蓄水固土。失去植被缓冲后，雨水瞬间冲刷地表（雨季成灾、泥沙淤积），地下蓄水减少（旱季断流）。", "qid": "sys-1-q4", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "生态链与反馈回路失衡", "type": "mcq"}, {"prompt": "在一个封闭的池塘里，如果附近农田的大量化肥顺着雨水流进池塘，池塘里的水藻会疯狂繁殖铺满整个水面。接下来池塘里的鱼会怎么样？", "options": ["食物变多，鱼长得又大又肥", "水藻遮挡阳光且死亡腐烂耗尽水中氧气，导致大量鱼类窒息死亡", "鱼会跳到岸上生活", "池塘水会变成透明的饮用水"], "answer": 1, "difficulty": "基础", "explanation": "营养过剩并不等于生态更好：藻类爆发后耗尽水体溶解氧，反而让鱼虾大面积窒息。", "qid": "sys-1-q5", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "生态链与反馈回路失衡", "type": "mcq"}]}, {"id": "sys-2", "title": "交通、资源与拥堵悖论", "questions": [{"prompt": "一条经常堵车的进城主干道，城市花巨资把它从 4 车道拓宽到了 8 车道。刚通车时畅通无比，但一两年之后，这条路的早晚高峰通常会变成什么样？", "options": ["从此永远一路畅通", "路变宽吸引原本坐地铁或绕路的人改开车，很快再次堵得和以前差不多", "车流量减少一半", "大家都不再买车了"], "answer": 1, "difficulty": "进阶", "explanation": "诱发需求效应：道路变好降低了开车的时间成本，会吸引原本的潜藏需求涌入，直到通行时间重新涨回到大家的忍耐临界点。", "qid": "sys-2-q1", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "交通、资源与拥堵悖论", "type": "mcq"}, {"prompt": "一个老旧小区停车位严重不足，物业决定把原本每月 500 元的停车费直接降到“全部免费，先到先得”。一个月后，每天下班回家的业主最可能遇到什么情况？", "options": ["人人都能轻松停到车", "僵尸车和周边外来车辆涌入占满车位，真正晚归的业主反而彻底找不到地方停", "大家主动把车停到两公里外", "小区车辆数量少了一半"], "answer": 1, "difficulty": "基础", "explanation": "价格机制消失后，稀缺资源会从“最需要的人”流向“时间成本最低、最能长期占坑的人”，导致周转率暴跌。", "qid": "sys-2-q2", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "交通、资源与拥堵悖论", "type": "mcq"}, {"prompt": "某市中心繁华商圈为了方便大家逛街，把所有地铁出口都关了，只修建大型地面停车场。接下来周末这个商圈的交通和客流最可能怎样？", "options": ["客流翻倍，人人开车很方便", "周边道路彻底瘫痪堵死，大家嫌找车位太痛苦，反而不愿意来了", "停车场永远空着一半", "出租车全部消失"], "answer": 1, "difficulty": "基础", "explanation": "小汽车的人均占地面积是地铁的数十倍，高密度商圈一旦失去大容量公交分流，道路空间会在客流远未饱和前就彻底锁死。", "qid": "sys-2-q3", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "交通、资源与拥堵悖论", "type": "mcq"}, {"prompt": "一家热门游乐园为了减少排队，推出了可以花钱买的“免排队快速通道”，而且不限制每天卖出多少张。结果买快速通道的人越来越多，接下来会发生什么？", "options": ["所有人的排队时间都缩短了一半", "普通通道几乎不动，快速通道自己也排起长队，花钱和没花钱的游客双双不满", "游乐园设备运转速度变快一倍", "普通游客全都改玩旋转木马"], "answer": 1, "difficulty": "基础", "explanation": "游乐设施每小时接待总人数是固定的，无限量卖插队权并没有增加供给，只是把等待时间重新分配并最终稀释了特权本身。", "qid": "sys-2-q4", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "交通、资源与拥堵悖论", "type": "mcq"}, {"prompt": "大雪天里，大家听说超市蔬菜可能紧缺，其实原本库存够吃一周。但如果电视和朋友圈开始疯狂转发“赶紧去抢菜”，几小时后超市里最可能出现什么？", "options": ["大家冷静下来按需购买", "每个人多买三倍囤在家里，原本够吃一周的菜半天就被抢空，真的制造出了缺菜", "超市菜价暴跌", "菜农瞬间把菜变出来"], "answer": 1, "difficulty": "基础", "explanation": "自我实现的预言：恐慌本身会瞬间放大短期需求，把原本不存在的短缺变成真实的断货。", "qid": "sys-2-q5", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "交通、资源与拥堵悖论", "type": "mcq"}]}, {"id": "sys-3", "title": "生活经济与连锁传导效应", "questions": [{"prompt": "一个小镇里原本有十家理发店，剪发都是 30 元。如果镇上突然给每个居民白发 1000 元现金，但理发师人数和店铺数量一点没变，过一段时间后，镇上的理发和其他日常服务价格最可能？", "options": ["保持 30 元一分不涨", "普遍跟着涨价，因为大家手里的钱变多了但能买的服务总量没变", "反而降到 15 元", "理发店全部关门"], "answer": 1, "difficulty": "基础", "explanation": "当流向消费的钱突然增多、而商品和服务供给跟不上时，多出来的钱最终会通过涨价被消化掉。", "qid": "sys-3-q1", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "生活经济与连锁传导效应", "type": "mcq"}, {"prompt": "某地为了帮租客省钱，硬性规定所有房东的房租绝对不许超过每月 1000 元（远低于市场行情）。一两年后，打算来这里租房的新人最可能面临什么？", "options": ["轻轻松松租到又好又便宜的房子", "房东不愿低价出租也不愿花钱维修，市场上好房源大幅减少，甚至出现私下收“茶水费”的暗箱操作", "房东纷纷把房子装修成豪宅出租", "空房子多得住不完"], "answer": 1, "difficulty": "进阶", "explanation": "人为压低价格会同时刺激需求并打击供给：原有租客不愿搬走，房东缺乏维护与出租动力，最终造成一房难求与质量下滑。", "qid": "sys-3-q2", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "生活经济与连锁传导效应", "type": "mcq"}, {"prompt": "今年大蒜价格暴涨，种大蒜的农民赚得盆满钵满。消息传开后，周边几个县的农民看到利润高，明年全都改种大蒜。等明年大蒜丰收上市时，最可能发生什么？", "options": ["大蒜价格继续暴涨，大家都发财", "大蒜产量严重过剩，价格暴跌甚至烂在地里卖不出去", "大家突然变得特别爱吃大蒜", "大蒜价格稳稳停在今年高位"], "answer": 1, "difficulty": "基础", "explanation": "农产品周期（蛛网效应）：种植决策滞后于价格信号，大家同时跟风扩产，必然在下一个收获季集中砸盘。", "qid": "sys-3-q3", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "生活经济与连锁传导效应", "type": "mcq"}, {"prompt": "如果一家大厂突然把周边几条街的工厂全部搬走，最先受到冲击的是厂里工人，但紧接着三个月内，周边哪类看似无关的人也会明显感到生意难做？", "options": ["完全不会影响其他行业", "周边的早餐摊、小超市、理发店和出租屋房东收入齐刷刷大跌", "周边房租会突然暴涨", "外卖骑手订单翻倍"], "answer": 1, "difficulty": "基础", "explanation": "区域经济是紧密咬合的循环链：核心收入来源撤离后，依附其日常消费的整套本地服务生态会迅速萎缩。", "qid": "sys-3-q4", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "生活经济与连锁传导效应", "type": "mcq"}, {"prompt": "一款原本稀缺、人人抢购的限量球鞋，如果品牌方看到太好卖，决定把产量扩大 100 倍、街边小店随处都能买到。半年后，那些曾经高价炒鞋的人和忠实玩家会？", "options": ["更加疯狂加价收藏", "稀缺光环消失，二手价格瞬间腰斩甚至跌破原价，炒家迅速撤离", "鞋子质量会自动变差", "买鞋的人反而排更长的队"], "answer": 1, "difficulty": "基础", "explanation": "社交炫耀类商品的价值很大一部分来自“别人买不到”，一旦烂大街，其身份象征价值就会迅速瓦解。", "qid": "sys-3-q5", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "生活经济与连锁传导效应", "type": "mcq"}]}, {"id": "sys-4", "title": "新技术与生活习惯重构", "questions": [{"prompt": "家里配齐了全自动洗衣机、洗碗机和扫地机器人，按理说每天能省出 2 小时家务时间。但如果追踪这个家庭一年后的真实日常，他们每天花在家务和整理上的时间最可能变成？", "options": ["精准减少 2 小时，每天多出两小时躺平", "并没有省出满打满算的 2 小时，因为对干净的标准悄悄变高（如每天换洗），部分省下的时间被新习惯填满了", "家务时间反而翻倍到 4 小时", "机器全都被闲置落灰"], "answer": 1, "difficulty": "进阶", "explanation": "效率提升往往伴随标准水涨船高：工具越省力，人们越倾向于更频繁地使用它，从而抵消了一部分原本以为能省下的时间。", "qid": "sys-4-q1", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "新技术与生活习惯重构", "type": "mcq"}, {"prompt": "手机导航软件普及后，司机再也不用背地图，只要听语音就能找到任何小巷。但十年过去后，这种便利带来的一个明显副作用是？", "options": ["汽车油耗翻倍", "很多人离开了导航连自己住了几年的城市方向感都变差，认路能力明显退化", "道路标志全部被拆除了", "大家不再出门旅游"], "answer": 1, "difficulty": "基础", "explanation": "能力外包效应：长期把空间记忆和路线规划完全交给外部工具，大脑负责空间导航的区域得不到锻炼，自然会退化。", "qid": "sys-4-q2", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "新技术与生活习惯重构", "type": "mcq"}, {"prompt": "智能手机让每个人随时随地都能收到工作消息，原本大家以为这能让人更灵活、更早完成工作。但现实中很多人的下班生活反而变成了？", "options": ["每天下午三点就能彻底放松", "工作与生活的边界被彻底打穿，哪怕在吃饭或休假也随时处于待命焦虑中", "老板再也不发消息了", "工作效率降低了一半"], "answer": 1, "difficulty": "基础", "explanation": "工具消除了物理距离的阻隔，同时也消除了“下班离开办公室就失联”的天然保护屏障，反而放大了隐形加班。", "qid": "sys-4-q3", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "新技术与生活习惯重构", "type": "mcq"}, {"prompt": "短视频和各种信息流软件越来越懂你，你点过几次某种观点，它就不断给你推同类内容。长期沉浸在这样的环境里，一个人的认知最可能出现什么变化？", "options": ["见多识广，越来越包容不同意见", "越来越觉得“全天下人都和我想的一样”，看到不同观点时更容易觉得对方不可理喻", "彻底不再看手机", "记性变得越来越好"], "answer": 1, "difficulty": "基础", "explanation": "信息茧房效应：顺着喜好不断投喂会让人误把“算法为你定制的回音壁”当成“真实世界的全部共识”。", "qid": "sys-4-q4", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "新技术与生活习惯重构", "type": "mcq"}, {"prompt": "某景区原本鲜为人知、风景安静，但突然有一位大博主拍了一张绝美打卡照爆火全网。接下来一年，这个地方最可能经历什么演变？", "options": ["依然安静，只是多了一两个摄影师", "大批游客涌入同款机位排队拍照，周边迅速长出高价民宿和同质化小吃街，原本吸引人的宁静感彻底消失", "景区会被立刻永久关闭", "拍照的人都自带垃圾桶并把风景变得更美"], "answer": 1, "difficulty": "基础", "explanation": "名气本身会改变被观察的对象：流量涌入带来的商业化开发，往往会反过来摧毁最初吸引流量的核心特质。", "qid": "sys-4-q5", "dirId": "systems", "dirTitle": "复杂系统与二阶效应", "subTitle": "新技术与生活习惯重构", "type": "mcq"}]}]}, {"id": "rules", "title": "规则漏洞与激励扭曲", "subtitle": "预判制度被钻空子与“好心办坏事”", "tag": "制度洞察", "color": "#A83B00", "containerColor": "#FFDBD0", "onContainer": "#380D00", "subtopics": [{"id": "rule-1", "title": "考核指标与“刷数据”行为", "questions": [{"prompt": "一家软件公司规定：今后按程序员每天“写出的代码行数”来发奖金，写得越多奖金越高。实行一个月后，公司的代码库最可能变成什么样？", "options": ["程序运行速度越来越快，结构精炼", "充斥着大量啰嗦、重复、能一行写完偏要拆成十行的废话代码，系统越来越难维护", "程序员们主动把多余代码删掉", "软件再也没有故障"], "answer": 1, "difficulty": "基础", "explanation": "当一个数字指标变成发钱的唯一标准，人们就会想尽办法把数字刷大，而不是把事情做好（古德哈特定律）。", "qid": "rule-1-q1", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "考核指标与“刷数据”行为", "type": "mcq"}, {"prompt": "某客服中心为了提升效率，规定客服每接一通电话平均不能超过 2 分钟，超时就扣钱。结果接下来遇到复杂问题的顾客，最可能遭遇什么？", "options": ["客服三言两语神奇地解决了所有难题", "客服为了不超时，敷衍两句甚至找借口挂断电话，逼得顾客反复重拨，投诉率暴涨", "顾客的难题自动变简单了", "客服中心电话量大幅减少"], "answer": 1, "difficulty": "基础", "explanation": "只考核“通话时长”不考核“一次解决率”，会激励员工用挂断和敷衍来刷短单次通话时间，反而制造更多重复来电。", "qid": "rule-1-q2", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "考核指标与“刷数据”行为", "type": "mcq"}, {"prompt": "一家工厂规定，工人每发现并上报一个残次品，就奖励 50 元。如果缺乏监管，过一段时间车间里最可能出现什么怪现象？", "options": ["产品合格率达到 100%", "有人偷偷故意把好产品弄坏，再拿去上报领奖金", "工人都不愿检查残次品了", "机器自己学会了修补残次品"], "answer": 1, "difficulty": "基础", "explanation": "当“发现问题”比“预防问题”赚钱得多时，部分人会被激励去主动制造问题来套取奖励。", "qid": "rule-1-q3", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "考核指标与“刷数据”行为", "type": "mcq"}, {"prompt": "某医院如果只用“手术死亡率越低、医生奖金越高”作为唯一考核标准，且不区分病人原本病情有多重。久而久之，面对危重疑难病人时，医院最可能出现什么倾向？", "options": ["抢着收治最危重的病人锻炼医术", "尽量挑轻症稳赢的病人做手术，对高风险危重病人推诿拒收以保住漂亮数据", "所有疑难杂症瞬间都被攻克", "医生不再做任何手术"], "answer": 1, "difficulty": "进阶", "explanation": "只看结果率而不考虑难度系数的考核，会诱发“挑软柿子捏”（撇脂效应），反而伤害了最需要救治的高危群体。", "qid": "rule-1-q4", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "考核指标与“刷数据”行为", "type": "mcq"}, {"prompt": "某学校规定，只要班级里的学生期末考试平均分全年级第一，班主任就拿大奖。如果完全不管其他方面，部分功利的做法最可能是？", "options": ["重点帮最后几名同学快乐成长", "把所有精力押在中间段能快速提分的学生身上，甚至想办法劝退成绩垫底的学生以拉高平均分", "每天带全班去户外踢球", "取消所有期末考试"], "answer": 1, "difficulty": "进阶", "explanation": "平均分极易被极低值拉低，单一的平均分激励会让人优先清除“拉分项”，而非真正因材施教。", "qid": "rule-1-q5", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "考核指标与“刷数据”行为", "type": "mcq"}]}, {"id": "rule-2", "title": "平台规则与商家/用户套利", "questions": [{"prompt": "一个购物平台推出了“不用退货、只要买家点击商品有问题就能直接拿全额退款”的功能，且几乎不做人工审核。半年后，平台上最可能发生什么？", "options": ["所有人都非常诚实，只有真坏了才点", "大批专门“白嫖”的羊毛党涌入，中小诚信商家被薅到亏损退场，剩下商家只能把商品涨价或以次充好", "商品质量变得前所未有的好", "快递公司业务翻倍"], "answer": 1, "difficulty": "基础", "explanation": "零门槛、无核验的单边偏向规则，一定会吸引套利者把漏洞用到极致，最终由诚信商家和普通买家共同买单。", "qid": "rule-2-q1", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "平台规则与商家/用户套利", "type": "mcq"}, {"prompt": "某外卖平台规定：如果骑手超时 1 分钟以上，就扣 20 元；但骑手逆行、闯红灯平台却看不到也不扣钱。这条规则实行后，马路上的外卖车最可能出现什么变化？", "options": ["骑手都提前半小时出发，慢慢悠悠骑车", "为了避免被扣钱，大量骑手被迫在车流中冒险闯红灯、超速逆行，交通事故明显增加", "外卖餐馆做菜速度自动变快三倍", "顾客不再点外卖"], "answer": 1, "difficulty": "基础", "explanation": "重罚可见的迟到、忽视不可见的危险，相当于把安全风险直接转嫁给了骑手和道路行人。", "qid": "rule-2-q2", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "平台规则与商家/用户套利", "type": "mcq"}, {"prompt": "某视频网站按“视频被点击播放的次数”直接给创作者发钱，不管观众看几秒就关掉。很快，这个网站的首页内容会变成什么画风？", "options": ["全是制作精良的深度纪录片", "满屏都是夸张惊悚的“标题党”和擦边封面，点进去却毫无营养", "创作者都去拍无声风景片", "视频时长全部超过两小时"], "answer": 1, "difficulty": "基础", "explanation": "奖励“点进去”而不奖励“看完并觉得值”，必然催生出以骗点击为核心的标题党流水线。", "qid": "rule-2-q3", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "平台规则与商家/用户套利", "type": "mcq"}, {"prompt": "某航空公司推出“2999 元一年无限次随便飞”的套票，原本以为普通人一年最多飞三四次。但如果没限制热门航线和退改规则，结果买得最积极、飞得最狠的会是哪群人？", "options": ["一年只旅游一次的老年人", "高频出差人士、异地恋情侣和周末打卡达人，他们把热门航班座位占满，甚至先占座临起飞再退票", "完全不坐飞机的人", "航空公司自己的飞行员"], "answer": 1, "difficulty": "进阶", "explanation": "逆向选择：自助餐式无限量定价最吸引“饭量最大”的用户群体，容易击穿商家原本按普通人平均频次算的账。", "qid": "rule-2-q4", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "平台规则与商家/用户套利", "type": "mcq"}, {"prompt": "一家餐厅推出“只要在点评软件给五星好评并晒三张图，就免费送一份价值 30 元的甜品”。一段时间后，这家店在软件上的评分很高，但新顾客的真实体验往往是？", "options": ["味道绝对是全城顶级", "评价体系严重失真，五星满屏但菜品其实很一般，大家逐渐不再相信这个平台的评分", "餐厅靠送甜品赚了大钱", "以后没人愿意吃甜品了"], "answer": 1, "difficulty": "基础", "explanation": "用物质奖励换取好评，直接把“真实口碑”变成了“廉价广告”，短期刷高分数，长期摧毁整个评分系统的公信力。", "qid": "rule-2-q5", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "平台规则与商家/用户套利", "type": "mcq"}]}, {"id": "rule-3", "title": "补贴、罚款与“好心办坏事”", "questions": [{"prompt": "某城市曾经毒蛇泛滥，官方悬赏：只要抓一条死毒蛇来交差，就发一笔丰厚奖金。最初毒蛇真的变少了，但过了一阵子，交来的死蛇越来越多，最后官方发现真相竟然是？", "options": ["邻省的蛇自己爬过来了", "很多聪明人发现抓野蛇太累，干脆在自家后院专门人工养殖毒蛇来领赏金", "毒蛇学会了分身术", "大家抓蛇上瘾不要钱也抓"], "answer": 1, "difficulty": "基础", "explanation": "经典的“眼镜蛇效应”：当赏金高于养殖成本时，消灭害物的悬赏就会变成鼓励生产害物的生意；而且一旦取消悬赏，养殖户放生毒蛇反而让蛇患更严重。", "qid": "rule-3-q1", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "补贴、罚款与“好心办坏事”", "type": "mcq"}, {"prompt": "一家幼儿园烦恼总有家长晚来接孩子，于是出台新规：“以后每迟到 10 分钟，罚款 20 元。”你猜新规实行后，家长迟到的次数会怎么变化？", "options": ["立刻降到几乎为零", "不仅没减少，反而明显增加了", "家长干脆把孩子接回家自己教", "老师每天提前下班"], "answer": 1, "difficulty": "进阶", "explanation": "真实的心理学实验结果：原本家长迟到会觉得“亏欠老师”而有愧疚感；变成明码标价 20 元后，道德愧疚变成了“花钱买临时托管服务”，家长反而理直气壮地迟到了。", "qid": "rule-3-q2", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "补贴、罚款与“好心办坏事”", "type": "mcq"}, {"prompt": "某地为了减少大城市尾气排放，规定汽车按车牌尾号单双号限行（单号车单日开，双号车双日开）。对于经济条件较好的家庭，长期下来很可能催生出什么反效果？", "options": ["大家全都改骑自行车", "不少家庭干脆多买一辆便宜的二手旧车凑齐一单一双，结果路上的车没少，旧车尾气反而污染更重", "空气瞬间变得像森林一样清新", "所有人都搬到乡下住了"], "answer": 1, "difficulty": "进阶", "explanation": "墨西哥城等城市曾真实出现此现象：如果公共交通替代不足，限号会促使刚需人群购置廉价高排放二手车来绕开规则。", "qid": "rule-3-q3", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "补贴、罚款与“好心办坏事”", "type": "mcq"}, {"prompt": "某地要求所有新车都必须加装极厚的安全气囊和防撞装甲，车内变得无比安全。追踪这项新规推行三年后的交通事故统计，除了车内司机受伤减少之外，还可能出现哪种反直觉的变化？", "options": ["路边行人和骑车人被撞伤的比例反而略有上升（司机觉得车极安全，潜意识开得更猛）", "所有交通事故彻底归零", "安全气囊经常在停车时自己弹出来", "大家都不再买车了"], "answer": 0, "difficulty": "进阶", "explanation": "风险补偿效应：当安全装备让人感觉更安全时，人往往会下意识提高冒险程度，部分抵消安全改进的初衷。", "qid": "rule-3-q4", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "补贴、罚款与“好心办坏事”", "type": "mcq"}, {"prompt": "某公园为了鼓励游客爱护环境，贴出告示“千万不要踩踏草坪，违者罚款”，但同时在两块草坪之间把人行道修得绕了一个大远弯。接下来草坪上最可能出现什么？", "options": ["草坪长得郁郁葱葱毫无脚印", "游客依然抄近路，很快在草坪正中间踩出一条光秃秃的捷径小路", "游客绕道走两遍锻炼身体", "公园里再也没人去了"], "answer": 1, "difficulty": "基础", "explanation": "违背人性省力本能的设计很难靠禁令守住；聪明的公园设计师往往先看大家自然踩出哪条路，再顺着那条线铺石板。", "qid": "rule-3-q5", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "补贴、罚款与“好心办坏事”", "type": "mcq"}]}, {"id": "rule-4", "title": "竞赛规则与极限破局", "questions": [{"prompt": "一场国际羽毛球小组赛规定：小组第一名在下一轮会提前遭遇世界最强的冠军热门，而小组第二名却能分到实力偏弱的半区。如果两支已经确保出线的强队在小组赛最后一场相遇，场上最可能出现什么荒诞画面？", "options": ["双方拼尽全力打出一场世纪经典", "两支队伍为了避开强敌，在场上故意发球下网、疯狂“争着输球”", "两队商量好直接平局", "裁判直接取消决赛"], "answer": 1, "difficulty": "基础", "explanation": "2012 年奥运羽球真实事件：当赛制让“输球比赢球更有利”时，理性参赛者为了最终夺冠，就会被迫上演消极比赛。", "qid": "rule-4-q1", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "竞赛规则与极限破局", "type": "mcq"}, {"prompt": "一款多人在线竞技游戏规定：只要本局“阵亡次数为 0”，就能获得额外的高额排位加分。很快，你在组队打游戏时最可能遇到哪种让人血压飙升的队友？", "options": ["冲在最前面保护队友的英雄", "全程躲在安全角落绝对不参团、看着队友死光自己保住零阵亡的“挂机保分党”", "大家配合得天衣无缝", "游戏每局 1 分钟就结束"], "answer": 1, "difficulty": "基础", "explanation": "当个人数据奖励与团队胜利脱钩甚至冲突时，玩家会优先保住确定能拿到的个人加分，牺牲团队胜率。", "qid": "rule-4-q2", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "竞赛规则与极限破局", "type": "mcq"}, {"prompt": "某公司举办“全员健步走比赛”，每天微信步数第一名奖一台手机。比赛开始三天后，排行榜前几名动辄每天 8 万步，这背后最可能发生了什么？", "options": ["大家突然变成了马拉松职业运动员", "不少人花十几块钱网购了“摇步器”，或者把手机绑在电风扇和宠物狗身上刷步数", "公司把办公楼搬到了山顶", "手机计步器集体坏了"], "answer": 1, "difficulty": "基础", "explanation": "当奖品价值远高于作弊工具成本、且缺乏核验手段时，几乎必然催生低成本自动化刷分。", "qid": "rule-4-q3", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "竞赛规则与极限破局", "type": "mcq"}, {"prompt": "某知识竞赛规则是“答对加 10 分，答错不扣分，时间到为止”。在这种规则下，如果你遇到一道完全不会的选择题，最理性的策略是？", "options": ["诚实空着不填", "花五分钟慢慢冥想", "立刻随便蒙一个填上，绝不留空", "举手要求换一道题"], "answer": 2, "difficulty": "基础", "explanation": "答错零惩罚意味着猜题只有正向期望收益（1/4 概率得 10 分，零风险），留空反而是绝对吃亏的选择。", "qid": "rule-4-q4", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "竞赛规则与极限破局", "type": "mcq"}, {"prompt": "一个街边游戏摊说：“套中远处的特等奖只要 10 元，套不中退还 5 元。”但老板特意把套圈做得比奖品底座只大一点点、而且用极轻的空心塑料制成。你花钱试玩时，最可能发现什么？", "options": ["非常容易套中，老板在做慈善", "塑料圈太轻极易弹飞，几乎不可能套中，每玩一次稳亏 5 元", "退还的 5 元其实是假币", "套中了老板会跑路"], "answer": 1, "difficulty": "基础", "explanation": "物理条件与规则配合制造“看似划算、实则极低命中率”的错觉，用“退一半钱”降低你的心理防线，引导持续投入。", "qid": "rule-4-q5", "dirId": "rules", "dirTitle": "规则漏洞与激励扭曲", "subTitle": "竞赛规则与极限破局", "type": "mcq"}]}]}, {"id": "aesthetics", "title": "审美、音乐与叙事张力", "subtitle": "MIDI 旋律音符预测、视觉动势与故事反转推演", "tag": "模式与张力", "color": "#7B4B94", "containerColor": "#F3DAFF", "onContainer": "#2E004D", "subtopics": [{"id": "aes-1", "title": "MIDI 旋律续写：预测下一个音符", "questions": [{"type": "midi_next_note", "prompt": "【MIDI 听觉预测 1 · 大调上行收束】点击播放这段 C 大调上行旋律（Do - Re - Mi - Fa - Sol - La - Ti - ？），听完悬在半空的最后一个音后，在下方琴键上点出你预测的下一个音符（凡符合乐理和声解决均得分）。", "tempo": 124, "notes": [{"midi": 60, "label": "C4", "dur": 0.42}, {"midi": 62, "label": "D4", "dur": 0.42}, {"midi": 64, "label": "E4", "dur": 0.42}, {"midi": 65, "label": "F4", "dur": 0.42}, {"midi": 67, "label": "G4", "dur": 0.42}, {"midi": 69, "label": "A4", "dur": 0.42}, {"midi": 71, "label": "B4", "dur": 0.85}], "acceptedMidi": {"72": "高音 C5（主音）：最经典的导音半音解决（B→C），听觉瞬间落地圆满。", "67": "G4（属音）：向下跳进回属音，保留开放的半终止张力，符合大调和声进行。", "64": "E4（中音）：落在主三和弦三音上，温柔柔和且完全协和。"}, "options": ["高音 Do (C5)", "Sol (G4)", "Mi (E4)", "升 Fa (F#4)"], "answer": 0, "difficulty": "基础", "explanation": "C 大调音阶停在导音 B4（Ti）时会产生极强的半音牵引力，最自然的解决是上行半音落回主音 C5（Do）；落回主和弦内音 G4、E4 同样符合乐理。", "qid": "aes-1-q1", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "MIDI 旋律续写：预测下一个音符"}, {"type": "midi_next_note", "prompt": "【MIDI 听觉预测 2 · 经典五声音阶民谣】点击播放这段无半音的五声音阶乐句（C4 - D4 - E4 - G4 - A4 - G4 - E4 - D4 - ？），根据东方民谣的旋律惯性，预测下一个落脚音符。", "tempo": 116, "notes": [{"midi": 60, "label": "C4", "dur": 0.4}, {"midi": 62, "label": "D4", "dur": 0.4}, {"midi": 64, "label": "E4", "dur": 0.45}, {"midi": 67, "label": "G4", "dur": 0.45}, {"midi": 69, "label": "A4", "dur": 0.6}, {"midi": 67, "label": "G4", "dur": 0.4}, {"midi": 64, "label": "E4", "dur": 0.4}, {"midi": 62, "label": "D4", "dur": 0.75}], "acceptedMidi": {"60": "C4（宫音/主音）：级进下行从 D4 稳稳落回主音 C4，构成最标准的五声正格终止。", "64": "E4（角音）：折返上行到 E4，延续轻快抒情的乐句呼吸感，符合五声音阶。", "67": "G4（徵音）：向上四度跳进到属音 G4，营造明亮开阔的民谣问句感。"}, "options": ["Do (C4)", "Mi (E4)", "Sol (G4)", "降 Si (Bb4)"], "answer": 0, "difficulty": "基础", "explanation": "五声音阶（C-D-E-G-A）下行经过 G-E-D 后，大脑预期会顺势落回主音 C4（Do）；返回音阶内的 E4 或 G4 也完全符合五声调式。", "qid": "aes-1-q2", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "MIDI 旋律续写：预测下一个音符"}, {"type": "midi_next_note", "prompt": "【MIDI 听觉预测 3 · 分解和弦琶音推演】听一段正在循环爬升的柱式分解和弦（C4 - E4 - G4 → D4 - F4 - A4 → E4 - G4 - ？），按照三度叠置的模进规律，预测紧接着的下一个音符。", "tempo": 132, "notes": [{"midi": 60, "label": "C4", "dur": 0.36}, {"midi": 64, "label": "E4", "dur": 0.36}, {"midi": 67, "label": "G4", "dur": 0.55}, {"midi": 62, "label": "D4", "dur": 0.36}, {"midi": 65, "label": "F4", "dur": 0.36}, {"midi": 69, "label": "A4", "dur": 0.55}, {"midi": 64, "label": "E4", "dur": 0.36}, {"midi": 67, "label": "G4", "dur": 0.45}], "acceptedMidi": {"71": "B4（Ti）：完美补齐 Em（E-G-B）三和弦，与前两组 C、Dm 构成严格的二度上行模进。", "72": "C5（高音 Do）：构成 C 大调第一转位（E-G-C）和弦，听觉上直接回归主和声，同样高度协和。"}, "options": ["Ti (B4)", "高音 Do (C5)", "Fa (F4)", "升 Do (C#4)"], "answer": 0, "difficulty": "进阶", "explanation": "前两组是 C-E-G（I级）和 D-F-A（ii级），第三组 E-G 后补上 B4 即完成严格模进（iii级 Em）；而补上 C5 则形成协和的 C/E 主和弦转位，两者均符合乐理。", "qid": "aes-1-q3", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "MIDI 旋律续写：预测下一个音符"}, {"type": "midi_next_note", "prompt": "【MIDI 听觉预测 4 · 忧郁小调情绪收束】点击播放这段带点忧伤色彩的旋律（A4 - G4 - F4 - E4 - D4 - C4 - B4? 不，是下行回旋：A4 - G4 - F4 - E4 - D4 - E4 - ？），听完这个停在属音 E4 的悬念后，预测最契合小调氛围的下一个音符。", "tempo": 108, "notes": [{"midi": 69, "label": "A4", "dur": 0.5}, {"midi": 67, "label": "G4", "dur": 0.45}, {"midi": 65, "label": "F4", "dur": 0.45}, {"midi": 64, "label": "E4", "dur": 0.65}, {"midi": 62, "label": "D4", "dur": 0.45}, {"midi": 64, "label": "E4", "dur": 0.8}], "acceptedMidi": {"69": "A4（小调主音 La）：属音 E4 向上四度回归小调主音 A4，情绪沉稳收束。", "60": "C4（关系大调主音 Do）：下行三度落到 C4，带来一丝豁然开朗的明暗转换，符合和声逻辑。", "65": "F4（下中音 Fa）：半音上行到 F4，延续哀婉徘徊的叹息感，符合 A 自然小调。"}, "options": ["La (A4)", "Do (C4)", "Fa (F4)", "升 Sol (G#4)"], "answer": 0, "difficulty": "进阶", "explanation": "在 A 小调下行乐句停留在属音 E4 上时，回归主音 A4 是最经典的解决；转向关系大调主音 C4 或半音叹息到 F4 同样自然且合乎乐理。", "qid": "aes-1-q4", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "MIDI 旋律续写：预测下一个音符"}, {"type": "midi_next_note", "prompt": "【MIDI 听觉预测 5 · 经典终止式卡农走向】播放这段耳熟能详的平衡乐句（C4 - E4 - G4 - E4 - F4 - A4 - G4 - F4 - E4 - D4 - ？），在最后停在 D4（Re）的一瞬间，预测最能画上句号或承上启下的下一个音符。", "tempo": 128, "notes": [{"midi": 60, "label": "C4", "dur": 0.35}, {"midi": 64, "label": "E4", "dur": 0.35}, {"midi": 67, "label": "G4", "dur": 0.45}, {"midi": 64, "label": "E4", "dur": 0.35}, {"midi": 65, "label": "F4", "dur": 0.35}, {"midi": 69, "label": "A4", "dur": 0.45}, {"midi": 67, "label": "G4", "dur": 0.35}, {"midi": 65, "label": "F4", "dur": 0.35}, {"midi": 64, "label": "E4", "dur": 0.4}, {"midi": 62, "label": "D4", "dur": 0.8}], "acceptedMidi": {"60": "C4（主音 Do）：顺着 G-F-E-D 的级进下行直接落回主音 C4，完成最圆满的完满终止。", "67": "G4（属音 Sol）：从 D4 上行四度到 G4，构成开放式半终止，自然引出下一段乐句。", "64": "E4（中音 Mi）：轻盈回弹至主和弦三音 E4，形成不完全终止，留有余韵。"}, "options": ["Do (C4)", "Sol (G4)", "Mi (E4)", "升 Fa (F#4)"], "answer": 0, "difficulty": "基础", "explanation": "旋律经历了 I→IV→V 的经典功能进行后，顺着 G-F-E-D 下行，大脑最强烈预测落回主音 C4；落到 G4（半终止）或 E4（主和弦内音）亦完全合乎乐理。", "qid": "aes-1-q5", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "MIDI 旋律续写：预测下一个音符"}]}, {"id": "aes-2", "title": "视觉构图、动势与视线预测", "questions": [{"prompt": "拍一张猎豹向右狂奔的侧面照，如果摄影师把猎豹紧紧贴在画面最右边缘、前方一点空隙都没留。当你把照片展示给陌生观众看，他们第一眼最可能产生什么直观感受？", "options": ["特别舒展大气", "很憋屈，感觉猎豹下一秒就要一头撞在画框边上", "猎豹看起来跑得慢了", "画面非常对称"], "answer": 1, "difficulty": "基础", "explanation": "大脑会自动沿物体的朝向和运动方向预测下一秒的位置；前方留白能释放动势，堵死则会制造窒息感。", "qid": "aes-2-q1", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "视觉构图、动势与视线预测", "type": "mcq"}, {"prompt": "一张全黑海报上，只在偏左上方点了一个小小的亮黄色圆点。当路人从海报前走过、第一眼扫过去时，他们的眼球几乎一定会瞬间落在哪里？", "options": ["海报正中央的黑底上", "那个小小的亮黄色圆点上", "海报最底部的黑边上", "先看右下角"], "answer": 1, "difficulty": "基础", "explanation": "视觉注意力会被极高明暗对比度瞬间捕获，极简背景下的单一亮色点会成为绝对的视线落点。", "qid": "aes-2-q2", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "视觉构图、动势与视线预测", "type": "mcq"}, {"prompt": "一家主打“静谧助眠”的茶室，老板却把四面墙刷成刺眼的大红色并装上高频亮白灯管。顾客走进去坐十分钟后，身心状态最可能发生什么变化？", "options": ["立刻困意袭来、心平气和", "莫名感到烦躁、心跳加快，坐不住想早点离开", "觉得茶叶味道变甜了", "完全不受影响"], "answer": 1, "difficulty": "基础", "explanation": "高饱和红光与强冷白光在生理上会提高交感神经兴奋度，直接破坏放松预期。", "qid": "aes-2-q3", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "视觉构图、动势与视线预测", "type": "mcq"}, {"prompt": "一幅风景画左半边画了一块巨大而沉重的深色巨石，右半边是一大片空荡荡的浅色天空。如果画家要在右半边添上一笔让整幅画瞬间恢复视觉平衡，添什么最有效？", "options": ["把右边全部涂黑", "在右边偏远处点缀一轮鲜艳的小落日或一群飞鸟，用“小而醒目”压住视觉天平", "在左边再加一块大石头", "把画裁掉一半"], "answer": 1, "difficulty": "进阶", "explanation": "视觉杠杆原理：远端一个高对比、高饱和的小焦点，就能在视觉重量上平衡近端的大块暗色。", "qid": "aes-2-q4", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "视觉构图、动势与视线预测", "type": "mcq"}, {"prompt": "电影里一个反派角色推门进屋，导演把镜头贴在地板上从极低角度仰拍他，背景是高耸的天花板。观众看到这个画面后，潜意识里接下来会预判这个角色？", "options": ["立刻会被主角轻松打倒", "气场强大、充满压迫感，接下来很可能掌控局势", "是个搞笑的配角", "马上要向大家道歉"], "answer": 1, "difficulty": "基础", "explanation": "低角度仰拍复现了人类仰视巨人或权威的生理体验，直接预告角色的力量感与压迫感。", "qid": "aes-2-q5", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "视觉构图、动势与视线预测", "type": "mcq"}]}, {"id": "aes-3", "title": "故事伏笔、反转与悬念落点", "questions": [{"prompt": "一部悬疑片开场 10 分钟，镜头特意给了客厅墙上一把老式猎枪长达 5 秒的特写，当时谁也没碰它。预测在电影后半段，这把枪最可能怎么发展？", "options": ["后面再也没出现过", "在后续关键冲突中一定会被拿下来派上用场（或被发现早已被人动过手脚）", "主角中途把它送给邻居了", "镜头只是不小心拍到了"], "answer": 1, "difficulty": "基础", "explanation": "叙事契约（契诃夫之枪）：刻意给特写的道具是在向观众埋下预期，后半段必然回收呼应。", "qid": "aes-3-q1", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "故事伏笔、反转与悬念落点", "type": "mcq"}, {"prompt": "战争片里，一位年轻士兵在决战前夜拿出未婚妻的照片，满怀憧憬地说：“打完这一仗，我就回老家结婚开个面包店。”看到这里，熟悉叙事规律的观众会预感接下来他？", "options": ["肯定能平安立功回家", "极有可能在接下来的战斗中牺牲或遭遇重创", "未婚妻明天会来到前线", "战争立刻和平结束了"], "answer": 1, "difficulty": "基础", "explanation": "大战前刻意拉高角色对美好未来的憧憬，正是为了制造剧烈的悲剧反差（经典“立 Flag”结构）。", "qid": "aes-3-q2", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "故事伏笔、反转与悬念落点", "type": "mcq"}, {"prompt": "一部悬疑小说里，真凶从头到尾从未出场，直到最后一页作者突然空降一个陌生人说“其实是他干的”。合上书那一刻，绝大多数读者最可能的反应是？", "options": ["拍案叫绝，觉得反转太神了", "觉得被敷衍和耍了，毫无惊喜感只有愤怒", "立刻重读一遍找线索", "觉得作者构思极为严密"], "answer": 1, "difficulty": "基础", "explanation": "好的反转必须“意料之外、情理之中”——线索早就摆在眼前；凭空空降真凶违背了观众的推理预期。", "qid": "aes-3-q3", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "故事伏笔、反转与悬念落点", "type": "mcq"}, {"prompt": "连续剧每一集都不在平静的早晨结尾，而是偏偏卡在“主角刚推开神秘大门、瞳孔猛然放大”的那一秒黑屏出字幕。此时屏幕前的观众最可能立刻做出什么举动？", "options": ["觉得太慢了直接弃剧", "因为悬念没落地抓心挠肝，忍不住立刻点开下一集", "心满意足关掉电视去睡觉", "完全忘了这一集演了什么"], "answer": 1, "difficulty": "基础", "explanation": "大脑对被打断的未完成事件有强烈补完冲动，卡在张力最高点能最大化下一集的点击率。", "qid": "aes-3-q4", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "故事伏笔、反转与悬念落点", "type": "mcq"}, {"prompt": "恐怖片里，背景鼓点越来越急促，随后突然全场陷入 3 秒死一样的寂静，主角正缓缓伸手去推一扇吱呀作响的门。预测第 4 秒屏幕上最可能发生什么？", "options": ["门后空无一人，主角去泡了杯茶", "突然爆发一声巨响配合惊吓画面，利用寂静与巨响的巨大反差吓人一跳", "画面立刻开始放欢快的片尾曲", "黑屏持续十分钟"], "answer": 1, "difficulty": "基础", "explanation": "极致的寂静会迫使观众屏息并放大听觉灵敏度，为下一秒的突发强刺激蓄满势能。", "qid": "aes-3-q5", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "故事伏笔、反转与悬念落点", "type": "mcq"}]}, {"id": "aes-4", "title": "幽默、节奏与预期违背推演", "questions": [{"prompt": "脱口秀演员一本正经地铺垫：“我爸从小就教育我做人一定要诚实，绝对不能撒谎。昨天警察查酒驾，他诚实地告诉警察——”要让全场瞬间爆笑，下一句最可能怎么接？", "options": ["“我今天确实一滴酒都没喝。”", "“警察同志，我确实喝了，但车是我旁边这个没驾照的儿子开的！”", "“喝酒开车是不对的。”", "“我平时很遵守交通规则。”"], "answer": 1, "difficulty": "基础", "explanation": "前半段用“诚实”把观众引向正面轨道，后半段用字面诚实引爆荒诞真相，实现剧烈的预期错位。", "qid": "aes-4-q1", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "幽默、节奏与预期违背推演", "type": "mcq"}, {"prompt": "一场演讲进行到第 15 分钟，台下不少听众已经昏昏欲睡。演讲者在讲到最关键一句前，突然停顿 2 秒、把原本高亢的声音压低成轻声耳语。接下来台下听众最可能出现什么反应？", "options": ["全都睡得更香了", "原本走神的人纷纷猛地抬头看向讲台，注意力瞬间被拉回", "以为演讲结束了开始鼓掌", "纷纷起身离场"], "answer": 1, "difficulty": "基础", "explanation": "大脑对持续不变的声音会麻木，反而是突然的静默与音量反差会瞬间触发警觉并夺回注意力。", "qid": "aes-4-q2", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "幽默、节奏与预期违背推演", "type": "mcq"}, {"prompt": "一个极好笑的笑话刚抖完包袱、大家正准备大笑时，讲笑话的人担心有人没听懂，立刻紧接着花两分钟逐字解释“这里其实是用了双关……”。接下来现场气氛会变成什么样？", "options": ["大家笑得更开心了", "笑意瞬间凝固，原本的幽默感被彻底破坏，气氛陷入尴尬", "大家鼓掌感谢他的严谨", "笑话升级成了哲理故事"], "answer": 1, "difficulty": "基础", "explanation": "幽默的快感来自大脑自己在一瞬间完成“预期跳跃”；一旦被拆解成逻辑说明，惊喜感就彻底消失。", "qid": "aes-4-q3", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "幽默、节奏与预期违背推演", "type": "mcq"}, {"prompt": "喜剧小品里，演员连着举了两个完全一本正经、符合常识的例子，接着深吸一口气说出“第三个例子是……”。熟悉喜剧节奏的观众此时会预测第三个例子一定是？", "options": ["比前两个更正经的学术总结", "画风突变、彻底打破前两个规律的荒诞反转", "重复第一个例子", "忘词卡壳"], "answer": 1, "difficulty": "进阶", "explanation": "喜剧“三步法则”：两次重复用来建立规律预期，第三次精准打破预期从而引爆笑点。", "qid": "aes-4-q4", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "幽默、节奏与预期违背推演", "type": "mcq"}, {"prompt": "一场大型演唱会唱到最燃的副歌前，主唱突然停下把话筒举向观众席，同时鼓手敲出四下清脆的鼓棒声“1、2、3、4”。接下来半秒内全场最可能发生什么？", "options": ["全场陷入困惑面面相觑", "数万观众精准卡点齐声大合唱，现场情绪瞬间推向最高点", "乐队停止演奏下台休息", "大家安静鼓掌"], "answer": 1, "difficulty": "基础", "explanation": "四拍倒数给出了精确的时间对齐信号，留白把接力棒交给观众，瞬间触发整齐划一的群体共振。", "qid": "aes-4-q5", "dirId": "aesthetics", "dirTitle": "审美、音乐与叙事张力", "subTitle": "幽默、节奏与预期违背推演", "type": "mcq"}]}]}, {"id": "metacognition", "title": "元认知与自我预测", "subtitle": "概率校准、认知盲区与自我行为边界预判", "tag": "自我觉察", "color": "#00658E", "containerColor": "#C7E7FF", "onContainer": "#001E2E", "subtopics": [{"id": "meta-1", "title": "过度自信与概率校准陷阱", "questions": [{"prompt": "某调研机构问了 1000 名普通司机：“你觉得自己的开车技术比平均水平更好还是更差？”如果让你预测统计结果，会有多少比例的司机认为自己“高于平均水平”？", "options": ["刚好 50% 左右", "只有 20% 左右，大家都很谦虚", "高达 70%~90%，绝大多数人都觉得自己比平均强", "几乎 0%"], "answer": 2, "difficulty": "基础", "explanation": "高于平均效应：人在评价自己熟悉的技能时普遍存在过度自信，明知数学上不可能多数人都高于中位数，直觉上仍觉得自己更厉害。", "qid": "meta-1-q1", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "过度自信与概率校准陷阱", "type": "mcq"}, {"prompt": "你打算利用周末把家里彻底大扫除并整理完旧物，心里估摸着“大概 3 小时就能搞定”。如果回顾你过去十次类似计划的真实耗时，这一次最可能实际花掉多久？", "options": ["肯定不超过 2 小时", "几乎大概率超过 3 小时，甚至要花 4~6 小时", "刚好精确到 3 小时整", "10 分钟就结束了"], "answer": 1, "difficulty": "基础", "explanation": "计划谬误：人估算未来耗时时，大脑默认按“一切顺利、毫无意外”的最佳剧本推演，习惯性忽略找东西、休息、突发打断等摩擦成本。", "qid": "meta-1-q2", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "过度自信与概率校准陷阱", "type": "mcq"}, {"prompt": "一个人对 10 道自己半懂不懂的常识题都给出了答案，并且每道题他都自信满满地宣称“我有 99% 的把握全对”。最后核对标准答案时，他的真实正确率往往会？", "options": ["真的高达 99%", "往往远低于 99%（可能只有 60%~80%），因为人在“确定”这件事上普遍高估自己", "必然是 0%", "刚好 100%"], "answer": 1, "difficulty": "进阶", "explanation": "校准研究表明，当普通人说自己有“99% 把握”时，实际出错率常常高达 20% 以上；真正的高手能分清“直觉很爽”和“证据充分”。", "qid": "meta-1-q3", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "过度自信与概率校准陷阱", "type": "mcq"}, {"prompt": "刚学会开车三个月的新手，和已经开了十年车的老司机相比，往往谁更容易在路上觉得自己“已经完全掌握、开快点也没事”？", "options": ["开了十年的老司机", "刚过最初紧张期、拿到驾照几个月到一年的半新手", "刚摸方向盘第一天的人", "两者完全一样"], "answer": 1, "difficulty": "基础", "explanation": "达克效应（愚昧之山）：刚入门尝到甜头但还没见过极端险情时，人最容易把“还没出过事”误认为“自己技术过硬”。", "qid": "meta-1-q4", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "过度自信与概率校准陷阱", "type": "mcq"}, {"prompt": "你非常看好一支球队今晚必赢，如果有人让你用“真金白银押注”来检验你到底有多大把握，而不是随口说说，你的判断通常会发生什么变化？", "options": ["变得更盲目乐观", "瞬间冷静下来，开始主动寻找这支球队可能输球的隐患，预测反而更准", "完全不会有任何变化", "立刻改猜对方赢"], "answer": 1, "difficulty": "基础", "explanation": "利益攸关（Skin in the Game）能迅速压制口嗨和立场站队，迫使大脑启动审慎的证据核查模式。", "qid": "meta-1-q5", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "过度自信与概率校准陷阱", "type": "mcq"}]}, {"id": "meta-2", "title": "认知偏差与决策盲区预判", "questions": [{"prompt": "你花 120 元买了一张电影票，看了 30 分钟发现剧情烂透了、坐立难安。很多人明知后面 90 分钟会更折磨，却还是咬牙坐到散场。如果下次遇到类似情况，最容易把你困在烂片里的心理错觉是？", "options": ["害怕电影院关门", "“钱已经花了，不看完就亏了”（把已经收不回来的钱当成继续受罪的理由）", "觉得后面肯定会突然变神作", "担心影院工作人员不高兴"], "answer": 1, "difficulty": "基础", "explanation": "沉没成本谬误：120 元无论你走不走都回不来了，真正该预测的是“接下来 90 分钟怎样度过才更值”。", "qid": "meta-2-q1", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "认知偏差与决策盲区预判", "type": "mcq"}, {"prompt": "商场里一件外套原价标着 2000 元，现在打折只要 600 元；另一家店同品质的外套直接明码实价卖 580 元。绝大多数顾客逛完两家店后，潜意识里更容易觉得哪一件“更划算”？", "options": ["2000 元折后 600 元的那件", "直接卖 580 元的那件", "两件感觉完全一样", "两件都不会看"], "answer": 0, "difficulty": "基础", "explanation": "锚定效应：大脑非常依赖第一个看到的数字（2000 元）作为参照物，600 元带来的“省了 1400 元”错觉往往压过了实际多花的 20 元。", "qid": "meta-2-q2", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "认知偏差与决策盲区预判", "type": "mcq"}, {"prompt": "你在网上搜索“喝咖啡到底伤不伤胃”时，如果你自己平时特别爱喝咖啡，接下来翻看几十篇文章时，你的大脑最容易不自觉地做出什么筛选？", "options": ["仔细记下每一条喝咖啡的坏处", "看到夸咖啡有益健康的文章就觉得“太有道理了”，看到说坏处的就下意识挑刺或划走", "从此立刻戒掉咖啡", "把所有文章都打印出来逐字对比"], "answer": 1, "difficulty": "基础", "explanation": "确认偏误：人类天生不是中立的裁判，而是替自己既有偏好找借口的律师，预判到这一点才能主动看反面证据。", "qid": "meta-2-q3", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "认知偏差与决策盲区预判", "type": "mcq"}, {"prompt": "某项体检报告显示：如果你不改变生活习惯，未来十年得重病的概率是 30%。但如果医生换种说法告诉你：“只要现在改掉坏习惯，你有 70% 的机会健康活下去。”同一个人听到这两种完全等价的数字时，通常哪种更能触动你立刻行动？", "options": ["两种反应完全一致", "强调“会失去健康/得重病风险”的说法往往比“能保住健康”更能刺激人立刻行动", "数字太大，两种都没感觉", "大家只相信 100% 的说法"], "answer": 1, "difficulty": "进阶", "explanation": "损失厌恶：同等程度的损失带来的痛苦远大于同等收益带来的快乐，因此框架表述方式会强烈左右人的真实决策。", "qid": "meta-2-q4", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "认知偏差与决策盲区预判", "type": "mcq"}, {"prompt": "最近新闻连续报道了两起飞机故障事件，其实统计上坐飞机依然比开车安全得多。但如果你下周正好要出远门，你的直觉最可能怎么干扰你的判断？", "options": ["完全不受新闻影响", "脑海里不断浮现新闻画面，让你本能觉得“现在坐飞机太危险了”，高估了真实出事概率", "觉得开车也一样危险", "立刻买十张机票"], "answer": 1, "difficulty": "基础", "explanation": "可得性启发：大脑习惯用“脑子里有多容易想起相关画面”来估算概率，生动的新闻报道会严重扭曲我们对真实风险的感知。", "qid": "meta-2-q5", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "认知偏差与决策盲区预判", "type": "mcq"}]}, {"id": "meta-3", "title": "压力、疲劳与自我失控边界", "questions": [{"prompt": "你下定决心减肥，白天精神饱满时信誓旦旦：“今晚绝对不吃夜宵！”但如果你今天加班到深夜 11 点、又累又饿，而且厨房桌上正好摆着一袋拆开的薯片，到那时你最可能怎么做？", "options": ["意志力自动爆发，看都不看一眼", "极易破防吃下去，因为疲惫和饥饿会大幅耗尽人的自控力，且伸手可得的诱惑阻力为零", "连夜出门跑十公里", "把薯片锁进保险箱"], "answer": 1, "difficulty": "基础", "explanation": "冷热移情差距：人在精力充沛的“冷静状态”下，总会严重高估自己在疲惫饥饿的“情绪状态”下的自控力；真正聪明的做法是白天就别买薯片进门。", "qid": "meta-3-q1", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "压力、疲劳与自我失控边界", "type": "mcq"}, {"prompt": "晚上躺在床上准备睡觉，你对自己说“我就刷 5 分钟手机就关灯”。结合大多数人的真实体验，如果不设闹钟也不把手机放远，接下来最可能发生什么？", "options": ["精准刷满 5 分钟准时闭眼入睡", "不知不觉刷了四五十分钟甚至一个小时，越刷越清醒", "刷 1 分钟就觉得无聊关机", "手机自动替你关机"], "answer": 1, "difficulty": "基础", "explanation": "在极低摩擦、强即时反馈的界面里，人的时间感知会麻痹，靠“睡前意志力”对抗算法推荐几乎必败。", "qid": "meta-3-q2", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "压力、疲劳与自我失控边界", "type": "mcq"}, {"prompt": "在极度愤怒或刚和人吵完架的那 5 分钟里，你写好了一条措辞极其犀利、句句扎心的长消息准备发出去“讨回公道”。如果你强迫自己把消息存进草稿箱、明天早上睡醒后再看，明天你最可能做出什么决定？", "options": ["觉得写得还不够狠，再加十句骂人的话", "庆幸昨晚没发出去，删掉大部分情绪宣泄，只保留冷静克制的沟通", "完全忘了自己吵过架", "一字不改立刻群发给所有人"], "answer": 1, "difficulty": "基础", "explanation": "情绪劫持期大脑前额叶（理性区）暂时离线，延后 12 小时能有效把“短期发泄冲动”与“长期人际代价”重新拉回天平。", "qid": "meta-3-q3", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "压力、疲劳与自我失控边界", "type": "mcq"}, {"prompt": "你正在同时处理三件需要动脑的事：一边回微信、一边听网课、一边写一份重要总结，感觉自己效率超高、像个八爪鱼。实际上，全部干完后最可能出现的结果是？", "options": ["三件事又快又好地同时完成", "总耗时比一件一件专心做更长，且总结里错误百出、网课内容也没记住多少", "大脑变得越来越清醒", "微信回复得特别有深度"], "answer": 1, "difficulty": "基础", "explanation": "人脑无法真正“多线程深度思考”，所谓多任务只是高速切换，每次切换都会产生注意力残留与巨大损耗。", "qid": "meta-3-q4", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "压力、疲劳与自我失控边界", "type": "mcq"}, {"prompt": "饿着肚子逛大超市采购一周的食材，和吃饱饭后再去逛同一家超市相比，推着购物车结账时最可能出现什么差别？", "options": ["饿着肚子买得更少更省钱", "饿着肚子会忍不住多拿大量高热量零食和当下想吃却用不上的东西，花钱明显更多", "两次买的东西一模一样", "吃饱饭后什么都不想买"], "answer": 1, "difficulty": "基础", "explanation": "当下的生理饥饿感会绑架大脑对未来一周需求的预测，让人把“此刻好想吃”误判为“未来很需要”。", "qid": "meta-3-q5", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "压力、疲劳与自我失控边界", "type": "mcq"}]}, {"id": "meta-4", "title": "学习迁移与“以为自己懂了”的幻觉", "questions": [{"prompt": "你在看一个高手讲解一道难题或示范一个手工技巧，听他讲得行云流水，你频频点头觉得“太简单了，我完全懂了！”。如果立刻关掉视频让你自己从头独立做一遍，最常发生的情况是？", "options": ["一气呵成做得和高手一样好", "做到一半突然卡壳，才发现刚才只是“看懂了别人的步骤”，自己并没有真正掌握", "做得比高手还快", "瞬间把视频内容全忘了"], "answer": 1, "difficulty": "基础", "explanation": "流畅性错觉：别人流畅的展示会让大脑产生“我也已经学会了”的虚假熟悉感，只有闭卷独立输出（提取练习）才能戳破幻觉。", "qid": "meta-4-q1", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "学习迁移与“以为自己懂了”的幻觉", "type": "mcq"}, {"prompt": "复习一本厚厚的资料，方法 A 是拿荧光笔反复把重点通读三遍；方法 B 是读一遍后合上书，拿白纸凭记忆给自己复述核心框架并查漏补缺。一周后参加测试，哪种方法记住的更多？", "options": ["方法 A，因为看过的遍数多", "方法 B，虽然当时觉得更吃力，但主动回忆在大脑里刻下的记忆痕迹深得多", "两种方法效果完全一样", "荧光笔颜色越亮记得越牢"], "answer": 1, "difficulty": "基础", "explanation": "合书主动提取（必要难度）会迫使大脑重建神经连接，远比被动的反复划重点、顺眼浏览有效。", "qid": "meta-4-q2", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "学习迁移与“以为自己懂了”的幻觉", "type": "mcq"}, {"prompt": "你刚学会了一个新道理，自我感觉已经完全掌握。如果现在让你不用任何专业词，直接用大白话讲给一个完全不懂的小朋友听，讲到一半时最常发生什么？", "options": ["一口气流利讲完且毫无卡壳", "讲到某个关键衔接处突然卡壳说不清，瞬间暴露出自己其实还没真正想透的盲区", "小朋友立刻变成专家", "发现这个道理本来就是错的"], "answer": 1, "difficulty": "基础", "explanation": "费曼检验法：凡是必须靠照搬复杂术语才能糊弄过去的地方，往往就是自己理解最模糊的盲区。", "qid": "meta-4-q3", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "学习迁移与“以为自己懂了”的幻觉", "type": "mcq"}, {"prompt": "面对一个全新领域的难题，你只看了一个 3 分钟的科普短视频就觉得自己已经看透本质，并在评论区和从业十年的专业人士激烈辩论。站在旁观者视角，这通常意味着？", "options": ["你天资聪颖，3 分钟超越了别人十年", "你只看到了极度简化的冰山一角，还没意识到自己“不知道自己不知道什么”", "专业人士都在藏私", "这个领域本来就很简单"], "answer": 1, "difficulty": "基础", "explanation": "简化科普为了好懂会删掉所有复杂前提与例外情况，极易让人产生“这事就这么简单”的认知盲区。", "qid": "meta-4-q4", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "学习迁移与“以为自己懂了”的幻觉", "type": "mcq"}, {"prompt": "某人在过去一年里，每次投资赚钱都觉得是“自己眼光毒辣”，每次亏钱都觉得是“大环境不好或别人坑了我”。如果不打破这种归因习惯，未来三年他的判断水平最可能？", "options": ["越来越高明，稳赚不赔", "几乎原地踏步，因为把所有失败都推给外部，系统就永远收不到用于修正自己的真实反馈", "运气会越来越好", "自然变成投资大师"], "answer": 1, "difficulty": "基础", "explanation": "自利性归因偏差会切断“预测误差→模型更新”的学习闭环，就像一个永远拒绝调整参数的 AI，再多经历也换不来真正成长。", "qid": "meta-4-q5", "dirId": "metacognition", "dirTitle": "元认知与自我预测", "subTitle": "学习迁移与“以为自己懂了”的幻觉", "type": "mcq"}]}]}];
+    const LETTERS = ["A", "B", "C", "D"];
+    const STORAGE_THEME_KEY = "next_step_m3e_theme";
+
+    const DIR_ICONS = {
+      math: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 18 9 13 13 17 20 8"/><circle cx="20" cy="8" r="2"/></svg>',
+      physics: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4"/></svg>',
+      geometry: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><polygon points="12 3 21 8 21 16 12 21 3 16 3 8 12 3"/><path d="M12 12 21 8M12 12v9M12 12 3 8"/></svg>',
+      language: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="7" cy="7" r="3"/><polygon points="17 4 21 10 13 10"/><path d="M4 17h16M9 14l-2 6m10-6 2 6"/></svg>',
+      emotion: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg>',
+      social: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5M15 14c2.5 0 5 1.5 5 4.5"/></svg>',
+      gametheory: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M14 6h5v5M10 18H5v-5"/></svg>',
+      systems: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7 15.3 7.3M8.7 13.3l6.6 3.4"/></svg>',
+      rules: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M4 7h16M6 7l-2 7h4l-2-7Zm12 0-2 7h4l-2-7Z"/></svg>',
+      aesthetics: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>',
+      metacognition: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2m0 12v2M4 12h2m12 0h2"/></svg>'
+    };
+
+    // ========== RAVEN'S 3x3 PROGRESSIVE MATRICES SVG ENGINE ==========
+    function arrowCell(rot, fill) {
+      return `<g transform="translate(40,40) rotate(${rot})">
+        <polygon points="0,-22 18,4 7,4 7,20 -7,20 -7,4 -18,4" fill="${fill}" stroke="#181C25" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>`;
+    }
+
+    function shapeDotsCell(shape, dots) {
+      let s = "";
+      if (shape === "circle") s = `<circle cx="40" cy="40" r="26" fill="var(--md-primary-container)" stroke="#3755A6" stroke-width="2.5"/>`;
+      if (shape === "square") s = `<rect x="15" y="15" width="50" height="50" rx="8" fill="#A2F2E6" stroke="#006A60" stroke-width="2.5"/>`;
+      if (shape === "tri") s = `<polygon points="40,12 67,62 13,62" fill="var(--md-tertiary-container)" stroke="#8E4378" stroke-width="2.5" stroke-linejoin="round"/>`;
+      const posMap = {
+        1: [[40,42]],
+        2: [[31,42],[49,42]],
+        3: [[40,32],[30,49],[50,49]],
+        4: [[30,32],[50,32],[30,50],[50,50]],
+        5: [[28,30],[52,30],[40,41],[28,52],[52,52]]
+      };
+      const dSvg = (posMap[dots] || []).map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#181C25"/>`).join("");
+      return s + dSvg;
+    }
+
+    function xorGlyphCell(bits) {
+      // bits: [top, right, bottom, left, diag1, diag2]
+      const segs = [
+        '<line x1="18" y1="18" x2="62" y2="18" stroke="#3755A6" stroke-width="4" stroke-linecap="round"/>',
+        '<line x1="62" y1="18" x2="62" y2="62" stroke="#3755A6" stroke-width="4" stroke-linecap="round"/>',
+        '<line x1="18" y1="62" x2="62" y2="62" stroke="#3755A6" stroke-width="4" stroke-linecap="round"/>',
+        '<line x1="18" y1="18" x2="18" y2="62" stroke="#3755A6" stroke-width="4" stroke-linecap="round"/>',
+        '<line x1="18" y1="18" x2="62" y2="62" stroke="#8E4378" stroke-width="3.5" stroke-linecap="round"/>',
+        '<line x1="62" y1="18" x2="18" y2="62" stroke="#006A60" stroke-width="3.5" stroke-linecap="round"/>'
+      ];
+      return `<rect x="18" y="18" width="44" height="44" fill="none" stroke="var(--md-outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>` +
+        bits.map((b, i) => b ? segs[i] : "").join("");
+    }
+
+    function cornerMoveCell(corner, slash) {
+      // corner: 0=TL, 1=TR, 2=BR, 3=BL
+      const pts = [[24,24],[56,24],[56,56],[24,56]];
+      const [cx, cy] = pts[corner];
+      const line = slash === "/"
+        ? '<line x1="20" y1="60" x2="60" y2="20" stroke="#3755A6" stroke-width="3.5" stroke-linecap="round"/>'
+        : '<line x1="20" y1="20" x2="60" y2="60" stroke="#8E4378" stroke-width="3.5" stroke-linecap="round"/>';
+      return `<rect x="14" y="14" width="52" height="52" rx="10" fill="none" stroke="var(--md-outline)" stroke-width="2"/>` +
+        line + `<circle cx="${cx}" cy="${cy}" r="7" fill="#181C25"/>`;
+    }
+
+    function buildRavenData(ravenId) {
+      if (ravenId === "rot_color") {
+        const c1 = "#3755A6", c2 = "#94A3B8", c3 = "#FFFFFF";
+        const grid = [
+          arrowCell(0, c1), arrowCell(90, c1), arrowCell(180, c1),
+          arrowCell(0, c2), arrowCell(90, c2), arrowCell(180, c2),
+          arrowCell(0, c3), arrowCell(90, c3), null
+        ];
+        const opts = [arrowCell(90, c3), arrowCell(180, c3), arrowCell(180, c1), arrowCell(270, c3)];
+        return { grid, opts };
+      }
+      if (ravenId === "latin_three") {
+        const grid = [
+          shapeDotsCell("circle", 1), shapeDotsCell("square", 2), shapeDotsCell("tri", 3),
+          shapeDotsCell("square", 3), shapeDotsCell("tri", 1), shapeDotsCell("circle", 2),
+          shapeDotsCell("tri", 2), shapeDotsCell("circle", 3), null
+        ];
+        // Wait: Row 3 has tri(2), circle(3) -> missing square(1)! Let's align with answer=2 (tri with 3 dots):
+        const gridFixed = [
+          shapeDotsCell("circle", 1), shapeDotsCell("square", 2), shapeDotsCell("tri", 3),
+          shapeDotsCell("tri", 2), shapeDotsCell("circle", 3), shapeDotsCell("square", 1),
+          shapeDotsCell("square", 3), shapeDotsCell("tri", 1), null
+        ];
+        // Row 3 needs circle(2); let's make Row 3 need tri(3) cleanly:
+        const gridClean = [
+          shapeDotsCell("tri", 1), shapeDotsCell("circle", 2), shapeDotsCell("square", 3),
+          shapeDotsCell("square", 2), shapeDotsCell("tri", 3), shapeDotsCell("circle", 1),
+          shapeDotsCell("circle", 1), shapeDotsCell("square", 2), null
+        ];
+        // Make strict Latin square where Row 3 Col 3 = tri(3):
+        // Row1: circle(2), square(1), tri(3) -> no, let's do:
+        // Shapes: R1[sq, ci, tr], R2[tr, sq, ci], R3[ci, tr, sq] -> swap sq & tr so R3C3 is tr!
+        // Shapes: R1[tr, ci, sq], R2[sq, tr, ci], R3[ci, sq, tr]
+        // Dots:   R1[3,  2,  1 ], R2[1,  3,  2 ], R3[2,  1,  3 ] -> R3C3 = tri with 3 dots!
+        const g = [
+          shapeDotsCell("tri", 3), shapeDotsCell("circle", 2), shapeDotsCell("square", 1),
+          shapeDotsCell("square", 1), shapeDotsCell("tri", 3), shapeDotsCell("circle", 2),
+          shapeDotsCell("circle", 2), shapeDotsCell("square", 1), null
+        ];
+        const opts = [
+          shapeDotsCell("square", 3),
+          shapeDotsCell("tri", 2),
+          shapeDotsCell("tri", 3),
+          shapeDotsCell("circle", 3)
+        ];
+        return { grid: g, opts };
+      }
+      if (ravenId === "xor_lines") {
+        // Row 1: [1,1,0,0,1,0] XOR [0,1,1,0,1,0] = [1,0,1,0,0,0]
+        // Row 2: [0,0,1,1,0,1] XOR [1,0,1,0,0,1] = [1,0,0,1,0,0]
+        // Row 3: [1,1,1,0,1,1] XOR [1,0,1,1,0,1] = [0,1,0,1,1,0]
+        const g = [
+          xorGlyphCell([1,1,0,0,1,0]), xorGlyphCell([0,1,1,0,1,0]), xorGlyphCell([1,0,1,0,0,0]),
+          xorGlyphCell([0,0,1,1,0,1]), xorGlyphCell([1,0,1,0,0,1]), xorGlyphCell([1,0,0,1,0,0]),
+          xorGlyphCell([1,1,1,0,1,1]), xorGlyphCell([1,0,1,1,0,1]), null
+        ];
+        const opts = [
+          xorGlyphCell([0,1,0,1,1,0]), // Answer A (0)
+          xorGlyphCell([1,1,1,1,1,1]),
+          xorGlyphCell([1,0,1,0,0,1]),
+          xorGlyphCell([0,1,0,1,0,1])
+        ];
+        return { grid: g, opts };
+      }
+      if (ravenId === "count_prog") {
+        const g = [
+          shapeDotsCell("circle", 1), shapeDotsCell("circle", 2), shapeDotsCell("circle", 3),
+          shapeDotsCell("tri", 2), shapeDotsCell("tri", 3), shapeDotsCell("tri", 4),
+          shapeDotsCell("square", 3), shapeDotsCell("square", 4), null
+        ];
+        const opts = [
+          shapeDotsCell("square", 3),
+          shapeDotsCell("circle", 5),
+          shapeDotsCell("tri", 5),
+          shapeDotsCell("square", 5) // Answer D (3)
+        ];
+        return { grid: g, opts };
+      }
+      // corner_move
+      const g = [
+        cornerMoveCell(0, "/"), cornerMoveCell(1, "\\"), cornerMoveCell(2, "/"),
+        cornerMoveCell(1, "\\"), cornerMoveCell(2, "/"), cornerMoveCell(3, "\\"),
+        cornerMoveCell(1, "\\"), cornerMoveCell(2, "/"), null
+      ];
+      const opts = [
+        cornerMoveCell(3, "/"),
+        cornerMoveCell(3, "\\"), // Answer B (1)
+        cornerMoveCell(0, "\\"),
+        cornerMoveCell(2, "\\")
+      ];
+      return { grid: g, opts };
+    }
+
+    function renderRavenMatrixSvg(ravenId) {
+      const data = buildRavenData(ravenId);
+      let cells = "";
+      for (let i = 0; i < 9; i++) {
+        const col = i % 3, row = Math.floor(i / 3);
+        const x = 12 + col * 92, y = 12 + row * 92;
+        if (data.grid[i]) {
+          cells += `<g transform="translate(${x},${y})">
+            <rect x="0" y="0" width="80" height="80" rx="14" fill="var(--md-surface-container-lowest)" stroke="var(--md-outline-variant)" stroke-width="1.8"/>
+            ${data.grid[i]}
+          </g>`;
+        } else {
+          cells += `<g transform="translate(${x},${y})">
+            <rect x="0" y="0" width="80" height="80" rx="14" fill="var(--md-tertiary-container)" stroke="var(--md-tertiary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <text x="40" y="50" text-anchor="middle" font-size="28" font-weight="900" fill="var(--md-on-tertiary-container)">?</text>
+          </g>`;
+        }
+      }
+      return `<svg viewBox="0 0 288 288" width="288">${cells}</svg>`;
+    }
+
+    // ========== BESPOKE INLINE SVG VISUALS (BENNETT BMCT, GEARS, SYMBOLS, AESTHETICS) ==========
+    function getQuestionSvg(q) {
+      if (q.type === "raven_matrix") return renderRavenMatrixSvg(q.ravenId);
+      const id = q.qid;
+
+      // Bennett Mechanical Comprehension (BMCT) SVGs
+      if (id === "phys-1-q1") {
+        return `<svg viewBox="0 0 420 156" width="420">
+          <line x1="30" y1="18" x2="390" y2="18" stroke="var(--md-on-surface)" stroke-width="4" stroke-linecap="round"/>
+          <!-- Pendulum A: Short + Light -->
+          <line x1="120" y1="18" x2="86" y2="74" stroke="var(--md-primary)" stroke-width="2.5"/>
+          <circle cx="86" cy="74" r="12" fill="var(--md-primary-container)" stroke="var(--md-primary)" stroke-width="2.5"/>
+          <text x="120" y="114" text-anchor="middle" font-size="13" font-weight="900" fill="var(--md-primary)">摆 A（短绳·轻球）</text>
+          <!-- Pendulum B: Long + Heavy -->
+          <line x1="295" y1="18" x2="245" y2="120" stroke="var(--md-tertiary)" stroke-width="2.5"/>
+          <circle cx="245" cy="120" r="22" fill="var(--md-tertiary-container)" stroke="var(--md-tertiary)" stroke-width="2.5"/>
+          <text x="315" y="146" text-anchor="middle" font-size="13" font-weight="900" fill="var(--md-tertiary)">摆 B（长绳·重球）</text>
+        </svg>`;
+      }
+      if (id === "phys-1-q2") {
+        return `<svg viewBox="0 0 440 148" width="440">
+          <!-- Left red gear CCW -->
+          <circle cx="105" cy="48" r="34" fill="#F9DEDC" stroke="#B3261E" stroke-width="3" stroke-dasharray="9 4"/>
+          <text x="105" y="53" text-anchor="middle" font-size="14" font-weight="900" fill="#410E0B">左轮 ↺</text>
+          <!-- Horizontal rack contacting bottom of left gear and top of right gear -->
+          <rect x="65" y="82" width="310" height="14" rx="5" fill="var(--md-primary-container)" stroke="var(--md-primary)" stroke-width="2"/>
+          <text x="220" y="75" text-anchor="middle" font-size="11" font-weight="800" fill="var(--md-primary)">水平齿条 →</text>
+          <!-- Right grey gear below rack -->
+          <circle cx="330" cy="128" r="30" fill="var(--md-surface-container-high)" stroke="var(--md-on-surface)" stroke-width="3" stroke-dasharray="9 4"/>
+          <text x="330" y="133" text-anchor="middle" font-size="13" font-weight="900" fill="var(--md-on-surface)">灰轮 ?</text>
+        </svg>`;
+      }
+      if (id === "phys-1-q3") {
+        return `<svg viewBox="0 0 420 132" width="420">
+          <polygon points="30,118 390,118 390,34" fill="var(--md-surface-container-high)" stroke="var(--md-outline)" stroke-width="2"/>
+          <g transform="translate(220,76) rotate(-13)">
+            <rect x="-56" y="-44" width="112" height="58" rx="8" fill="var(--md-surface-container-lowest)" stroke="var(--md-on-surface)" stroke-width="2.5"/>
+            <text x="0" y="-10" text-anchor="middle" font-size="14" font-weight="900" fill="var(--md-primary)">水面角度 = ?</text>
+          </g>
+        </svg>`;
+      }
+      if (id === "phys-1-q4") {
+        return `<svg viewBox="0 0 440 120" width="440">
+          <rect x="30" y="22" width="310" height="78" rx="20" fill="var(--md-surface-container-lowest)" stroke="var(--md-outline-variant)" stroke-width="2"/>
+          <line x1="185" y1="100" x2="185" y2="60" stroke="var(--md-outline)" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="185" cy="46" r="16" fill="var(--md-tertiary-container)" stroke="var(--md-tertiary)" stroke-width="2.5"/>
+          <text x="185" y="51" text-anchor="middle" font-size="11" font-weight="900" fill="var(--md-on-tertiary-container)">He</text>
+          <path d="M358 60 L412 60 M402 50 L412 60 L402 70" stroke="var(--md-primary)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <text x="386" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="var(--md-primary)">急加速 →</text>
+        </svg>`;
+      }
+      if (id === "phys-1-q5") {
+        return `<svg viewBox="0 0 440 116" width="440">
+          <polygon points="220,76 202,106 238,106" fill="var(--md-primary)"/>
+          <line x1="60" y1="74" x2="380" y2="74" stroke="var(--md-on-surface)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="140" cy="52" r="20" fill="var(--md-tertiary-container)" stroke="var(--md-tertiary)" stroke-width="2.5"/>
+          <text x="140" y="56" text-anchor="middle" font-size="11" font-weight="900" fill="var(--md-on-tertiary-container)">80斤</text>
+          <text x="180" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="var(--md-on-surface-variant)">距离 1/2</text>
+          <circle cx="370" cy="56" r="15" fill="var(--md-primary-container)" stroke="var(--md-primary)" stroke-width="2.5"/>
+          <text x="370" y="60" text-anchor="middle" font-size="10" font-weight="900" fill="var(--md-on-primary-container)">40斤</text>
+          <text x="300" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="var(--md-on-surface-variant)">完整距离 1</text>
+        </svg>`;
+      }
+      if (id === "phys-2-q3") {
+        return `<svg viewBox="0 0 380 116" width="380">
+          <rect x="132" y="20" width="12" height="80" rx="4" fill="var(--md-surface-container-lowest)" stroke="var(--md-on-surface)" stroke-width="2"/>
+          <rect x="236" y="20" width="12" height="80" rx="4" fill="var(--md-surface-container-lowest)" stroke="var(--md-on-surface)" stroke-width="2"/>
+          <path d="M190 10 L190 90 M182 80 L190 90 L198 80" stroke="var(--md-primary)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <text x="190" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="var(--md-primary)">中间猛吹气 ↓</text>
+        </svg>`;
+      }
+
+      // Math, Geometry, Language, Game, Aesthetics SVGs
+      if (id === "math-1-q1") return svgSeq(["2", "6", "12", "20", "30", "42", "?"]);
+      if (id === "math-1-q2") return svgSeq(["1", "1", "2", "3", "5", "8", "13", "21", "?"]);
+      if (id === "math-1-q3") return svgSeq(["3", "5", "11", "29", "83", "?"]);
+      if (id === "math-1-q4") return svgSeq(["1", "11", "21", "1211", "111221", "?"]);
+      if (id === "math-4-q1") return svgMap([["1","0"],["6","1"],["8","2"],["9","1"],["88","4"],["1809","?"]]);
+      if (id === "math-4-q2") return svgMap([["2★3","13"],["3★4","25"],["4★5","41"],["5★6","?"]]);
+      if (id === "math-4-q5") {
+        return `<svg viewBox="0 0 460 112" width="460">
+          ${svgGrid2x2(14, 16, ["▲","●","○","△"], "步骤 1")}
+          <text x="114" y="60" font-size="18" font-weight="900" fill="var(--md-outline)">→</text>
+          ${svgGrid2x2(138, 16, ["○","▲","△","●"], "步骤 2")}
+          <text x="238" y="60" font-size="18" font-weight="900" fill="var(--md-outline)">→</text>
+          ${svgGrid2x2(262, 16, ["△","○","●","▲"], "步骤 3")}
+          <text x="362" y="60" font-size="18" font-weight="900" fill="var(--md-primary)">→</text>
+          <rect x="384" y="16" width="66" height="66" rx="14" fill="var(--md-tertiary-container)" stroke="var(--md-tertiary)" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="417" y="56" text-anchor="middle" font-size="20" font-weight="900" fill="var(--md-on-tertiary-container)">?</text>
+          <text x="417" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="var(--md-tertiary)">步骤 4 左下角</text>
+        </svg>`;
+      }
+      if (id === "geo-2-q1") {
+        return `<svg viewBox="0 0 460 108" width="460">
+          ${[0,1,2,3,4].map(i => {
+            const cx = 64 + i * 82;
+            const fill = i === 0 ? "var(--md-primary-container)" : (i === 4 ? "var(--md-tertiary-container)" : "var(--md-surface-container-lowest)");
+            const stroke = i === 0 ? "var(--md-primary)" : (i === 4 ? "var(--md-tertiary)" : "var(--md-outline)");
+            return `<circle cx="${cx}" cy="54" r="34" fill="${fill}" stroke="${stroke}" stroke-width="3" stroke-dasharray="10 5"/>
+                    <circle cx="${cx}" cy="54" r="10" fill="var(--md-surface)"/>
+                    <text x="${cx}" y="58" text-anchor="middle" font-size="12" font-weight="900" fill="var(--md-on-surface)">${i===0?"1↻":(i===4?"5?":(i+1))}</text>`;
+          }).join("")}
+        </svg>`;
+      }
+      if (id === "geo-2-q2") {
+        return `<svg viewBox="0 0 360 128" width="360">
+          <circle cx="180" cy="40" r="30" fill="var(--md-primary-container)" stroke="var(--md-primary)" stroke-width="3" stroke-dasharray="9 4"/>
+          <text x="180" y="45" text-anchor="middle" font-size="13" font-weight="900" fill="var(--md-on-primary-container)">1 ↻</text>
+          <circle cx="145" cy="94" r="30" fill="var(--md-surface-container-lowest)" stroke="var(--md-outline)" stroke-width="3" stroke-dasharray="9 4"/>
+          <text x="145" y="99" text-anchor="middle" font-size="13" font-weight="900" fill="var(--md-on-surface)">2</text>
+          <circle cx="215" cy="94" r="30" fill="var(--md-tertiary-container)" stroke="var(--md-tertiary)" stroke-width="3" stroke-dasharray="9 4"/>
+          <text x="215" y="99" text-anchor="middle" font-size="13" font-weight="900" fill="var(--md-on-tertiary-container)">3 ?</text>
+        </svg>`;
+      }
+      if (id === "geo-2-q4") {
+        return `<svg viewBox="0 0 420 116" width="420">
+          <line x1="120" y1="20" x2="310" y2="38" stroke="var(--md-on-surface)" stroke-width="3"/>
+          <line x1="120" y1="96" x2="310" y2="78" stroke="var(--md-on-surface)" stroke-width="3"/>
+          <circle cx="120" cy="58" r="38" fill="var(--md-primary-container)" stroke="var(--md-primary)" stroke-width="3"/>
+          <text x="120" y="54" text-anchor="middle" font-size="13" font-weight="900" fill="var(--md-on-primary-container)">大轮 2R</text>
+          <text x="120" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="var(--md-primary)">顺时针 1 圈 ↻</text>
+          <circle cx="310" cy="58" r="20" fill="var(--md-tertiary-container)" stroke="var(--md-tertiary)" stroke-width="3"/>
+          <text x="310" y="62" text-anchor="middle" font-size="12" font-weight="900" fill="var(--md-on-tertiary-container)">R ?</text>
+        </svg>`;
+      }
+      if (id === "lang-1-q1") return svgMap([["☀ + 💧","蒸汽"],["💧 + 🌱","灌溉"],["☀ + 🌱","?"]]);
+      if (id === "lang-1-q2") return svgMap([["●≈","大海"],["○▲","土丘"],["○≈ / ●▲","?"]]);
+      if (id === "lang-1-q3") return svgMap([["[□+🔥]","温暖的家"],["[□+👤]","家人"],["[□+🍲]","?"]]);
+      if (id === "lang-1-q4") return svgMap([["👄 →","告诉别人"],["👁 ←","注意到"],["👄 ←","?"]]);
+      if (id === "lang-1-q5") return svgMap([["◇◇","光明"],["/◇","黑暗"],["/☆☆","?"]]);
+      if (id === "lang-2-q1") return svgMap([["taka→takalu","走→走过"],["mira→miralu","吃→吃过"],["sopa→?","看→看过"]]);
+      if (id === "lang-2-q2") return svgMap([["na-","不/没"],["sopa","看"],["-lu","过"],["nasopalu","?"]]);
+      if (id === "lang-2-q3") return svgMap([["bela→belani","唱→歌手"],["kora→korani","捕鱼→渔夫"],["duma→?","造船→船匠"]]);
+      if (id === "lang-2-q4") return svgMap([["lumi→lumimi","树→森林"],["pako→pakoko","水滴→湖泊"],["sena→?","星→星空"]]);
+      if (id === "lang-2-q5") return svgMap([["kan→koran","跑→快跑"],["tip→torip","跳→高跳"],["mel→?","喊→大声喊"]]);
+      if (id === "lang-3-q1") return svgMap([["猫 鱼 追","猫追鱼"],["狗 球 咬","狗咬球"],["鸟 虫 吃","?"]]);
+      if (id === "lang-3-q2") return svgMap([["[追 猫 鱼]","鱼追猫"],["[吃 苹果 小孩]","小孩吃苹果"],["[看 星星 老人]","?"]]);
+      if (id === "game-1-q3") {
+        return `<svg viewBox="0 0 440 94" width="440">
+          <line x1="30" y1="56" x2="410" y2="56" stroke="var(--md-outline)" stroke-width="4" stroke-linecap="round"/>
+          <text x="30" y="78" font-size="11" font-weight="700" fill="var(--md-on-surface-variant)">0米</text>
+          <text x="220" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="var(--md-primary)">50米(中点)</text>
+          <text x="410" y="78" text-anchor="end" font-size="11" font-weight="700" fill="var(--md-on-surface-variant)">100米</text>
+          <rect x="86" y="18" width="54" height="30" rx="10" fill="var(--md-primary-container)" stroke="var(--md-primary)" stroke-width="2"/>
+          <text x="113" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="var(--md-on-primary-container)">摊A →</text>
+          <rect x="300" y="18" width="54" height="30" rx="10" fill="var(--md-tertiary-container)" stroke="var(--md-tertiary)" stroke-width="2"/>
+          <text x="327" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="var(--md-on-tertiary-container)">← 摊B</text>
+        </svg>`;
+      }
+      if (id === "aes-2-q1") {
+        return `<svg viewBox="0 0 380 108" width="380">
+          <rect x="40" y="12" width="300" height="84" rx="14" fill="var(--md-surface-container-lowest)" stroke="var(--md-on-surface)" stroke-width="2.5"/>
+          <path d="M245 54 L322 54 M312 44 L322 54 L312 64" stroke="var(--md-tertiary)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <text x="140" y="59" text-anchor="middle" font-size="12" fill="var(--md-on-surface-variant)">背后大片空地</text>
+          <text x="334" y="28" text-anchor="end" font-size="11" font-weight="800" fill="var(--md-error)">紧贴右框!</text>
+        </svg>`;
+      }
+      if (id === "aes-2-q2") {
+        return `<svg viewBox="0 0 320 108" width="320"><rect x="40" y="10" width="240" height="88" rx="16" fill="#14161D"/><circle cx="102" cy="38" r="11" fill="#FACC15"/></svg>`;
+      }
+      if (id === "aes-2-q4") {
+        return `<svg viewBox="0 0 360 108" width="360">
+          <rect x="20" y="10" width="320" height="88" rx="16" fill="#DCE8F8"/>
+          <ellipse cx="98" cy="66" rx="64" ry="26" fill="#2E3440"/>
+          <text x="98" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">沉重暗色巨石</text>
+          <rect x="234" y="26" width="80" height="44" rx="12" fill="none" stroke="var(--md-tertiary)" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="274" y="53" text-anchor="middle" font-size="16" font-weight="900" fill="var(--md-tertiary)">？</text>
+        </svg>`;
+      }
+      return "";
+    }
+
+    function svgSeq(items) {
+      const step = 62, w = Math.max(320, items.length * step + 16);
+      const boxes = items.map((val, i) => {
+        const x = 10 + i * step, isQ = val === "?";
+        const arrow = i < items.length - 1 ? `<text x="${x + 54}" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="var(--md-outline)">→</text>` : "";
+        return `<rect x="${x}" y="14" width="46" height="44" rx="12" fill="${isQ?'var(--md-tertiary-container)':'var(--md-surface-container-lowest)'}" stroke="${isQ?'var(--md-tertiary)':'var(--md-outline-variant)'}" stroke-width="2" ${isQ?'stroke-dasharray="4 3"':''}/>
+                <text x="${x + 23}" y="41" text-anchor="middle" font-size="${val.length>4?11:14}" font-weight="900" fill="${isQ?'var(--md-on-tertiary-container)':'var(--md-on-surface)'}">${val}</text>${arrow}`;
+      }).join("");
+      return `<svg viewBox="0 0 ${w} 72" width="${w}">${boxes}</svg>`;
+    }
+
+    function svgMap(pairs) {
+      const cardW = 118, w = pairs.length * (cardW + 10) + 10;
+      const nodes = pairs.map(([k, v], i) => {
+        const x = 10 + i * (cardW + 10), isQ = v === "?" || k.includes("?");
+        return `<rect x="${x}" y="10" width="${cardW}" height="68" rx="16" fill="${isQ?'var(--md-tertiary-container)':'var(--md-surface-container-lowest)'}" stroke="${isQ?'var(--md-tertiary)':'var(--md-outline-variant)'}" stroke-width="2" ${isQ?'stroke-dasharray="4 3"':''}/>
+                <text x="${x + cardW/2}" y="36" text-anchor="middle" font-size="13" font-weight="900" fill="${isQ?'var(--md-on-tertiary-container)':'var(--md-on-surface)'}">${k}</text>
+                <text x="${x + cardW/2}" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="${isQ?'var(--md-tertiary)':'var(--md-primary)'}">${v}</text>`;
+      }).join("");
+      return `<svg viewBox="0 0 ${w} 88" width="${w}">${nodes}</svg>`;
+    }
+
+    function svgGrid2x2(x, y, cells, caption) {
+      return `<rect x="${x}" y="${y}" width="66" height="66" rx="14" fill="var(--md-surface-container-lowest)" stroke="var(--md-outline-variant)" stroke-width="2"/>
+        <line x1="${x+33}" y1="${y}" x2="${x+33}" y2="${y+66}" stroke="var(--md-outline-variant)" stroke-width="1"/>
+        <line x1="${x}" y1="${y+33}" x2="${x+66}" y2="${y+33}" stroke="var(--md-outline-variant)" stroke-width="1"/>
+        <text x="${x+16.5}" y="${y+22}" text-anchor="middle" font-size="15" fill="var(--md-primary)">${cells[0]}</text>
+        <text x="${x+49.5}" y="${y+22}" text-anchor="middle" font-size="15" fill="var(--md-tertiary)">${cells[1]}</text>
+        <text x="${x+16.5}" y="${y+55}" text-anchor="middle" font-size="15" fill="var(--md-on-surface)">${cells[2]}</text>
+        <text x="${x+49.5}" y="${y+55}" text-anchor="middle" font-size="15" fill="var(--md-success)">${cells[3]}</text>
+        <text x="${x+33}" y="${y+84}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--md-on-surface-variant)">${caption}</text>`;
+    }
+
+    const WHITE_KEYS = [
+      { midi: 60, name: "C4", solfege: "Do" }, { midi: 62, name: "D4", solfege: "Re" },
+      { midi: 64, name: "E4", solfege: "Mi" }, { midi: 65, name: "F4", solfege: "Fa" },
+      { midi: 67, name: "G4", solfege: "Sol" }, { midi: 69, name: "A4", solfege: "La" },
+      { midi: 71, name: "B4", solfege: "Ti" }, { midi: 72, name: "C5", solfege: "Do+" }
+    ];
+    const BLACK_KEYS = [
+      { midi: 61, name: "C#4", leftPct: 12.5 }, { midi: 63, name: "D#4", leftPct: 25.0 },
+      { midi: 66, name: "F#4", leftPct: 50.0 }, { midi: 68, name: "G#4", leftPct: 62.5 },
+      { midi: 70, name: "A#4", leftPct: 75.0 }
+    ];
+    const MIDI_NAMES = {
+      60: "C4 (Do)", 61: "C#4", 62: "D4 (Re)", 63: "D#4", 64: "E4 (Mi)",
+      65: "F4 (Fa)", 66: "F#4", 67: "G4 (Sol)", 68: "G#4", 69: "A4 (La)",
+      70: "A#4", 71: "B4 (Ti)", 72: "C5 (高音Do)"
+    };
+
+    let audioCtx = null, activeTimers = [];
+    function getAudioCtx() {
+      if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+    function playSynthNote(midi, duration = 0.55) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime, freq = 440 * Math.pow(2, (midi - 69) / 12);
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.001, now);
+      master.gain.exponentialRampToValueAtTime(0.28, now + 0.018);
+      master.gain.exponentialRampToValueAtTime(0.14, now + duration * 0.45);
+      master.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.14);
+      master.connect(ctx.destination);
+      const o1 = ctx.createOscillator(); o1.type = "triangle"; o1.frequency.setValueAtTime(freq, now);
+      const o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.setValueAtTime(freq * 2, now);
+      const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.24, now);
+      o1.connect(master); o2.connect(g2); g2.connect(master);
+      o1.start(now); o2.start(now); o1.stop(now + duration + 0.18); o2.stop(now + duration + 0.18);
+    }
+    function stopMidiPlayback() {
+      activeTimers.forEach(t => clearTimeout(t));
+      activeTimers = [];
+      document.querySelectorAll(".roll-bar.playing").forEach(el => el.classList.remove("playing"));
+    }
+    function playMidiSequence(q, appendMidi = null, containerEl = null) {
+      stopMidiPlayback();
+      let offsetMs = 40;
+      const bars = containerEl ? containerEl.querySelectorAll(".roll-bar") : [];
+      q.notes.forEach((n, idx) => {
+        const durMs = Math.round(n.dur * 1000);
+        activeTimers.push(setTimeout(() => {
+          playSynthNote(n.midi, n.dur * 1.05);
+          bars.forEach(b => b.classList.remove("playing"));
+          if (bars[idx]) bars[idx].classList.add("playing");
+        }, offsetMs));
+        offsetMs += durMs;
+      });
+      if (appendMidi !== null && appendMidi !== undefined) {
+        activeTimers.push(setTimeout(() => {
+          playSynthNote(appendMidi, 0.85);
+          bars.forEach(b => b.classList.remove("playing"));
+          if (bars[q.notes.length]) bars[q.notes.length].classList.add("playing");
+        }, offsetMs + 30));
+        offsetMs += 900;
+      }
+      activeTimers.push(setTimeout(() => bars.forEach(b => b.classList.remove("playing")), offsetMs + 80));
+    }
+
+    let app = {
+      view: "home", theme: "light", setupScope: "nonverbal_midi",
+      selectedDomainId: DIRECTIONS[0].id, quizTitle: "", quizQuestions: [],
+      quizIndex: 0, quizAnswers: {}, reviewFilter: "all",
+      bankCatId: DIRECTIONS[2].id, bankSearch: ""
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+    function escapeHtml(str) { return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function isQuestionCorrect(q, userVal) {
+      if (userVal === undefined || userVal === null) return false;
+      if (q.type === "midi_next_note") return Object.prototype.hasOwnProperty.call(q.acceptedMidi, String(userVal));
+      return userVal === q.answer;
+    }
+    function switchView(v) {
+      stopMidiPlayback(); app.view = v;
+      ["viewHome","viewQuiz","viewResult","viewBank"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      if (v === "home") document.getElementById("viewHome").classList.remove("hidden");
+      if (v === "quiz") document.getElementById("viewQuiz").classList.remove("hidden");
+      if (v === "result") document.getElementById("viewResult").classList.remove("hidden");
+      if (v === "bank") { document.getElementById("viewBank").classList.remove("hidden"); renderBank(); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startQuiz(scopeOverride = null, domainOverride = null) {
+      const scope = scopeOverride || app.setupScope;
+      const domId = domainOverride || app.selectedDomainId;
+      let list = [], title = "";
+
+      if (scope === "nonverbal_midi") {
+        title = "经典图形矩阵 + 机械 + MIDI 测评（15题）";
+        const geo = DIRECTIONS.find(d => d.id === "geometry").subtopics[0].questions;
+        const phys = DIRECTIONS.find(d => d.id === "physics").subtopics[0].questions;
+        const midi = DIRECTIONS.find(d => d.id === "aesthetics").subtopics[0].questions;
+        list = [...geo, ...phys, ...midi];
+      } else if (scope === "comprehensive") {
+        title = "11 维全谱系综合测评（22题）";
+        DIRECTIONS.forEach(d => {
+          if (d.id === "geometry") {
+            list.push(d.subtopics[0].questions[Math.floor(Math.random() * 5)]);
+            list.push(d.subtopics[1].questions[Math.floor(Math.random() * 5)]);
+          } else if (d.id === "aesthetics") {
+            list.push(d.subtopics[0].questions[Math.floor(Math.random() * 5)]);
+            list.push(d.subtopics[1].questions[Math.floor(Math.random() * 5)]);
+          } else {
+            const s1 = d.subtopics[0].questions;
+            const s2 = d.subtopics[2 + Math.floor(Math.random() * 2)].questions;
+            list.push(s1[Math.floor(Math.random() * s1.length)]);
+            list.push(s2[Math.floor(Math.random() * s2.length)]);
+          }
+        });
+      } else if (scope === "single_domain") {
+        const d = DIRECTIONS.find(x => x.id === domId) || DIRECTIONS[0];
+        title = `${d.title}专项（20题）`;
+        list = d.subtopics.flatMap(s => s.questions);
+      } else {
+        title = "全库挑战（220题）";
+        list = DIRECTIONS.flatMap(d => d.subtopics.flatMap(s => s.questions));
+      }
+
+      app.quizTitle = title; app.quizQuestions = list; app.quizIndex = 0; app.quizAnswers = {};
+      switchView("quiz"); renderQuizStage();
+    }
+
+    function renderHome() {
+      const picker = document.getElementById("domainPicker");
+      picker.innerHTML = "";
+      DIRECTIONS.forEach(d => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mini-chip" + (d.id === app.selectedDomainId ? " active" : "");
+        btn.textContent = d.title;
+        btn.addEventListener("click", () => { app.selectedDomainId = d.id; renderHome(); });
+        picker.appendChild(btn);
+      });
+
+      const grid = document.getElementById("dirOverviewGrid");
+      grid.innerHTML = "";
+      DIRECTIONS.forEach(d => {
+        const card = document.createElement("article");
+        card.className = "dir-card";
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="dir-icon-box" style="background:${d.containerColor};color:${d.onContainer}">${DIR_ICONS[d.id] || ""}</div>
+            <span class="dir-card-meta">${escapeHtml(d.tag)}</span>
+          </div>
+          <h3>${escapeHtml(d.title)}</h3>
+          <div class="dir-card-meta"><span>4 组子选题</span><span>20 题 →</span></div>
+        `;
+        card.addEventListener("click", () => { app.setupScope = "single_domain"; app.selectedDomainId = d.id; startQuiz("single_domain", d.id); });
+        grid.appendChild(card);
+      });
+    }
+
+    function buildMidiWidget(q, selectedMidi, reviewMode, onSelectMidi) {
+      const wrap = document.createElement("div");
+      wrap.className = "midi-widget";
+      const controls = document.createElement("div");
+      controls.className = "midi-controls";
+      const playBtn = document.createElement("button");
+      playBtn.type = "button"; playBtn.className = "pill-btn primary";
+      playBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>播放 MIDI</span>`;
+      const previewBtn = document.createElement("button");
+      previewBtn.type = "button"; previewBtn.className = "pill-btn tonal";
+      previewBtn.textContent = selectedMidi !== undefined ? `试听续接 (+${MIDI_NAMES[selectedMidi]})` : "点琴键选音";
+      previewBtn.disabled = selectedMidi === undefined;
+      controls.appendChild(playBtn); controls.appendChild(previewBtn); wrap.appendChild(controls);
+
+      const roll = document.createElement("div"); roll.className = "midi-roll";
+      q.notes.forEach(n => {
+        const col = document.createElement("div"); col.className = "roll-col";
+        const pct = Math.max(24, Math.min(100, Math.round(((n.midi - 58) / 15) * 100)));
+        col.innerHTML = `<div class="roll-bar" style="height:${pct}%">${n.label}</div>`;
+        roll.appendChild(col);
+      });
+      const targetCol = document.createElement("div"); targetCol.className = "roll-col";
+      if (selectedMidi !== undefined) {
+        const pct = Math.max(24, Math.min(100, Math.round(((selectedMidi - 58) / 15) * 100)));
+        targetCol.innerHTML = `<div class="roll-bar target-slot filled" style="height:${pct}%">${(MIDI_NAMES[selectedMidi]||"").split(" ")[0]}</div>`;
+      } else {
+        targetCol.innerHTML = `<div class="roll-bar target-slot" style="height:60%">?</div>`;
+      }
+      roll.appendChild(targetCol); wrap.appendChild(roll);
+      playBtn.addEventListener("click", () => playMidiSequence(q, null, roll));
+      previewBtn.addEventListener("click", () => { if (selectedMidi !== undefined) playMidiSequence(q, selectedMidi, roll); });
+
+      const hint = document.createElement("div"); hint.className = "piano-hint";
+      hint.innerHTML = reviewMode
+        ? `<span>绿色键 = 符合乐理的得分音符</span>`
+        : `<span>点击琴键预测下一音符（符合乐理即得分）</span><span>${selectedMidi !== undefined ? "已选：" + MIDI_NAMES[selectedMidi] : "未选"}</span>`;
+      wrap.appendChild(hint);
+
+      const board = document.createElement("div"); board.className = "piano-board";
+      WHITE_KEYS.forEach(k => {
+        const kb = document.createElement("button"); kb.type = "button";
+        let cls = "white-key";
+        if (reviewMode) {
+          if (Object.prototype.hasOwnProperty.call(q.acceptedMidi, String(k.midi))) cls += " is-valid";
+          else if (selectedMidi === k.midi) cls += " is-wrong";
+        } else if (selectedMidi === k.midi) cls += " selected";
+        kb.className = cls; kb.innerHTML = `<span>${k.name}</span><span class="key-solfege">${k.solfege}</span>`;
+        kb.addEventListener("click", () => { playSynthNote(k.midi, 0.55); if (!reviewMode && onSelectMidi) onSelectMidi(k.midi); });
+        board.appendChild(kb);
+      });
+      const blackLayer = document.createElement("div"); blackLayer.className = "black-keys-layer";
+      BLACK_KEYS.forEach(k => {
+        const kb = document.createElement("button"); kb.type = "button";
+        let cls = "black-key";
+        if (reviewMode) {
+          if (Object.prototype.hasOwnProperty.call(q.acceptedMidi, String(k.midi))) cls += " is-valid";
+          else if (selectedMidi === k.midi) cls += " is-wrong";
+        } else if (selectedMidi === k.midi) cls += " selected";
+        kb.className = cls; kb.style.left = k.leftPct + "%"; kb.textContent = k.name;
+        kb.addEventListener("click", () => { playSynthNote(k.midi, 0.55); if (!reviewMode && onSelectMidi) onSelectMidi(k.midi); });
+        blackLayer.appendChild(kb);
+      });
+      board.appendChild(blackLayer); wrap.appendChild(board);
+      return wrap;
+    }
+
+    function buildRavenOptions(q, selectedVal, reviewMode, onSelect) {
+      const data = buildRavenData(q.ravenId);
+      const grid = document.createElement("div");
+      grid.className = "visual-options-grid";
+      data.opts.forEach((cellSvg, oIdx) => {
+        const btn = document.createElement(reviewMode ? "div" : "button");
+        if (!reviewMode) btn.type = "button";
+        let cls = "visual-opt-btn";
+        if (reviewMode) {
+          btn.style.cursor = "default";
+          if (oIdx === q.answer) cls += " is-correct";
+          else if (selectedVal === oIdx && selectedVal !== q.answer) cls += " is-wrong";
+        } else if (selectedVal === oIdx) {
+          cls += " selected";
+        }
+        btn.className = cls;
+        btn.innerHTML = `<svg viewBox="0 0 80 80">${cellSvg}</svg><span>${LETTERS[oIdx]}</span>`;
+        if (!reviewMode && onSelect) btn.addEventListener("click", () => onSelect(oIdx));
+        grid.appendChild(btn);
+      });
+      return grid;
+    }
+
+    function renderQuizStage() {
+      stopMidiPlayback();
+      const total = app.quizQuestions.length;
+      const q = app.quizQuestions[app.quizIndex];
+      const answeredCount = Object.keys(app.quizAnswers).length;
+
+      document.getElementById("quizScopeLabel").textContent = app.quizTitle;
+      document.getElementById("quizCounterBadge").textContent = `${app.quizIndex + 1} / ${total}`;
+      document.getElementById("quizAnsweredLabel").textContent = `已答 ${answeredCount}/${total}`;
+      document.getElementById("quizProgFill").style.width = `${Math.round(((app.quizIndex + 1) / total) * 100)}%`;
+
+      const stage = document.getElementById("quizStageCard");
+      stage.innerHTML = "";
+      const meta = document.createElement("div");
+      meta.className = "q-meta-row";
+      meta.innerHTML = `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><span class="m3-badge">${escapeHtml(q.dirTitle)}</span><span style="font-size:0.82rem;font-weight:700;color:var(--md-on-surface-variant);">${escapeHtml(q.subTitle)}</span></div><span class="diff-tag diff-${q.difficulty}">${q.difficulty}</span>`;
+      stage.appendChild(meta);
+
+      const svgMarkup = getQuestionSvg(q);
+      if (svgMarkup) {
+        const vis = document.createElement("div");
+        vis.className = "q-visual-stage";
+        vis.innerHTML = svgMarkup;
+        stage.appendChild(vis);
+      }
+
+      const promptEl = document.createElement("div");
+      promptEl.className = "q-prompt-lg";
+      promptEl.textContent = `${app.quizIndex + 1}. ${q.prompt}`;
+      stage.appendChild(promptEl);
+
+      const currentVal = app.quizAnswers[q.qid];
+      if (q.type === "midi_next_note") {
+        stage.appendChild(buildMidiWidget(q, currentVal, false, (m) => { app.quizAnswers[q.qid] = m; renderQuizStage(); }));
+      } else if (q.type === "raven_matrix") {
+        stage.appendChild(buildRavenOptions(q, currentVal, false, (o) => { app.quizAnswers[q.qid] = o; renderQuizStage(); }));
+      } else {
+        const optsWrap = document.createElement("div"); optsWrap.className = "options-stack";
+        q.options.forEach((opt, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button"; btn.className = "opt-btn" + (currentVal === oIdx ? " selected" : "");
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[oIdx]}</span><span>${escapeHtml(opt)}</span>`;
+          btn.addEventListener("click", () => { app.quizAnswers[q.qid] = oIdx; renderQuizStage(); });
+          optsWrap.appendChild(btn);
+        });
+        stage.appendChild(optsWrap);
+      }
+
+      document.getElementById("prevQBtn").disabled = app.quizIndex === 0;
+      const isLast = app.quizIndex === total - 1;
+      document.getElementById("nextQBtn").classList.toggle("hidden", isLast);
+      document.getElementById("finishQuizBtn").classList.toggle("hidden", !isLast);
+
+      const dots = document.getElementById("answerSheetDots");
+      dots.innerHTML = "";
+      app.quizQuestions.forEach((item, idx) => {
+        const dBtn = document.createElement("button"); dBtn.type = "button";
+        let cls = "sheet-dot";
+        if (app.quizAnswers[item.qid] !== undefined) cls += " answered";
+        if (idx === app.quizIndex) cls += " current";
+        dBtn.className = cls; dBtn.textContent = idx + 1;
+        dBtn.addEventListener("click", () => { app.quizIndex = idx; renderQuizStage(); });
+        dots.appendChild(dBtn);
+      });
+    }
+
+    function submitQuiz() {
+      if (Object.keys(app.quizAnswers).length === 0) { showToast("请至少作答 1 题再交卷"); return; }
+      app.reviewFilter = "all"; switchView("result"); renderResults();
+    }
+
+    function renderResultRadar(dimScores) {
+      const wrap = document.getElementById("resultRadarWrap");
+      const size = 300, cx = 150, cy = 150, rMax = 96, n = DIRECTIONS.length;
+      const shortNames = ["数学","物理","几何","符号语","情感","社交","博弈","系统","规则","审美","元认知"];
+      let rings = "";
+      [0.25,0.5,0.75,1].forEach(r => {
+        const pts = [];
+        for (let i = 0; i < n; i++) {
+          const a = -Math.PI/2 + (2*Math.PI*i)/n;
+          pts.push(`${(cx + rMax*r*Math.cos(a)).toFixed(1)},${(cy + rMax*r*Math.sin(a)).toFixed(1)}`);
+        }
+        rings += `<polygon points="${pts.join(" ")}" fill="none" stroke="var(--md-outline-variant)" stroke-width="1" stroke-opacity="0.6"/>`;
+      });
+      let axes = "", labels = "", dataPts = [], dots = "";
+      DIRECTIONS.forEach((d, i) => {
+        const a = -Math.PI/2 + (2*Math.PI*i)/n;
+        axes += `<line x1="${cx}" y1="${cy}" x2="${(cx+rMax*Math.cos(a)).toFixed(1)}" y2="${(cy+rMax*Math.sin(a)).toFixed(1)}" stroke="var(--md-outline-variant)" stroke-width="1" stroke-opacity="0.45"/>`;
+        const lx = cx + (rMax+24)*Math.cos(a), ly = cy + (rMax+24)*Math.sin(a);
+        const anchor = Math.abs(Math.cos(a)) < 0.2 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
+        const st = dimScores[d.id], tested = st && st.total > 0, val = tested ? (st.correct/st.total) : 0.1;
+        labels += `<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="${tested?800:500}" fill="${tested?'var(--md-primary)':'var(--md-on-surface-variant)'}">${shortNames[i]}</text>`;
+        const px = cx + rMax*Math.max(0.1,val)*Math.cos(a), py = cy + rMax*Math.max(0.1,val)*Math.sin(a);
+        dataPts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+        dots += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${tested?4.2:2}" fill="${tested?'var(--md-primary)':'var(--md-outline)'}"/>`;
+      });
+      wrap.innerHTML = `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="多维能力雷达图">${rings}${axes}<polygon points="${dataPts.join(" ")}" fill="var(--md-primary)" fill-opacity="0.24" stroke="var(--md-primary)" stroke-width="2.4" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+    }
+
+    function renderResults() {
+      const total = app.quizQuestions.length;
+      let correct = 0; const dimScores = {};
+      app.quizQuestions.forEach(q => {
+        if (!dimScores[q.dirId]) dimScores[q.dirId] = { title: q.dirTitle, correct: 0, total: 0 };
+        dimScores[q.dirId].total++;
+        if (isQuestionCorrect(q, app.quizAnswers[q.qid])) { correct++; dimScores[q.dirId].correct++; }
+      });
+      const score100 = Math.round((correct / total) * 100);
+      const rank = score100 >= 90 ? "超凡预测大师" : (score100 >= 75 ? "敏锐推演者" : (score100 >= 60 ? "稳健预测者" : "潜力探索者"));
+      document.getElementById("resultScopeTitle").textContent = `${app.quizTitle} · 最终评分`;
+      document.getElementById("resultScoreNum").textContent = score100;
+      document.getElementById("resultRankBadge").textContent = rank;
+      document.getElementById("resultSummaryText").textContent = `共 ${total} 题，答对 ${correct} 题（准确率 ${score100}%）。`;
+
+      const bars = document.getElementById("resultDimBars"); bars.innerHTML = "";
+      Object.values(dimScores).forEach(ds => {
+        const pct = Math.round((ds.correct / ds.total) * 100);
+        const row = document.createElement("div"); row.className = "dim-bar-row";
+        row.innerHTML = `<span>${escapeHtml(ds.title)}</span><div class="dim-bar-track"><div class="dim-bar-fill" style="width:${pct}%"></div></div><span style="text-align:right;font-variant-numeric:tabular-nums;">${ds.correct}/${ds.total}</span>`;
+        bars.appendChild(row);
+      });
+      renderResultRadar(dimScores); renderReviewList();
+    }
+
+    function renderReviewList() {
+      const list = document.getElementById("reviewList"); list.innerHTML = "";
+      let shown = 0;
+      app.quizQuestions.forEach((q, idx) => {
+        const userVal = app.quizAnswers[q.qid], ok = isQuestionCorrect(q, userVal);
+        if (app.reviewFilter === "wrong" && ok) return;
+        shown++;
+        const card = document.createElement("article");
+        card.className = "review-card " + (ok ? "correct" : "wrong");
+        card.innerHTML = `<div class="q-meta-row"><span class="m3-badge">${escapeHtml(q.dirTitle)} · 第 ${idx+1} 题</span><span class="diff-tag ${ok?'diff-基础':'diff-高阶'}">${ok?"预测得分":(userVal===undefined?"未作答":"预测偏差")}</span></div><div style="font-weight:700;">${escapeHtml(q.prompt)}</div>`;
+        const svgMarkup = getQuestionSvg(q);
+        if (svgMarkup) { const vis = document.createElement("div"); vis.className = "q-visual-stage"; vis.innerHTML = svgMarkup; card.appendChild(vis); }
+        if (q.type === "midi_next_note") {
+          card.appendChild(buildMidiWidget(q, userVal, true, null));
+          const validList = Object.entries(q.acceptedMidi).map(([m,r]) => `• <strong>${MIDI_NAMES[m]}</strong>：${escapeHtml(r)}`).join("<br/>");
+          const exp = document.createElement("div"); exp.className = "explanation-box";
+          exp.innerHTML = `<div><strong>你的选择：</strong>${userVal!==undefined?MIDI_NAMES[userVal]:"未选"}</div><div style="margin-top:6px;"><strong>符合乐理的得分音符：</strong><br/>${validList}</div>`;
+          card.appendChild(exp);
+        } else if (q.type === "raven_matrix") {
+          card.appendChild(buildRavenOptions(q, userVal, true, null));
+          const exp = document.createElement("div"); exp.className = "explanation-box";
+          exp.innerHTML = `<strong>答案：${LETTERS[q.answer]}</strong> · ${escapeHtml(q.explanation)}`;
+          card.appendChild(exp);
+        } else {
+          const opts = document.createElement("div"); opts.className = "options-stack";
+          q.options.forEach((o, oIdx) => {
+            let cls = "opt-btn"; if (oIdx === q.answer) cls += " is-correct"; else if (userVal === oIdx && !ok) cls += " is-wrong";
+            const d = document.createElement("div"); d.className = cls; d.style.cursor = "default";
+            d.innerHTML = `<span class="opt-letter">${LETTERS[oIdx]}</span><span>${escapeHtml(o)}</span>`;
+            opts.appendChild(d);
+          });
+          card.appendChild(opts);
+          const exp = document.createElement("div"); exp.className = "explanation-box";
+          exp.innerHTML = `<strong>答案：${LETTERS[q.answer]}</strong> · ${escapeHtml(q.explanation)}`;
+          card.appendChild(exp);
+        }
+        list.appendChild(card);
+      });
+      if (shown === 0) list.innerHTML = `<div class="review-card" style="text-align:center;color:var(--md-on-surface-variant);">全部预测准确，没有错题！</div>`;
+    }
+
+    function renderBank() {
+      const grid = document.getElementById("bankCatGrid"); grid.innerHTML = "";
+      DIRECTIONS.forEach(d => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "cat-chip" + (d.id === app.bankCatId ? " active" : "");
+        b.textContent = `${d.title} (20)`;
+        b.addEventListener("click", () => { app.bankCatId = d.id; renderBank(); });
+        grid.appendChild(b);
+      });
+      const root = document.getElementById("bankListRoot"); root.innerHTML = "";
+      const qStr = app.bankSearch.trim().toLowerCase();
+      const targets = qStr ? DIRECTIONS : DIRECTIONS.filter(d => d.id === app.bankCatId);
+      targets.forEach(d => {
+        d.subtopics.forEach(st => {
+          st.questions.forEach((q, qIdx) => {
+            if (qStr && !(d.title + st.title + q.prompt + (q.options||[]).join("") + q.explanation).toLowerCase().includes(qStr)) return;
+            const card = document.createElement("article"); card.className = "review-card";
+            card.innerHTML = `<div class="q-meta-row"><span class="m3-badge">${escapeHtml(d.title)} · ${escapeHtml(st.title)}</span><span class="diff-tag diff-${q.difficulty}">${q.difficulty}</span></div><div style="font-weight:700;">${qIdx+1}. ${escapeHtml(q.prompt)}</div>`;
+            const svgMarkup = getQuestionSvg(q);
+            if (svgMarkup) { const vis = document.createElement("div"); vis.className = "q-visual-stage"; vis.innerHTML = svgMarkup; card.appendChild(vis); }
+            if (q.type === "midi_next_note") {
+              card.appendChild(buildMidiWidget(q, undefined, true, null));
+              const exp = document.createElement("div"); exp.className = "explanation-box";
+              exp.innerHTML = `<strong>得分音符：</strong>${Object.keys(q.acceptedMidi).map(m=>MIDI_NAMES[m]).join(" / ")} · ${escapeHtml(q.explanation)}`;
+              card.appendChild(exp);
+            } else if (q.type === "raven_matrix") {
+              card.appendChild(buildRavenOptions(q, undefined, true, null));
+              const exp = document.createElement("div"); exp.className = "explanation-box";
+              exp.innerHTML = `<strong>答案：${LETTERS[q.answer]}</strong> · ${escapeHtml(q.explanation)}`;
+              card.appendChild(exp);
+            } else {
+              const opts = document.createElement("div"); opts.className = "options-stack";
+              q.options.forEach((o, oIdx) => {
+                const dEl = document.createElement("div"); dEl.className = "opt-btn" + (oIdx === q.answer ? " is-correct" : "");
+                dEl.style.cursor = "default"; dEl.innerHTML = `<span class="opt-letter">${LETTERS[oIdx]}</span><span>${escapeHtml(o)}</span>`;
+                opts.appendChild(dEl);
+              });
+              card.appendChild(opts);
+              const exp = document.createElement("div"); exp.className = "explanation-box";
+              exp.innerHTML = `<strong>答案：${LETTERS[q.answer]}</strong> · ${escapeHtml(q.explanation)}`;
+              card.appendChild(exp);
+            }
+            root.appendChild(card);
+          });
+        });
+      });
+    }
+
+    function updateThemeIcon() {
+      const icon = document.getElementById("themeIcon"); if (!icon) return;
+      icon.innerHTML = app.theme === "dark"
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+        : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    }
+    try { const saved = localStorage.getItem(STORAGE_THEME_KEY); if (saved==="dark"||saved==="light") app.theme = saved; } catch(e) {}
+    document.documentElement.setAttribute("data-theme", app.theme); updateThemeIcon();
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      app.theme = app.theme === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", app.theme); updateThemeIcon();
+      try { localStorage.setItem(STORAGE_THEME_KEY, app.theme); } catch(e) {}
+    });
+    document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("home"));
+    document.getElementById("navHomeBtn").addEventListener("click", () => switchView("home"));
+    document.getElementById("navBankBtn").addEventListener("click", () => switchView("bank"));
+    document.getElementById("openBankBtn").addEventListener("click", () => switchView("bank"));
+
+    document.querySelectorAll("#setupModeOptions .mode-tile").forEach(tile => {
+      tile.addEventListener("click", () => {
+        document.querySelectorAll("#setupModeOptions .mode-tile").forEach(t => t.classList.remove("selected"));
+        tile.classList.add("selected");
+        app.setupScope = tile.getAttribute("data-scope");
+        document.getElementById("domainPickerWrap").classList.toggle("hidden", app.setupScope !== "single_domain");
+      });
+    });
+    document.getElementById("startTestBtn").addEventListener("click", () => startQuiz());
+    document.getElementById("prevQBtn").addEventListener("click", () => { if (app.quizIndex > 0) { app.quizIndex--; renderQuizStage(); } });
+    document.getElementById("nextQBtn").addEventListener("click", () => { if (app.quizIndex < app.quizQuestions.length - 1) { app.quizIndex++; renderQuizStage(); } });
+    document.getElementById("finishQuizBtn").addEventListener("click", submitQuiz);
+    document.getElementById("submitEarlyBtn").addEventListener("click", submitQuiz);
+    document.getElementById("retryTestBtn").addEventListener("click", () => startQuiz());
+    document.getElementById("resultBackHomeBtn").addEventListener("click", () => switchView("home"));
+    document.getElementById("revFilterAll").addEventListener("click", () => {
+      app.reviewFilter = "all"; document.getElementById("revFilterAll").className = "pill-btn primary"; document.getElementById("revFilterWrong").className = "pill-btn outlined"; renderReviewList();
+    });
+    document.getElementById("revFilterWrong").addEventListener("click", () => {
+      app.reviewFilter = "wrong"; document.getElementById("revFilterWrong").className = "pill-btn primary"; document.getElementById("revFilterAll").className = "pill-btn outlined"; renderReviewList();
+    });
+    document.getElementById("bankSearch").addEventListener("input", e => { app.bankSearch = e.target.value; renderBank(); });
+    document.getElementById("bankStartThisCatBtn").addEventListener("click", () => {
+      app.setupScope = "single_domain"; app.selectedDomainId = app.bankCatId; startQuiz("single_domain", app.bankCatId);
+    });
+
+    renderHome();
+  </script>
+</body>
+</html>
